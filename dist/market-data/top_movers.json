@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-06T03:29:52.478640+00:00",
+  "generated_at_utc": "2026-12-07T03:49:34.156368+00:00",
   "source": "EODHD_BULK_LAST_DAY",
   "timeframes": [
     "1D",
@@ -53,11 +53,11 @@
       "as_of_date": "2026-12-04",
       "timeframes": {
         "1D": {
-          "eligible_symbols": 2619,
-          "eligible_before_filters": 49021,
-          "eligible_after_price_filter": 42436,
-          "eligible_after_dollar_volume_filter": 6679,
-          "eligible_after_investor_filters": 2654,
+          "eligible_symbols": 2620,
+          "eligible_before_filters": 49025,
+          "eligible_after_price_filter": 42442,
+          "eligible_after_dollar_volume_filter": 6681,
+          "eligible_after_investor_filters": 2655,
           "filters": {
             "min_price": 5.0,
             "min_dollar_volume": 20000000,
@@ -78,7 +78,7 @@
             ]
           },
           "investor_grade_diagnostics": {
-            "skipped_below_investor_price": 523,
+            "skipped_below_investor_price": 524,
             "skipped_below_investor_dollar_volume": 3490,
             "skipped_above_change_cap": 2,
             "skipped_below_history_depth": 0,
@@ -1792,8 +1792,8 @@
         "5D": {
           "eligible_symbols": 1760,
           "eligible_before_filters": 48935,
-          "eligible_after_price_filter": 42372,
-          "eligible_after_dollar_volume_filter": 6673,
+          "eligible_after_price_filter": 42374,
+          "eligible_after_dollar_volume_filter": 6675,
           "eligible_after_investor_filters": 1762,
           "filters": {
             "min_price": 5.0,
@@ -1815,8 +1815,8 @@
             ]
           },
           "investor_grade_diagnostics": {
-            "skipped_below_investor_price": 522,
-            "skipped_below_investor_dollar_volume": 4349,
+            "skipped_below_investor_price": 523,
+            "skipped_below_investor_dollar_volume": 4350,
             "skipped_above_change_cap": 33,
             "skipped_below_history_depth": 0,
             "skipped_excluded_pattern": 7
@@ -2714,9 +2714,9 @@
               "name": "PDBC",
               "price": 13.31,
               "close": 13.31,
-              "volume": 20035800,
-              "dollar_volume": 266676498.0,
-              "dollarVolume": 266676498.0,
+              "volume": 20036148,
+              "dollar_volume": 266681129.88,
+              "dollarVolume": 266681129.88,
               "market_cap": 0,
               "marketCap": 0,
               "currency": "USD",
@@ -3258,9 +3258,9 @@
               "name": "MUD",
               "price": 11.19,
               "close": 11.19,
-              "volume": 6835600,
-              "dollar_volume": 76490364.0,
-              "dollarVolume": 76490364.0,
+              "volume": 6856294,
+              "dollar_volume": 76721929.86,
+              "dollarVolume": 76721929.86,
               "market_cap": 0,
               "marketCap": 0,
               "currency": "USD",
@@ -3529,8 +3529,8 @@
         "1M": {
           "eligible_symbols": 1745,
           "eligible_before_filters": 48707,
-          "eligible_after_price_filter": 42204,
-          "eligible_after_dollar_volume_filter": 6630,
+          "eligible_after_price_filter": 42206,
+          "eligible_after_dollar_volume_filter": 6632,
           "eligible_after_investor_filters": 1752,
           "filters": {
             "min_price": 5.0,
@@ -3552,8 +3552,8 @@
             ]
           },
           "investor_grade_diagnostics": {
-            "skipped_below_investor_price": 520,
-            "skipped_below_investor_dollar_volume": 4316,
+            "skipped_below_investor_price": 521,
+            "skipped_below_investor_dollar_volume": 4317,
             "skipped_above_change_cap": 34,
             "skipped_below_history_depth": 0,
             "skipped_excluded_pattern": 8
@@ -5012,9 +5012,9 @@
               "name": "PDBC",
               "price": 13.31,
               "close": 13.31,
-              "volume": 20035800,
-              "dollar_volume": 266676498.0,
-              "dollarVolume": 266676498.0,
+              "volume": 20036148,
+              "dollar_volume": 266681129.88,
+              "dollarVolume": 266681129.88,
               "market_cap": 0,
               "marketCap": 0,
               "currency": "USD",
@@ -5265,9 +5265,9 @@
         },
         "1Y": {
           "eligible_symbols": 1091,
-          "eligible_before_filters": 43360,
-          "eligible_after_price_filter": 37490,
-          "eligible_after_dollar_volume_filter": 6183,
+          "eligible_before_filters": 43361,
+          "eligible_after_price_filter": 37492,
+          "eligible_after_dollar_volume_filter": 6185,
           "eligible_after_investor_filters": 1092,
           "filters": {
             "min_price": 5.0,
@@ -5289,8 +5289,8 @@
             ]
           },
           "investor_grade_diagnostics": {
-            "skipped_below_investor_price": 463,
-            "skipped_below_investor_dollar_volume": 4534,
+            "skipped_below_investor_price": 464,
+            "skipped_below_investor_dollar_volume": 4535,
             "skipped_above_change_cap": 91,
             "skipped_below_history_depth": 1,
             "skipped_excluded_pattern": 2
@@ -7010,9 +7010,9 @@
       "timeframes": {
         "1D": {
           "eligible_symbols": 829,
-          "eligible_before_filters": 6727,
-          "eligible_after_price_filter": 6479,
-          "eligible_after_dollar_volume_filter": 2141,
+          "eligible_before_filters": 6733,
+          "eligible_after_price_filter": 6485,
+          "eligible_after_dollar_volume_filter": 2142,
           "eligible_after_investor_filters": 879,
           "filters": {
             "min_price": 5.0,
@@ -7035,7 +7035,7 @@
           },
           "investor_grade_diagnostics": {
             "skipped_below_investor_price": 89,
-            "skipped_below_investor_dollar_volume": 1172,
+            "skipped_below_investor_dollar_volume": 1173,
             "skipped_above_change_cap": 1,
             "skipped_below_history_depth": 0,
             "skipped_excluded_pattern": 0
@@ -8747,8 +8747,8 @@
         },
         "5D": {
           "eligible_symbols": 599,
-          "eligible_before_filters": 6716,
-          "eligible_after_price_filter": 6470,
+          "eligible_before_filters": 6717,
+          "eligible_after_price_filter": 6472,
           "eligible_after_dollar_volume_filter": 2139,
           "eligible_after_investor_filters": 609,
           "filters": {
@@ -10484,8 +10484,8 @@
         },
         "1M": {
           "eligible_symbols": 597,
-          "eligible_before_filters": 6685,
-          "eligible_after_price_filter": 6438,
+          "eligible_before_filters": 6686,
+          "eligible_after_price_filter": 6440,
           "eligible_after_dollar_volume_filter": 2132,
           "eligible_after_investor_filters": 604,
           "filters": {
@@ -11133,9 +11133,9 @@
               "name": "HILS",
               "price": 3120.0,
               "close": 3120.0,
-              "volume": 99547,
-              "dollar_volume": 310586640.0,
-              "dollarVolume": 310586640.0,
+              "volume": 98495,
+              "dollar_volume": 307304400.0,
+              "dollarVolume": 307304400.0,
               "market_cap": 0,
               "marketCap": 0,
               "currency": "GBP",
@@ -12221,8 +12221,8 @@
         },
         "1Y": {
           "eligible_symbols": 395,
-          "eligible_before_filters": 6274,
-          "eligible_after_price_filter": 6042,
+          "eligible_before_filters": 6276,
+          "eligible_after_price_filter": 6045,
           "eligible_after_dollar_volume_filter": 2050,
           "eligible_after_investor_filters": 396,
           "filters": {
@@ -12972,9 +12972,9 @@
               "name": "HILS",
               "price": 3120.0,
               "close": 3120.0,
-              "volume": 99547,
-              "dollar_volume": 310586640.0,
-              "dollarVolume": 310586640.0,
+              "volume": 98495,
+              "dollar_volume": 307304400.0,
+              "dollarVolume": 307304400.0,
               "market_cap": 0,
               "marketCap": 0,
               "currency": "GBP",
@@ -40005,7 +40005,7 @@
     }
   ],
   "counts": {
-    "input_rows": 72246,
+    "input_rows": 72256,
     "markets": 8
   },
   "market": "US",
