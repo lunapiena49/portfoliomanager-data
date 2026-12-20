@@ -50,7 +50,7 @@ const it: Testi = {
     datiEsempio: 'Dati di esempio.',
     avvisoLegale: {
       etichetta: 'Avviso sui documenti legali',
-      frase: 'Il {data} PluriFin ha pubblicato le nuove versioni di tre documenti dell’app Portfolio Manager:',
+      frase: 'Il {data} PluriFin ha pubblicato una modifica ai documenti legali dell’app Portfolio Manager. Le versioni in vigore sono:',
       documenti: { privacy: 'Privacy Policy', terms: 'Termini di servizio', disclaimer: 'Disclaimer finanziario' },
       e: ' e ',
     },
@@ -107,7 +107,7 @@ const it: Testi = {
         ],
         [
           'Il portafoglio resta sul telefono, cifrato con AES-256. PluriFin non ha un archivio in cui tenerlo e non chiede di aprire un account: non c’è niente da rubare dove non c’è niente in deposito.',
-          'A PluriFin il portafoglio non arriva mai. Prova e abbonamento restano registrati solo sul dispositivo: l’app non manda a PluriFin né la ricevuta dell’acquisto né un identificativo del dispositivo. L’analisi con l’intelligenza artificiale è facoltativa: chi la accende manda la domanda e la composizione del portafoglio a Google Gemini, con una chiave che inserisce di persona.',
+          'A PluriFin il portafoglio non arriva mai. Prova e abbonamento restano registrati solo sul dispositivo: l’app non manda a PluriFin né la ricevuta dell’acquisto né un identificativo del dispositivo. L’analisi con l’intelligenza artificiale è facoltativa: chi la accende manda la domanda e i dati del portafoglio a Google Gemini, con una chiave che inserisce di persona.',
         ],
         [
           'Il listino ha quattro righe. Dopo sette giorni di prova senza carta di credito si sceglie: un abbonamento annuale oppure un pagamento solo, per sempre. Il piano Famiglia vale per chi acquista e per i membri del suo gruppo Famiglia di Google, fino a cinque.',
@@ -179,7 +179,7 @@ const it: Testi = {
         titolo: 'Che cosa si vede, una volta riuniti i conti',
         paragrafi: [
           'Riuniti i conti, l’app mostra il portafoglio intero in una sola valuta, la ripartizione fra i tipi di attivo, guadagni e perdite di ogni posizione. Gli obiettivi dicono quanto manca al traguardo e quanto versare ogni mese; il ribilanciamento propone come tornare alle quote decise.',
-          'L’analisi con l’intelligenza artificiale è facoltativa e usa Google Gemini, con una chiave che l’utente inserisce di persona. Chi la accende manda a Google la domanda e la composizione del portafoglio: titoli, quantità, prezzi medi. Le risposte sono spunti generati da un modello, non consulenza personalizzata, e possono contenere errori: le decisioni restano di chi investe.',
+          'L’analisi con l’intelligenza artificiale è facoltativa e usa Google Gemini, con una chiave che l’utente inserisce di persona. Chi la accende manda a Google la domanda e dati del portafoglio: un’analisi manda sempre un riepilogo con nome e identificativo del conto; posizioni e altre sezioni vanno quando l’analisi scelta le include, e l’analisi completa, quella predefinita, le include già spuntate, ma prima dell’invio si possono togliere; il profilo dell’investitore va solo se l’utente lo aggiunge; la chat manda anche le 10 posizioni di valore maggiore e i messaggi precedenti della conversazione. L’elenco completo è nell’informativa sulla privacy. Le risposte sono spunti generati da un modello, non consulenza personalizzata, e possono contenere errori: le decisioni restano di chi investe.',
         ],
       },
     ],
@@ -208,9 +208,16 @@ const it: Testi = {
             'Il portafoglio, mai. E nemmeno la ricevuta dell’acquisto o un identificativo del dispositivo: la prova di sette giorni e l’abbonamento restano registrati solo lì.',
         },
         {
-          termine: 'A terzi, solo se l’utente lo accende',
+          id: 'automatico',
+          termine: 'A Google, in automatico',
           descrizione:
-            'Con l’intelligenza artificiale accesa, la domanda e la composizione del portafoglio (titoli, quantità, prezzi medi) vanno a Google Gemini. Con i prezzi in tempo reale accesi, i simboli dei titoli vanno al fornitore scelto. In entrambi i casi la richiesta parte dal telefono e non passa da PluriFin.',
+            'Su Android, a ogni avvio, l’app chiede a Google Play i prezzi dei piani e, se non c’è un piano a pagamento attivo, se ci sono acquisti da ripristinare. Nella versione web il browser scarica da fonts.gstatic.com, un server di Google, alcuni caratteri che l’app non include, e Google vede l’indirizzo IP della richiesta. Ogni tanto, al massimo una volta ogni 90 giorni, l’app può aprire la finestra di recensione di Google Play: ciò che vi si scrive lo gestisce Google. «Cancella Tutti i Dati» cancella anche la data dell’ultima richiesta, quindi dopo la cancellazione la finestra può tornare prima dei 90 giorni. Su alcuni dispositivi Android, quando si aprono le Impostazioni, il controllo del bootloader porta il sistema operativo a chiedere ai server di Google le proprie chiavi di attestazione: è una funzione del sistema, a cui l’app non aggiunge dati. Nessuna di queste richieste contiene il portafoglio.',
+        },
+        {
+          id: 'su-richiesta',
+          termine: 'A terzi, se l’utente lo accende',
+          descrizione:
+            'Con l’intelligenza artificiale accesa, a Google Gemini vanno la domanda e dati del portafoglio. Un’analisi manda sempre un riepilogo (nome e identificativo del conto, valuta, valore, costo, risultato e numero di posizioni); le posizioni (fino a 50: titoli, quantità, prezzi e risultati) e le altre sezioni vanno quando l’analisi scelta le include, e l’analisi completa, quella predefinita, le include già spuntate: prima dell’invio si possono togliere. Il profilo dell’investitore (nome, tipo di conto, età, obiettivi, patrimonio stimato) va solo se l’utente lo aggiunge. La chat manda sempre il nome del conto, i totali, le 10 posizioni di valore maggiore e i messaggi precedenti della conversazione. Con i prezzi in tempo reale accesi, i simboli dei titoli vanno al fornitore scelto. In entrambi i casi la richiesta parte dal telefono e non passa da PluriFin.',
         },
         {
           termine: 'A chi ospita il sito',
@@ -229,7 +236,7 @@ const it: Testi = {
         {
           termine: 'Uscita',
           descrizione:
-            '“Esporta i miei dati” produce un file JSON con tutto il contenuto; “Cancella tutti i dati” lo elimina dal telefono.',
+            '“Esporta i miei dati” produce un file JSON con i dati del portafoglio, senza le chiavi API. Dalle Impostazioni una sola azione cancella portafogli, obiettivi, impostazioni e chiavi salvate e spegne la diagnostica dei crash; restano, tra l’altro, il registro dei consensi e i file che hai esportato, come spiega la Privacy Policy. Disinstallando l’app Android si elimina tutto ciò che l’app conserva; nella versione web, cancellando i dati del sito dal browser.',
         },
       ],
       chiusa: 'Il testo completo è nell’informativa sulla privacy, in sei lingue.',

@@ -47,7 +47,7 @@ const fr: Testi = {
     datiEsempio: 'Données d’exemple.',
     avvisoLegale: {
       etichetta: 'Avis sur les documents juridiques',
-      frase: 'Le {data}, PluriFin a publié de nouvelles versions de trois documents de l’application Portfolio Manager :',
+      frase: 'Le {data}, PluriFin a publié une modification des documents juridiques de l’application Portfolio Manager. Les versions en vigueur sont :',
       documenti: { privacy: 'Politique de confidentialité', terms: 'Conditions de service', disclaimer: 'Avertissement financier' },
       e: ' et ',
     },
@@ -104,7 +104,7 @@ const fr: Testi = {
         ],
         [
           'Le portefeuille reste sur le téléphone, chiffré en AES-256. PluriFin n’a pas d’archives où le conserver et ne demande pas d’ouvrir un compte : il n’y a rien à voler là où rien n’est déposé.',
-          'Le portefeuille n’arrive jamais chez PluriFin. L’essai et l’abonnement sont enregistrés uniquement sur l’appareil : l’app n’envoie à PluriFin ni le reçu de l’achat ni un identifiant de l’appareil. L’analyse par intelligence artificielle est facultative : qui l’active envoie sa question et la composition du portefeuille à Google Gemini, avec une clé qu’il saisit lui-même.',
+          'Le portefeuille n’arrive jamais chez PluriFin. L’essai et l’abonnement sont enregistrés uniquement sur l’appareil : l’app n’envoie à PluriFin ni le reçu de l’achat ni un identifiant de l’appareil. L’analyse par intelligence artificielle est facultative : qui l’active envoie sa question et les données du portefeuille à Google Gemini, avec une clé qu’il saisit lui-même.',
         ],
         [
           'La grille tarifaire tient en quatre lignes. Après sept jours d’essai sans carte bancaire, on choisit : un abonnement annuel ou un paiement unique, pour toujours. La formule Famille vaut pour l’acheteur et pour les membres de son groupe familial Google, cinq au plus.',
@@ -176,7 +176,7 @@ const fr: Testi = {
         titolo: 'Ce que l’on voit, une fois les comptes réunis',
         paragrafi: [
           'Les comptes réunis, l’application montre le portefeuille entier dans une seule devise, la répartition par type d’actif, les gains et les pertes de chaque position. Les objectifs disent ce qu’il reste à parcourir et combien verser chaque mois ; le rééquilibrage propose comment revenir à l’allocation décidée.',
-          'L’analyse par intelligence artificielle est facultative et utilise Google Gemini, avec une clé que l’utilisateur saisit lui-même. Qui l’active envoie à Google sa question et la composition du portefeuille : titres, quantités, prix moyens. Les réponses sont des pistes générées par un modèle, pas un conseil personnalisé, et peuvent contenir des erreurs : les décisions restent celles de l’investisseur.',
+          'L’analyse par intelligence artificielle est facultative et utilise Google Gemini, avec une clé que l’utilisateur saisit lui-même. Qui l’active envoie à Google sa question et des données du portefeuille : une analyse envoie toujours un résumé avec le nom et l’identifiant du compte ; les positions et les autres sections partent quand l’analyse choisie les inclut, et l’analyse complète, celle par défaut, les inclut déjà cochées, mais elles peuvent être décochées avant l’envoi ; le profil de l’investisseur ne part que si l’utilisateur l’ajoute ; le chat envoie aussi les 10 positions les plus importantes en valeur et les messages précédents de la conversation. La liste complète figure dans la politique de confidentialité. Les réponses sont des pistes générées par un modèle, pas un conseil personnalisé, et peuvent contenir des erreurs : les décisions restent celles de l’investisseur.',
         ],
       },
     ],
@@ -205,9 +205,16 @@ const fr: Testi = {
             'Le portefeuille, jamais. Ni le reçu de l’achat, ni un identifiant de l’appareil : l’essai de sept jours et l’abonnement sont enregistrés uniquement là.',
         },
         {
-          termine: 'À des tiers, seulement si l’utilisateur l’active',
+          id: 'automatico',
+          termine: 'À Google, automatiquement',
           descrizione:
-            'Intelligence artificielle activée, la question et la composition du portefeuille (titres, quantités, prix moyens) vont à Google Gemini. Cours en temps réel activés, les symboles des titres vont au fournisseur choisi. Dans les deux cas, la requête part du téléphone et ne passe pas par PluriFin.',
+            'Sur Android, à chaque démarrage, l’app demande à Google Play les prix de ses formules et, si aucune formule payante n’est active, s’il y a des achats à restaurer. Dans la version web, le navigateur télécharge depuis fonts.gstatic.com, un serveur de Google, certaines polices que l’app n’inclut pas, et Google voit l’adresse IP de la requête. De temps en temps, au plus une fois tous les 90 jours, l’app peut ouvrir la fenêtre d’avis de Google Play : ce qu’on y écrit est géré par Google. « Effacer Toutes les Données » efface aussi la date de la dernière demande, si bien qu’après l’effacement la fenêtre peut revenir avant 90 jours. Sur certains appareils Android, à l’ouverture des Réglages, le contrôle du bootloader amène le système d’exploitation à demander aux serveurs de Google ses propres clés d’attestation : c’est une fonction du système, à laquelle l’app n’ajoute aucune donnée. Aucune de ces requêtes ne contient le portefeuille.',
+        },
+        {
+          id: 'su-richiesta',
+          termine: 'À des tiers, si l’utilisateur l’active',
+          descrizione:
+            'Intelligence artificielle activée, la question et des données du portefeuille vont à Google Gemini. Une analyse envoie toujours un résumé (nom et identifiant du compte, devise, valeur, coût, résultat et nombre de positions) ; les positions (jusqu’à 50 : titres, quantités, prix et résultats) et les autres sections partent quand l’analyse choisie les inclut, et l’analyse complète, celle par défaut, les inclut déjà cochées : elles peuvent être décochées avant l’envoi. Le profil de l’investisseur (nom, type de compte, âge, objectifs, patrimoine estimé) ne part que si l’utilisateur l’ajoute. Le chat envoie toujours le nom du compte, les totaux, les 10 positions les plus importantes en valeur et les messages précédents de la conversation. Cours en temps réel activés, les symboles des titres vont au fournisseur choisi. Dans les deux cas, la requête part du téléphone et ne passe pas par PluriFin.',
         },
         {
           termine: 'À ceux qui hébergent le site',
@@ -226,7 +233,7 @@ const fr: Testi = {
         {
           termine: 'Sortie',
           descrizione:
-            '« Exporter mes données » produit un fichier JSON avec tout le contenu ; « Effacer toutes les données » le supprime du téléphone.',
+            '« Exporter mes données » produit un fichier JSON avec les données du portefeuille, sans les clés API. Depuis Paramètres, une seule action efface portefeuilles, objectifs, paramètres et clés enregistrées et désactive le diagnostic des plantages ; le registre des consentements et les fichiers que vous avez exportés restent, entre autres, comme l’explique la Politique de confidentialité. Désinstaller l’app Android supprime tout ce que l’app conserve ; dans la version web, effacer les données du site dans le navigateur a le même effet.',
         },
       ],
       chiusa: 'Le texte complet figure dans la politique de confidentialité, en six langues.',

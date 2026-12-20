@@ -53,7 +53,7 @@ const es: Testi = {
     datiEsempio: 'Datos de ejemplo.',
     avvisoLegale: {
       etichetta: 'Aviso sobre los documentos legales',
-      frase: 'El {data}, PluriFin publicó nuevas versiones de tres documentos de la app Portfolio Manager:',
+      frase: 'El {data}, PluriFin publicó un cambio en los documentos legales de la app Portfolio Manager. Las versiones vigentes son:',
       documenti: { privacy: 'Política de privacidad', terms: 'Términos de servicio', disclaimer: 'Disclaimer financiero' },
       e: ' y ',
     },
@@ -110,7 +110,7 @@ const es: Testi = {
         ],
         [
           'La cartera se queda en el teléfono, cifrada con AES-256. PluriFin no tiene un almacén donde guardarla y no pide abrir una cuenta: no hay nada que robar donde no hay nada en depósito.',
-          'A PluriFin la cartera no le llega nunca. La prueba y la suscripción se registran solo en el dispositivo: la app no envía a PluriFin ni el recibo de la compra ni un identificador del dispositivo. El análisis con inteligencia artificial es opcional: quien lo activa envía la pregunta y la composición de la cartera a Google Gemini, con una clave que introduce personalmente.',
+          'A PluriFin la cartera no le llega nunca. La prueba y la suscripción se registran solo en el dispositivo: la app no envía a PluriFin ni el recibo de la compra ni un identificador del dispositivo. El análisis con inteligencia artificial es opcional: quien lo activa envía la pregunta y los datos de la cartera a Google Gemini, con una clave que introduce personalmente.',
         ],
         [
           'La lista de precios tiene cuatro líneas. Tras siete días de prueba sin tarjeta de crédito se elige: una suscripción anual o un pago único, para siempre. El plan Familiar vale para quien compra y para los miembros de su grupo familiar de Google, hasta cinco.',
@@ -182,7 +182,7 @@ const es: Testi = {
         titolo: 'Qué se ve, una vez reunidas las cuentas',
         paragrafi: [
           'Con las cuentas reunidas, la app muestra la cartera entera en una sola divisa, el reparto entre tipos de activo y las ganancias y pérdidas de cada posición. Los objetivos dicen cuánto falta para la meta y cuánto aportar cada mes; el rebalanceo propone cómo volver a la asignación decidida.',
-          'El análisis con inteligencia artificial es opcional y usa Google Gemini, con una clave que el usuario introduce personalmente. Quien lo activa envía a Google la pregunta y la composición de la cartera: títulos, cantidades, precios medios. Las respuestas son ideas generadas por un modelo, no asesoramiento personalizado, y pueden contener errores: las decisiones siguen siendo de quien invierte.',
+          'El análisis con inteligencia artificial es opcional y usa Google Gemini, con una clave que el usuario introduce personalmente. Quien lo activa envía a Google la pregunta y datos de la cartera: un análisis envía siempre un resumen con el nombre e identificador de la cuenta; las posiciones y las demás secciones van cuando el análisis elegido las incluye, y el análisis completo, la opción predeterminada, las incluye ya marcadas, aunque se pueden desmarcar antes del envío; el perfil del inversor va solo si el usuario lo añade; el chat envía también las 10 posiciones de mayor valor y los mensajes anteriores de la conversación. La lista completa está en la política de privacidad. Las respuestas son ideas generadas por un modelo, no asesoramiento personalizado, y pueden contener errores: las decisiones siguen siendo de quien invierte.',
         ],
       },
     ],
@@ -211,9 +211,16 @@ const es: Testi = {
             'La cartera, nunca. Tampoco el recibo de la compra ni un identificador del dispositivo: la prueba de siete días y la suscripción se registran solo allí.',
         },
         {
-          termine: 'A terceros, solo si el usuario lo activa',
+          id: 'automatico',
+          termine: 'A Google, de forma automática',
           descrizione:
-            'Con la inteligencia artificial activada, la pregunta y la composición de la cartera (títulos, cantidades, precios medios) van a Google Gemini. Con los precios en tiempo real activados, los símbolos de los títulos van al proveedor elegido. En ambos casos la petición sale del teléfono y no pasa por PluriFin.',
+            'En Android, en cada inicio, la app pregunta a Google Play los precios de sus planes y, si no hay un plan de pago activo, si hay compras que restaurar. En la versión web el navegador descarga de fonts.gstatic.com, un servidor de Google, algunas fuentes que la app no incluye, y Google ve la dirección IP de la petición. De vez en cuando, como máximo una vez cada 90 días, la app puede abrir la ventana de reseñas de Google Play: lo que se escribe ahí lo gestiona Google. «Borrar Todos los Datos» borra también la fecha de la última solicitud, así que tras el borrado la ventana puede volver antes de los 90 días. En algunos dispositivos Android, al abrir los Ajustes, la comprobación del bootloader hace que el sistema operativo pida a los servidores de Google sus propias claves de atestación: es una función del sistema, a la que la app no añade datos. Ninguna de estas peticiones contiene la cartera.',
+        },
+        {
+          id: 'su-richiesta',
+          termine: 'A terceros, si el usuario lo activa',
+          descrizione:
+            'Con la inteligencia artificial activada, la pregunta y datos de la cartera van a Google Gemini. Un análisis envía siempre un resumen (nombre e identificador de la cuenta, divisa, valor, coste, resultado y número de posiciones); las posiciones (hasta 50: títulos, cantidades, precios y resultados) y las demás secciones van cuando el análisis elegido las incluye, y el análisis completo, la opción predeterminada, las incluye ya marcadas: se pueden desmarcar antes del envío. El perfil del inversor (nombre, tipo de cuenta, edad, objetivos, patrimonio estimado) va solo si el usuario lo añade. El chat envía siempre el nombre de la cuenta, los totales, las 10 posiciones de mayor valor y los mensajes anteriores de la conversación. Con los precios en tiempo real activados, los símbolos de los títulos van al proveedor elegido. En ambos casos la petición sale del teléfono y no pasa por PluriFin.',
         },
         {
           termine: 'A quien aloja el sitio',
@@ -232,7 +239,7 @@ const es: Testi = {
         {
           termine: 'Salida',
           descrizione:
-            '«Exportar mis datos» genera un archivo JSON con todo el contenido; «Borrar todos los datos» lo elimina del teléfono.',
+            '«Exportar mis datos» genera un archivo JSON con los datos de la cartera, sin las claves API. Desde Ajustes una sola acción borra carteras, objetivos, ajustes y claves guardadas y apaga el diagnóstico de fallos; se mantienen, entre otras cosas, el registro de consentimientos y los archivos que exportaste, como explica la Política de privacidad. Al desinstalar la app de Android se elimina todo lo que la app conserva; en la versión web, al borrar los datos del sitio en el navegador.',
         },
       ],
       chiusa: 'El texto completo está en la política de privacidad, en seis idiomas.',

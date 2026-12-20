@@ -165,7 +165,9 @@ test('legali: il testo e\' quello di prima, con la sua versione, le sue tabelle 
   // fisso le avrebbe date per perse o, peggio, avrebbe chiesto quelle vecchie.
   assert.equal((privacy.match(/<div class="table-wrap">/g) ?? []).length, tabelleSorgente('it'));
   assert.match(testo, /Versione : \d+\.\d+\.\d+/);
-  for (const frase of ['Forma giuridica : persona fisica (sviluppatore indipendente)', 'gdpr@plurifin.app', 'Titolare del trattamento']) {
+  // S424 (PMSITE): la 1.0.6 ha fuso la riga "Forma giuridica" in quella del
+  // Titolare (9a66b1e); la forma giuridica resta obbligatoria, col marchio.
+  for (const frase of ['persona fisica (sviluppatore indipendente), che opera con il marchio PluriFin', 'gdpr@plurifin.app', 'Titolare del trattamento']) {
     assert.ok(testo.includes(frase), `privacy: manca ${frase}`);
   }
   // S398 (PM_TERMINI): /terms e /disclaimer non sono piu' il testo breve del

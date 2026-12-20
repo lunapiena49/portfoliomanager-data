@@ -22,7 +22,12 @@ function copia(t, valore = null) {
   t.after(() => rmSync(dir, { recursive: true, force: true }));
   const f = path.join(dir, 'avviso-legale.mjs');
   copyFileSync(VERO, f);
-  const testo = readFileSync(f, 'utf8').replace(/^  pubblicato: (null|'[^']*'),$/m, `  pubblicato: ${valore === null ? 'null' : `'${valore}'`},`);
+  // S424: the documents of the copy are dated 2026-11-22, the day the dates
+  // of these legs were chosen around; with the live dates a later document
+  // (privacy 1.0.6, 2026-12-20) made the module refuse every day before it.
+  const testo = readFileSync(f, 'utf8')
+    .replace(/^  pubblicato: (null|'[^']*'),$/m, `  pubblicato: ${valore === null ? 'null' : `'${valore}'`},`)
+    .replace(/aggiornato: '\d{4}-\d{2}-\d{2}'/g, "aggiornato: '2026-11-22'");
   writeFileSync(f, testo, 'utf8');
   return f;
 }
@@ -35,8 +40,14 @@ function cli(args, tz) {
 }
 
 test('il file vero ha una sola riga pubblicato, nella forma che lo script riscrive', () => {
-  const r = nuovoTesto(readFileSync(VERO, 'utf8'), '2026-12-01', { spostaAvanti: true });
-  assert.ok(r.cambiato || r.attuale === '2026-12-01');
+  // S424 PMPUB: il giorno di prova era '2026-12-01'. Con il file vero
+  // pubblicato DOPO (2026-12-20, privacy 1.0.6) nuovoTesto rifiutava "mai
+  // indietro" e il test cadeva per la data, non per la forma. Un giorno che
+  // nessun file vero supera prova la forma e basta.
+  const r = nuovoTesto(readFileSync(VERO, 'utf8'), '9999-12-31', { spostaAvanti: true });
+  assert.ok(r.cambiato);
+  assert.match(r.testo, /^ {2}pubblicato: '9999-12-31',$/m);
+  assert.throws(() => nuovoTesto(`${readFileSync(VERO, 'utf8')}\n  pubblicato: null,\n`, '9999-12-31', { spostaAvanti: true }), /UNA riga/);
 });
 
 test('23:30 UTC d\'inverno = giorno dopo a Roma: scrive quello, con qualunque TZ della macchina', async (t) => {

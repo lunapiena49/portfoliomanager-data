@@ -1,36 +1,36 @@
 {
-    "generated_at":  "2026-11-23T08:19:55Z",
+    "generated_at":  "2026-12-20T18:50:03Z",
     "docs":  {
                  "privacy":  {
                                  "it":  {
                                             "output_path":  "dist\\legal\\it\\privacy.html",
                                             "source_path":  "assets\\legal\\it\\privacy_policy.md",
-                                            "sha256":  "9be027b35b5b283b0c59f5a0db988ce00a8a41041f77f904d79d02ac576bd0e2"
+                                            "sha256":  "ada99c7266b3d3870bcbed7c50b90f3e9dc9bb4e035a7918b7e75cbd4f0c2ac2"
                                         },
                                  "es":  {
                                             "output_path":  "dist\\legal\\es\\privacy.html",
                                             "source_path":  "assets\\legal\\es\\privacy_policy.md",
-                                            "sha256":  "9540d57961e579e7c2d0d74d09c0f8c30077609037575bb2c2bd1ba2a96120f5"
+                                            "sha256":  "5d1b89a400588a830f8a7e9ae82d279fcfab09cac2c42dd914a683d79041d24a"
                                         },
                                  "fr":  {
                                             "output_path":  "dist\\legal\\fr\\privacy.html",
                                             "source_path":  "assets\\legal\\fr\\privacy_policy.md",
-                                            "sha256":  "de09158e72c00a1d5c646d176bf008aa69b763858adce377665989ad4952bdf4"
+                                            "sha256":  "ad98bd63be383f0204020a7bf8f74f79556d387396faa39a67391f66c99ac5f5"
                                         },
                                  "pt":  {
                                             "output_path":  "dist\\legal\\pt\\privacy.html",
                                             "source_path":  "assets\\legal\\pt\\privacy_policy.md",
-                                            "sha256":  "e86a5b5795168d422d043fe00fc680fde7a0206917d65d6e5f26777e1965a341"
+                                            "sha256":  "6f4f0cfc1183d5bc1fd8e86e6f87a29e67172dc4e99a58aae448479bf502d784"
                                         },
                                  "de":  {
                                             "output_path":  "dist\\legal\\de\\privacy.html",
                                             "source_path":  "assets\\legal\\de\\privacy_policy.md",
-                                            "sha256":  "652c1d851972c3392dd84e7dcc050a12aa331b0b04fbae86ddff3493d9efce8a"
+                                            "sha256":  "6d065a6479b0c515fd2266e8fd636ddb0db3554f66faf9790eee4bf90de73d75"
                                         },
                                  "en":  {
                                             "output_path":  "dist\\legal\\en\\privacy.html",
                                             "source_path":  "assets\\legal\\en\\privacy_policy.md",
-                                            "sha256":  "d37c639a0cad26fd4cc7e832f5eb73a7adbab6218fa4fa36b898617504f9bb6e"
+                                            "sha256":  "a52c7ce299c6dcf21a8c86c6b434fb860e41550c84e2789c900a3d861bac23a7"
                                         }
                              },
                  "disclaimer":  {

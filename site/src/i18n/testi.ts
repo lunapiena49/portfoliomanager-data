@@ -33,6 +33,12 @@ export interface Capitolo {
 
 /** Una riga di elenco descrittivo: termine e sua spiegazione. */
 export interface Voce {
+  /**
+   * Nome stabile della voce, per i presidi che la cercano in ogni lingua
+   * (non si mostra). In `finance.dati`: `automatico` (i flussi verso Google
+   * che partono senza che l'utente accenda nulla) e `su-richiesta`.
+   */
+  id?: string;
   termine: string;
   descrizione: string;
 }

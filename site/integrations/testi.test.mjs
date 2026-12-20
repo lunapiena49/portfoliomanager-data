@@ -34,6 +34,14 @@
 //    bei, esta' no), che non ha un verbo di scaricamento;
 //  - il nome del negozio vale anche col trattino (Play-Store, Google-Play);
 //  - le chiavi ammesse e `primaDellaScheda` sono verificate in ogni lingua.
+//
+// S424, corsia PMSITE: un TERZO permesso, non di pagamento ma di INFORMATIVA.
+// Il riassunto della privacy (`finance.dati`) taceva che l'app Android
+// interroga Google Play a ogni avvio (privacy 1.0.6, sez. 2 e 4.2;
+// `subscription_bloc.dart` `catalog()` al caricamento): dirlo e' un obbligo,
+// non una pubblicita'. Il nome e' ammesso SOLO nella descrizione della voce
+// `id: 'automatico'` di `finance.dati.voci`, e li' le forme che fanno di
+// Google Play un luogo da cui si prende l'app restano vietate.
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import path from 'node:path';
@@ -64,6 +72,19 @@ export function chiaviDiPagamento(t) {
   const prefissi = ['prezzi.nota'];
   (t?.prezzi?.capitoli ?? []).forEach((c, i) => {
     if (CAPITOLI_DI_PAGAMENTO.includes(c.id)) prefissi.push(`prezzi.capitoli[${i}].`);
+  });
+  return prefissi;
+}
+
+/**
+ * Le chiavi dove Google Play si puo' nominare come destinatario di un flusso
+ * automatico che l'informativa dichiara: la sola descrizione della voce
+ * `automatico` del riassunto della privacy.
+ */
+export function chiaviDiInformativa(t) {
+  const prefissi = [];
+  (t?.finance?.dati?.voci ?? []).forEach((v, i) => {
+    if (v?.id === 'automatico') prefissi.push(`finance.dati.voci[${i}].descrizione`);
   });
   return prefissi;
 }
@@ -104,7 +125,7 @@ const LUOGO = [
 
 /** I difetti di un dizionario: [] se regge. */
 export function difettiPlay(t) {
-  const pagamento = chiaviDiPagamento(t);
+  const pagamento = [...chiaviDiPagamento(t), ...chiaviDiInformativa(t)];
   const difetti = [];
   for (const [chiave, v] of foglie(t)) {
     if (SCHEDA.test(chiave) || !NOME.test(v)) continue;
@@ -372,4 +393,41 @@ test('mutante: la frase tolta dalla pagina, o mostrata sempre, viene fermata', (
   assert.equal(difettiPrezzi(buona.replace('{!pmSuPlay && <p>{p.primaDellaScheda}</p>}', '')).length, 1);
   assert.equal(difettiPrezzi(buona.replace('{!pmSuPlay && ', '{')).length, 1);
   assert.equal(difettiPrezzi(buona.replace('{pmSuPlay && <p>{p.suPlay}</p>}', '<p>{p.suPlay}</p>')).length, 1);
+});
+
+test('testi: il permesso di informativa esiste in ogni lingua, una volta sola, e nomina davvero Google Play', async () => {
+  for (const file of dizionari) {
+    const t = await carica(file);
+    const chiavi = chiaviDiInformativa(t);
+    assert.deepEqual(chiavi.length, 1, `${file}: voce 'automatico' di finance.dati assente o doppia`);
+    const i = t.finance.dati.voci.findIndex((v) => v.id === 'automatico');
+    assert.match(t.finance.dati.voci[i].descrizione, NOME, `${file}: la voce automatico non nomina Google Play`);
+    assert.doesNotMatch(t.finance.dati.voci[i].termine, NOME, `${file}: il termine non e' coperto dal permesso`);
+  }
+});
+
+test('mutante, sei lingue: la frase VERA di azioni.play nella voce automatico viene fermata come luogo', async () => {
+  for (const file of dizionari) {
+    const m = copia(await carica(file));
+    const i = m.finance.dati.voci.findIndex((v) => v.id === 'automatico');
+    m.finance.dati.voci[i].descrizione = `${m.comune.azioni.play}.`;
+    const d = difettiPlay(m);
+    assert.equal(d.length, 1, `${file}: "${m.comune.azioni.play}" passa nella voce automatico`);
+    assert.match(d[0], /luogo da cui si prende/);
+  }
+});
+
+test('confine: il permesso di informativa vale per la voce automatico e per nessun\'altra voce di finance.dati', async () => {
+  const t = copia(await carica('it.ts'));
+  const i = t.finance.dati.voci.findIndex((v) => v.id === 'automatico');
+  const frase = t.finance.dati.voci[i].descrizione;
+  const j = t.finance.dati.voci.findIndex((v) => v.id === 'su-richiesta');
+  t.finance.dati.voci[j].descrizione = frase;
+  const d = difettiPlay(t);
+  assert.equal(d.length, 1);
+  assert.match(d[0], new RegExp(`^finance\\.dati\\.voci\\[${j}\\]\\.descrizione: nomina Google Play fuori`));
+  // Senza l'id la voce perde il permesso: il nome torna un difetto.
+  const u = copia(await carica('it.ts'));
+  delete u.finance.dati.voci[i].id;
+  assert.equal(difettiPlay(u).length, 1);
 });
