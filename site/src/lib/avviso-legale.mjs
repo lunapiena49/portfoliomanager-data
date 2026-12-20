@@ -40,9 +40,16 @@
 // Termini 1.1.2 e disclaimer 1.0.1 sono in linea dal 2026-11-23 (PR #99), e
 // l'avviso continua a nominarli (la loro promessa di 30 giorni scade il
 // 2026-12-23: con il nuovo giorno restano nell'avviso piu' a lungo, mai meno).
-// Per questo la frase nelle sei lingue dice "una modifica ai documenti legali"
-// e l'elenco dice le versioni in vigore, non "nuove versioni di tre documenti"
-// (integrations/avviso-legale.test.mjs, TUTTI_NUOVI).
+// Per questo la frase nelle sei lingue non dice "nuove versioni di tre
+// documenti" (integrations/avviso-legale.test.mjs, TUTTI_NUOVI) e l'elenco dice
+// le versioni in vigore.
+// S424 PMNOTICE (verdetto DOCPRIV5, W1): "una modifica ai documenti legali" non
+// diceva QUALE documento e' cambiato, e un lettore poteva credere cambiati anche
+// i Termini. Ogni documento porta ora `cambiato` (vero = cambia in QUESTA
+// pubblicazione) e la frase di ogni lingua nomina, con l'etichetta dell'elenco,
+// i documenti cambiati e nessun altro: lo pretende fraseNominaCambiati, alla
+// build (components/giorno/AvvisoLegale.astro) e nei test. Una pubblicazione
+// che cambia un altro documento aggiorna `cambiato` e la frase insieme.
 // ASCII-only: questo file e' codice.
 
 export const AVVISO_LEGALE = Object.freeze({
@@ -53,11 +60,13 @@ export const AVVISO_LEGALE = Object.freeze({
   giorni: 30,
   /** I documenti annunciati: `id` = nome del file in /legal/<lingua>/ (lo
    *  scrive scripts/legal/build_legal_html.ps1 dell'app), `sorgente` = file in
-   *  assets/legal/<lingua>/ dell'app; versione e data della sua testata. */
+   *  assets/legal/<lingua>/ dell'app; versione e data della sua testata;
+   *  `cambiato` = la pubblicazione di `pubblicato` porta in linea una sua
+   *  versione nuova (la frase lo nomina). */
   documenti: Object.freeze([
-    Object.freeze({ id: 'privacy', sorgente: 'privacy_policy', versione: '1.0.6', aggiornato: '2026-12-20' }),
-    Object.freeze({ id: 'terms', sorgente: 'terms_of_service', versione: '1.1.2', aggiornato: '2026-11-22' }),
-    Object.freeze({ id: 'disclaimer', sorgente: 'disclaimer_financial', versione: '1.0.1', aggiornato: '2026-11-22' }),
+    Object.freeze({ id: 'privacy', sorgente: 'privacy_policy', versione: '1.0.6', aggiornato: '2026-12-20', cambiato: true }),
+    Object.freeze({ id: 'terms', sorgente: 'terms_of_service', versione: '1.1.2', aggiornato: '2026-11-22', cambiato: false }),
+    Object.freeze({ id: 'disclaimer', sorgente: 'disclaimer_financial', versione: '1.0.1', aggiornato: '2026-11-22', cambiato: false }),
   ]),
 });
 
@@ -210,6 +219,30 @@ export function documento(id, avviso = AVVISO_LEGALE) {
   const d = avviso.documenti.find((x) => x.id === id);
   if (!d) throw new Error(`avviso-legale: documento sconosciuto "${id}"`);
   return d;
+}
+
+/** Che cosa manca o avanza alla frase per dire QUALE documento e' cambiato
+ *  (S424, verdetto DOCPRIV5 W1). `etichette` = t.comune.avvisoLegale.documenti
+ *  della lingua (le stesse parole dell'elenco). Pretende che la frase contenga,
+ *  senza badare alle maiuscole, l'etichetta di ogni documento con `cambiato`
+ *  vero e di nessun documento con `cambiato` falso. Ritorna l'elenco dei difetti
+ *  ([] = va bene). Errore se i dati non reggono la domanda: `cambiato` non
+ *  booleano, nessun documento cambiato, etichetta assente. */
+export function fraseNominaCambiati(lingua, frase, etichette, avviso = AVVISO_LEGALE) {
+  const f = String(frase).toLowerCase();
+  const difetti = [];
+  let cambiati = 0;
+  for (const d of avviso.documenti) {
+    if (typeof d.cambiato !== 'boolean') throw new Error(`avviso-legale: ${d.id}.cambiato non e' vero/falso: ${String(d.cambiato)}`);
+    const e = etichette?.[d.id];
+    if (typeof e !== 'string' || !e.trim()) throw new Error(`avviso-legale: ${lingua}: manca l'etichetta di ${d.id}`);
+    const nomina = f.includes(e.trim().toLowerCase());
+    if (d.cambiato) cambiati += 1;
+    if (d.cambiato && !nomina) difetti.push(`${lingua}: la frase non nomina il documento cambiato ${d.id} ("${e}")`);
+    if (!d.cambiato && nomina) difetti.push(`${lingua}: la frase nomina ${d.id} ("${e}"), che non cambia`);
+  }
+  if (cambiati === 0) throw new Error('avviso-legale: nessun documento con cambiato vero: che cosa annuncia l\'avviso?');
+  return difetti;
 }
 
 /** Il documento pubblicato, nella lingua della pagina. */

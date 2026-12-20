@@ -15,6 +15,7 @@ import {
   adessoDellaBuild,
   avvisoAttivo,
   documento,
+  fraseNominaCambiati,
   indirizzoDocumento,
   pezziFrase,
 } from '../../lib/avviso-legale.mjs';
@@ -29,6 +30,12 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const attivo = avvisoAttivo(adessoDellaBuild(process.env));
 if (a.frase.split('{data}').length !== 2) {
   throw new Error(`AvvisoLegale: la frase "${lingua}" deve contenere {data} una volta sola: ${a.frase}`);
+}
+// La frase dice QUALE documento cambia (S424, DOCPRIV5 W1): se non nomina i
+// documenti con `cambiato` vero, o ne nomina uno che non cambia, la build si ferma.
+const difettiCambiati = attivo ? fraseNominaCambiati(lingua, a.frase, a.documenti) : [];
+if (difettiCambiati.length) {
+  throw new Error(`AvvisoLegale: ${difettiCambiati.join('; ')}`);
 }
 // Articolo eliso dell'italiano ("L'8") e "1er" del francese: src/lib/avviso-legale.mjs.
 const { prima, data, dopo } = attivo ? pezziFrase(lingua, a.frase) : { prima: '', data: '', dopo: '' };

@@ -49,7 +49,7 @@ const de: Testi = {
     datiEsempio: 'Beispieldaten.',
     avvisoLegale: {
       etichetta: 'Hinweis zu den Rechtsdokumenten',
-      frase: 'Am {data} hat PluriFin eine Änderung der Rechtsdokumente der App Portfolio Manager veröffentlicht. Die geltenden Fassungen sind:',
+      frase: 'Am {data} hat PluriFin die neue Fassung der Datenschutzerklärung für die App Portfolio Manager veröffentlicht. Die geltenden Fassungen sind:',
       documenti: { privacy: 'Datenschutzerklärung', terms: 'Nutzungsbedingungen', disclaimer: 'Finanz-Disclaimer' },
       e: ' und ',
     },

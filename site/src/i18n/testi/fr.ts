@@ -47,7 +47,7 @@ const fr: Testi = {
     datiEsempio: 'Données d’exemple.',
     avvisoLegale: {
       etichetta: 'Avis sur les documents juridiques',
-      frase: 'Le {data}, PluriFin a publié une modification des documents juridiques de l’application Portfolio Manager. Les versions en vigueur sont :',
+      frase: 'Le {data}, PluriFin a publié la nouvelle version de la politique de confidentialité de l’application Portfolio Manager. Les versions en vigueur sont :',
       documenti: { privacy: 'Politique de confidentialité', terms: 'Conditions de service', disclaimer: 'Avertissement financier' },
       e: ' et ',
     },
