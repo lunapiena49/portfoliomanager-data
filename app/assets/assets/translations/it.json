@@ -30,7 +30,7 @@
     "skip": "Salta",
     "close": "Chiudi",
     "dismiss": "Chiudi",
-    "yes": "Si",
+    "yes": "Sì",
     "no": "No",
     "ok": "OK",
     "clear": "Cancella",
@@ -76,7 +76,7 @@
       },
       "security": {
         "title": "Gestione chiavi orientata alla privacy",
-        "description": "Le chiavi API sono gestite localmente nelle impostazioni. Decidi tu provider, refresh dati e quando inviare richieste esterne."
+        "description": "Le chiavi API sono gestite localmente nelle impostazioni. Decidi tu se aggiungerle: senza la tua chiave, l'app non invia richieste ai fornitori che ne richiedono una."
       }
     },
     "disclosure": {
@@ -86,23 +86,23 @@
     "disclosure_required": "Conferma richiesta per procedere",
     "privacy": {
       "title": "La tua privacy, prima di tutto",
-      "intro": "Portfolio Manager e progettato per vivere sul tuo dispositivo. Prima di iniziare, leggi i principi che guidano il trattamento dei tuoi dati.",
+      "intro": "Portfolio Manager è progettato per vivere sul tuo dispositivo. Prima di iniziare, leggi i principi che guidano il trattamento dei tuoi dati.",
       "bullets": {
         "local": {
           "title": "Dati solo sul tuo dispositivo",
-          "description": "Portafogli, posizioni, obiettivi e impostazioni restano in locale. Non esiste un server dell'app a cui vengono inviati."
+          "description": "Portafogli, posizioni, obiettivi e impostazioni sono salvati su questo dispositivo e l'app non ha un server a cui inviarli. Escono dal dispositivo solo se usi una funzione che li richiede, come l'analisi AI con la tua chiave Gemini."
         },
         "keys": {
           "title": "Chiavi API protette dal sistema",
-          "description": "Le chiavi Gemini, EODHD e FMP sono cifrate tramite il keystore del sistema operativo (Keychain, Android Keystore, DPAPI)."
+          "description": "Nell'app Android le chiavi API sono cifrate tramite l'archivio sicuro del sistema operativo (Android Keystore). Nella versione web restano nel browser senza questa protezione."
         },
         "telemetry": {
           "title": "Nessun tracking analitico",
-          "description": "L'app non invia eventi di uso, non raccoglie identificativi, non integra SDK di analytics o crash reporting di terze parti."
+          "description": "L'app non invia eventi d'uso e non contiene SDK di analytics. Contiene Firebase Crashlytics per la diagnostica dei crash, solo su Android: è spenta finché non la attivi in Impostazioni > Privacy e, finché è spenta, non invia nulla."
         },
         "control": {
           "title": "Controllo totale sui tuoi dati",
-          "description": "Puoi cancellare tutto in qualsiasi momento dalle Impostazioni: una singola azione rimuove portafogli, obiettivi, cache e chiavi salvate."
+          "description": "Dalle Impostazioni una sola azione cancella portafogli, obiettivi, impostazioni e chiavi salvate e spegne la diagnostica dei crash; restano, tra l'altro, il registro dei consensi e i file che hai esportato, come spiega la Privacy Policy. Disinstallando l'app Android si elimina tutto ciò che l'app conserva; nella versione web, cancellando i dati del sito dal browser."
         }
       },
       "footnote": "Potrai rivedere queste informazioni in qualsiasi momento da Impostazioni > Rivedi onboarding."
@@ -125,18 +125,18 @@
         },
         "imports": {
           "title": "PortfolioManager/imports/",
-          "description": "Copia locale facoltativa dei CSV/PDF broker che importi, utile per rielaborare le righe senza dover ri-selezionare i file."
+          "description": "Cartella riservata alle importazioni. In questa versione resta vuota: l'app legge l'estratto che scegli e conserva solo i dati estratti, non una copia del file."
         },
         "exports": {
           "title": "PortfolioManager/exports/",
-          "description": "Backup JSON/PDF generati da te. Nessun file viene creato qui finche non richiedi esplicitamente un export."
+          "description": "Cartella in cui le versioni precedenti dell'app salvavano le esportazioni. In questa versione resta vuota: il file di esportazione lo salvi tu dove scegli, e «Cancella Tutti i Dati» elimina le copie rimaste."
         }
       },
-      "footnote": "Le chiavi API NON sono scritte in queste cartelle: usano il keystore cifrato del sistema operativo, non accessibile ad altre app."
+      "footnote": "Le chiavi API NON sono scritte in queste cartelle. Nell'app Android sono cifrate tramite l'archivio sicuro del sistema operativo (Android Keystore); nella versione web restano nel browser senza questa protezione."
     },
     "network": {
       "title": "Connessioni di rete dell'app",
-      "intro": "Questi sono gli unici server con cui Portfolio Manager comunica. Ogni flusso parte su tua iniziativa, nessun traffico in background.",
+      "intro": "Questi sono i server dei dati di mercato e delle funzioni facoltative. All'avvio l'app scarica i dati di mercato pubblici e, su Android, interroga Google Play su piani e acquisti; l'elenco completo, compresa la diagnostica dei crash, è nella Privacy Policy (sezione 4).",
       "bullets": {
         "snapshot": {
           "title": "Snapshot di mercato pubblici",
@@ -148,14 +148,14 @@
         },
         "eodhd": {
           "title": "EODHD (opzionale)",
-          "description": "Solo se inserisci una tua chiave EODHD: prezzi real-time. Sei tu a pagare il piano e a decidere quando interrogarlo."
+          "description": "Solo se inserisci una tua chiave EODHD: quando l'app carica o aggiorna i dati di mercato invia i ticker delle tue posizioni per ottenerne i prezzi. Il piano lo paghi tu, direttamente al fornitore."
         },
         "fmp": {
           "title": "Financial Modeling Prep (opzionale)",
-          "description": "Fallback prezzi se non vuoi usare EODHD. Anche qui richiede una tua chiave e parte solo su tua richiesta."
+          "description": "Solo se inserisci una tua chiave FMP: invia i ticker delle tue posizioni per i prezzi, se non hai una chiave EODHD, e può chiedere prezzi e variazioni dei titoli negli elenchi di mercato."
         }
       },
-      "footnote": "Tutte le chiamate di rete avvengono su tua iniziativa: aggiornamento prezzi, invio domanda AI, import broker."
+      "footnote": "Nessuna di queste connessioni contiene i dati del tuo portafoglio, salvo quelle che attivi tu con le tue chiavi: l'analisi AI (Gemini) e i prezzi delle tue posizioni (EODHD o FMP)."
     },
     "legal": {
       "title": "Accettazione legale obbligatoria",
@@ -169,7 +169,7 @@
         "financial_disclaimer": "Ho letto e accetto il Disclaimer finanziario"
       },
       "summary": {
-        "privacy_policy": "Come trattiamo i tuoi dati: solo locale, nessuna analytics, nessun server proprietario.",
+        "privacy_policy": "Come trattiamo i tuoi dati: i dati del portafoglio restano sul dispositivo, salvo che usi l'AI o i prezzi con le tue chiavi; nessuna analytics, nessun account.",
         "terms_of_service": "Regole d'uso dell'app, limiti di responsabilità e termini dell'abbonamento.",
         "financial_disclaimer": "L'app è uno strumento informativo. Nessun consiglio di investimento, nessuna garanzia di risultato."
       },
@@ -219,6 +219,10 @@
     "empty_portfolio": {
       "description": "Crea o importa un portafoglio per iniziare"
     },
+    "choose_portfolio": {
+      "title": "Scegli un portafoglio",
+      "description": "Nessun portafoglio è selezionato. Scegline uno per continuare."
+    },
     "error": {
       "title": "Impossibile caricare il portafoglio"
     },
@@ -236,7 +240,7 @@
     "rename_portfolio": "Rinomina Portafoglio",
     "portfolio_name": "Nome Portafoglio",
     "portfolio_name_hint": "es. Investimenti a Lungo Termine",
-    "portfolio_name_required": "Il nome del portafoglio e obbligatorio",
+    "portfolio_name_required": "Il nome del portafoglio è obbligatorio",
     "no_portfolio_to_add": "Crea o seleziona un portafoglio prima di aggiungere una posizione",
     "position": {
       "symbol": "Simbolo",
@@ -393,7 +397,7 @@
     "info": "Aggiungi una nuova posizione al tuo portafoglio. Utile per asset non inclusi nei tuoi file.",
     "add_button": "Aggiungi Posizione",
     "success": "Posizione aggiunta con successo!",
-    "field_required": "Questo campo e obbligatorio",
+    "field_required": "Questo campo è obbligatorio",
     "invalid_number": "Inserisci un numero valido",
     "must_be_positive": "Il valore deve essere maggiore di zero",
     "cost_basis_hint": "Lascia vuoto per usare il valore corrente"
@@ -426,8 +430,8 @@
     "thinking": "Sto pensando...",
     "suggestions": {
       "title": "Domande Suggerite",
-      "risk": "Qual e il livello di rischio del mio portafoglio?",
-      "diversification": "Quanto e diversificato il mio portafoglio?",
+      "risk": "Qual è il livello di rischio del mio portafoglio?",
+      "diversification": "Quanto è diversificato il mio portafoglio?",
       "performance": "Come sta performando il mio portafoglio?",
       "recommendations": "Quali miglioramenti suggerisci?"
     },
@@ -452,7 +456,7 @@
       },
       "diversification": {
         "title": "Diversificazione",
-        "description": "Quanto e ben distribuito il portafoglio fra asset, settori e regioni."
+        "description": "Quanto è ben distribuito il portafoglio fra asset, settori e regioni."
       },
       "performance": {
         "title": "Performance",
@@ -484,7 +488,7 @@
       "investor_profile": "Profilo investitore (età, obiettivi, patrimonio)"
     },
     "transparency": {
-      "title": "Cosa vedra l'AI",
+      "title": "Cosa vedrà l'AI",
       "subtitle": "Decidi quali dati condividere. La selezione viene dichiarata anche all'agente all'inizio del messaggio.",
       "required_by_preset": "Richiesto dal preset selezionato",
       "preview_button": "Anteprima del messaggio",
@@ -519,7 +523,7 @@
     "mover_filters_dialog_intro": "Per evitare penny stock, pump-and-dump e variazioni distorte da split o operazioni straordinarie, mostriamo solo titoli che superano questi filtri di qualità per ciascun timeframe:",
     "mover_filters_dialog_row": "Prezzo >= {minPrice} USD - controvalore minimo {dollarVolume} - variazione massima accettata: ±{maxAbsChange}%",
     "mover_filters_excluded_patterns": "Esclusi inoltre: warrant, diritti, unit e azioni privilegiate; per le finestre 1M e 1Y il titolo deve avere uno storico di scambi sufficiente (rispettivamente >=22 e >=200 giorni di trading nel database) per evitare IPO troppo recenti.",
-    "mover_filters_empty_state": "Nessun titolo investor-grade su questo timeframe nei dati attuali. I filtri escludono penny stock, pump-and-dump, e movimenti distorti da split. La lista si popolera al prossimo aggiornamento dei dati di mercato.",
+    "mover_filters_empty_state": "Nessun titolo investor-grade su questo timeframe nei dati attuali. I filtri escludono penny stock, pump-and-dump, e movimenti distorti da split. La lista si popolerà al prossimo aggiornamento dei dati di mercato.",
     "mover_filters_view_criteria": "Vedi i criteri",
     "mover_volume": "Volume: {volume}",
     "mover_dollar_volume": "Controvalore: {dollarVolume}",
@@ -540,7 +544,7 @@
     "portfolio_live_subtitle_no_key": "Nessuna fonte dati disponibile. Aggiungi chiave EODHD o FMP nelle Impostazioni.",
     "portfolio_live_optional_key_hint": "Opzionale: aggiungi la tua chiave API EODHD o FMP nelle Impostazioni per quotazioni in tempo reale",
     "live_positions": "Posizioni aggiornate",
-    "cash_included": "La liquidità e inclusa aritmeticamente nel valore totale",
+    "cash_included": "La liquidità è inclusa aritmeticamente nel valore totale",
     "updated_positions": "Posizioni aggiornate: {count}",
     "badges": {
       "source": "Fonte: {source}",
@@ -587,7 +591,7 @@
       "portfolio_value": "Valore Portafoglio",
       "over_allocated": "Sovra-allocato di {amount}%",
       "under_allocated": "Sotto-allocato di {amount}%",
-      "balanced": "Il portafoglio e bilanciato!"
+      "balanced": "Il portafoglio è bilanciato!"
     },
     "filter": {
       "changes_only": "Solo modifiche"
@@ -641,7 +645,8 @@
       "export": "Esporta Dati",
       "clear": "Cancella Tutti i Dati",
       "clear_confirm_message": "Questa azione elimina dati portafoglio, obiettivi, stato onboarding e impostazioni locali da questo dispositivo. Operazione irreversibile.",
-      "clear_success": "Tutti i dati locali sono stati eliminati correttamente"
+      "clear_success": "Tutti i dati locali sono stati eliminati correttamente",
+      "clear_failed": "Cancellazione non completata: alcuni dati potrebbero essere già stati eliminati. Riprova."
     },
     "ai": {
       "title": "Impostazioni AI",
@@ -659,8 +664,21 @@
         "title": "Diagnostica crash anonima",
         "subtitle": "Se attiva, in caso di crash invia stack trace, modello dispositivo e versione app a Firebase Crashlytics. Nessun dato del portafoglio incluso.",
         "disabled_on_web": "Non disponibile sul web.",
-        "not_active": "La diagnostica crash non è attiva in questa sessione. La tua scelta è salvata e verrà applicata non appena si avvierà."
+        "not_active": "La diagnostica crash non è attiva in questa sessione. La tua scelta è salvata e verrà applicata non appena si avvierà.",
+        "read_failed": "Non è stato possibile leggere la tua scelta salvata: per ora non puoi modificarla da qui. Non è stato cambiato nulla.",
+        "save_failed": "Non è stato possibile salvare la scelta. Riprova."
       }
+    },
+    "device_integrity": {
+      "banner_title": "Rilevati segni di root o jailbreak",
+      "banner_body": "Su un sistema modificato le protezioni del sistema operativo che custodiscono i tuoi dati e le chiavi API sono più deboli. L'app funziona normalmente e nulla viene bloccato. Il rilevamento è euristico e avviene solo su questo dispositivo: l'esito non viene inviato a nessuno.",
+      "dialog_title": "Dispositivo con root o jailbreak",
+      "dialog_body": "Su questo dispositivo sono stati rilevati segni di root o jailbreak. Puoi continuare a usare l'app: nulla viene bloccato. Su un sistema modificato, però, le protezioni del sistema operativo che custodiscono i tuoi dati e le chiavi API sono più deboli. Il controllo avviene solo su questo dispositivo e l'esito non viene inviato a nessuno. Questo avviso resta visibile in Impostazioni.",
+      "dialog_ack": "Ho capito"
+    },
+    "bootloader_unlocked": {
+      "banner_title": "Bootloader sbloccato",
+      "banner_body": "Il bootloader di questo dispositivo è sbloccato: all'avvio il dispositivo non garantisce più che il sistema operativo sia quello originale. Di per sé non è un segno di root, ma rende più facile modificare il sistema senza che si noti. L'app funziona normalmente e nulla viene bloccato. Il controllo avviene su questo dispositivo e l'app non invia nulla."
     },
     "subscription": {
       "title": "Abbonamento",
@@ -699,20 +717,20 @@
       "intro": "Configura uno o più provider per ottenere quotazioni storiche e in tempo reale. Senza nessuna chiave l'app usa lo snapshot giornaliero gratuito (aggiornato una volta al giorno alle 22:35 UTC dalla pipeline pubblica).",
       "refresh_interval": {
         "title": "Frequenza di aggiornamento",
-        "description": "Sceglie ogni quanto i prezzi delle posizioni vengono considerati \"vecchi\" e quindi rifetchati. Più corto e più chiamate consumi sul tier gratuito del provider; più lungo e più risparmi ma le quotazioni restano stantie. La formula: chiamate al giorno = posizioni x refresh al giorno.",
+        "description": "Ogni quanto l'app aggiorna da sola i prezzi delle posizioni, solo mentre è aperta in primo piano: mai in background, dove si ferma anche l'aggiornamento in corso. Con una chiave EODHD o FMP ogni aggiornamento costa una chiamata per posizione (con EODHD fino a due), più le eventuali ripetizioni; senza chiave rilegge lo snapshot pubblico, che cambia una volta al giorno. Il pulsante Aggiorna e il trascinamento verso il basso nel Mercato aggiornano subito, tranne mentre un aggiornamento è già in corso.",
         "options": {
-          "manual": "Manuale (solo on demand)",
-          "hourly": "Ogni ora (~24 chiamate/giorno per posizione)",
-          "every4h": "Ogni 4 ore (~6 chiamate/giorno per posizione)",
-          "every12h": "Ogni 12 ore (~2 chiamate/giorno per posizione)",
-          "daily": "Giornaliera (1 chiamata/giorno per posizione)"
+          "manual": "Manuale (solo quando tocchi Aggiorna)",
+          "hourly": "Ogni ora",
+          "every4h": "Ogni 4 ore",
+          "every12h": "Ogni 12 ore",
+          "daily": "Giornaliera"
         },
         "descriptions": {
-          "manual": "Nessun fetch automatico: rinfreschi solo quando tocchi 'Aggiorna'. Zero chiamate API finche non vuoi tu. Consigliato se hai un tier free molto stretto.",
-          "hourly": "Adatto solo a tier generosi (Finnhub 60/min, Twelve Data 800/giorno). Con 30 posizioni servono ~720 chiamate/giorno: ben oltre tier free di Alpha Vantage o Marketstack.",
-          "every4h": "Bilanciato: 6 chiamate/posizione/giorno. Perfetto per Twelve Data (800/giorno = 130 posizioni) e Tiingo (50 simboli/ora). Default consigliato per tier free standard.",
-          "every12h": "Conservativo: 2 chiamate/posizione/giorno. Si adatta al tier free di FMP (250/giorno = 125 posizioni) e tier comfort di Polygon.",
-          "daily": "Risparmio massimo: 1 chiamata/posizione/giorno. Compatibile anche con Alpha Vantage (25/giorno = 25 posizioni). Allineato con la cadenza dello snapshot pubblico."
+          "manual": "Nessun aggiornamento automatico, nemmeno all'apertura: i prezzi cambiano solo quando tocchi Aggiorna, trascini verso il basso nel Mercato o salvi una chiave. Nessuna chiamata ai fornitori finché non lo chiedi tu.",
+          "hourly": "Fino a 24 aggiornamenti al giorno, se l'app resta aperta. Con 30 posizioni e una chiave FMP sono fino a 720 chiamate al giorno, più le eventuali ripetizioni: oltre il piano gratuito (250).",
+          "every4h": "Fino a 6 aggiornamenti al giorno. Con il piano gratuito FMP (250 chiamate al giorno) bastano per circa 40 posizioni, se nessuna richiesta va ripetuta.",
+          "every12h": "Fino a 2 aggiornamenti al giorno. Con il piano gratuito FMP bastano per circa 125 posizioni, se nessuna richiesta va ripetuta.",
+          "daily": "Al massimo un aggiornamento al giorno (predefinita). Senza chiave segue il ritmo dello snapshot pubblico, che cambia una volta al giorno."
         }
       }
     },
@@ -726,7 +744,7 @@
       "signup": "Registrati",
       "docs": "Docs",
       "url_copied": "Link copiato negli appunti",
-      "no_key_required": "Nessuna chiave necessaria: questo provider e pubblico.",
+      "no_key_required": "Nessuna chiave necessaria: questo provider è pubblico.",
       "tag_realtime": "Real-time",
       "tag_historic": "Storico",
       "eodhd": {
@@ -751,7 +769,7 @@
       },
       "finnhub": {
         "short": "Quote real-time US + news + earnings.",
-        "description": "Finnhub copre quote real-time US, candele OHLC, fundamentals, company news, earnings calendar e symbol search. Endpoint corrente: https://finnhub.io/api/v1 con parametro token. Il piano free e generoso sul rate limit.",
+        "description": "Finnhub copre quote real-time US, candele OHLC, fundamentals, company news, earnings calendar e symbol search. Endpoint corrente: https://finnhub.io/api/v1 con parametro token. Il piano free è generoso sul rate limit.",
         "free_quota": "Tier free: 60 chiamate/minuto su tutti gli endpoint base US. Ideale per refresh frequenti."
       },
       "polygon": {
@@ -761,7 +779,7 @@
       },
       "marketstack": {
         "short": "EOD globale 30.000+ ticker (apilayer).",
-        "description": "Marketstack (apilayer) e specializzato su EOD storici globali su 30.000+ ticker. Endpoint corrente: https://api.marketstack.com/v2 con parametro access_key. Su tier free l'endpoint richiede HTTP non HTTPS.",
+        "description": "Marketstack (apilayer) è specializzato su EOD storici globali su 30.000+ ticker. Endpoint corrente: https://api.marketstack.com/v2 con parametro access_key. Su tier free l'endpoint richiede HTTP non HTTPS.",
         "free_quota": "Tier free: 100 chiamate/mese (piano Free) o 1.000/mese (piano Free 1K aggiornato). EOD only, max 12 mesi di storico."
       },
       "tiingo": {
@@ -776,7 +794,7 @@
       },
       "stooq": {
         "short": "CSV pubblici free, no chiave.",
-        "description": "Stooq pubblica CSV gratuiti di EOD su 12.000+ titoli, indici, ETF, forex e crypto. Nessuna chiave: scarichi direttamente da https://stooq.com/q/d/l/?s=<ticker>&i=d. Ottimo come fallback gratuito ma senza SLA ne real-time.",
+        "description": "Stooq pubblica CSV gratuiti di EOD su 12.000+ titoli, indici, ETF, forex e crypto. Nessuna chiave: scarichi direttamente da https://stooq.com/q/d/l/?s=<ticker>&i=d. Ottimo come fallback gratuito ma senza SLA né real-time.",
         "free_quota": "Nessun rate limit dichiarato, ma rispetta un uso umano (no scraping massivo). Ideale come fallback gratuito storico."
       }
     },
@@ -785,7 +803,7 @@
       "version": "Versione",
       "review_onboarding": "Rivedi onboarding",
       "legal_documents": "Documenti legali",
-      "onboarding_reset_message": "Onboarding ripristinato. L'app riaprira il flusso di onboarding.",
+      "onboarding_reset_message": "Onboarding ripristinato. L'app riaprirà il flusso di onboarding.",
       "app_info": {
         "title": "Info app",
         "tagline": "Portfolio Manager privacy-first per investitori retail",
@@ -810,12 +828,12 @@
       "overview": {
         "title": "Panoramica e architettura",
         "content": "Cos'è Portfolio Manager, su quali piattaforme gira e come è costruito.",
-        "details": "**Cos'è Portfolio Manager**\nUn'applicazione multi-piattaforma per la gestione del portafoglio investimenti: importi estratti broker (CSV/PDF), monitori allocazione e performance, definisci obiettivi e piani di ribilanciamento, leggi movimenti di mercato e ottieni analisi AI sul tuo portafoglio. Tutto resta sul dispositivo: nessun account remoto, nessun cloud privato, nessuna telemetria.\n\n**Piattaforme supportate**\n- Mobile: Android, iOS\n- Web: Chrome, Edge, Firefox, Safari\n- Desktop: Windows, Linux, macOS\nLa stessa codebase Flutter alimenta tutte le piattaforme con UI responsive (mobile-first, adattamento automatico desktop e tablet).\n\n**Stack tecnico**\n- Flutter 3 + Dart 3 per la UI multi-piattaforma\n- flutter_bloc per lo state management (un evento → una transizione di stato, niente side-effect nei widget)\n- Hive (NoSQL locale) per portafogli, obiettivi e impostazioni\n- shared_preferences per flag di stato (lingua, completamento onboarding, disclosure)\n- flutter_secure_storage per le API key (Keychain iOS, DPAPI Windows, libsecret Linux, Web Crypto su browser)\n- dio + retrofit + interceptor di retry per le chiamate HTTP\n- easy_localization per le 6 lingue supportate (it / en / es / fr / de / pt)\n- go_router per navigazione, deep link e ripristino dell'ultima route\n- syncfusion_flutter_charts e fl_chart per visualizzazioni\n\n**Filosofia di design**\n- **Privacy-first**: nessun account, nessuna telemetria, nessun analytics di terze parti. Le chiavi API e i dati di portafoglio vivono nel solo dispositivo.\n- **Open data**: i dati di mercato gratuiti vengono da una pipeline pubblica (GitHub Actions + GitHub Pages) ispezionabile e riproducibile.\n- **Modulare e feature-first**: ogni area dell'app è isolata in `lib/features/<area>/` con BLoC dedicato, entità di dominio e widget di presentazione.\n- **Tre livelli di robustezza prezzo**: l'app prova fonti multiple in cascata e degrada con grazia se una chiave manca o un provider è giù.\n\n**Mappa delle aree**\n- Portafoglio: posizioni, valore totale, allocazione, treemap\n- Mercato: top movers giornalieri, calendario economico\n- Ribilanciamento: pesi target e delta calcolati\n- Obiettivi: target, milestone, sincronizzazione con il portafoglio\n- Analisi AI: report Gemini con preset e pannello trasparenza\n- Impostazioni: lingua, valuta, tema, chiavi API, reset dati"
+        "details": "**Cos'è Portfolio Manager**\nUn'applicazione multi-piattaforma per la gestione del portafoglio investimenti: importi estratti broker (CSV/PDF), monitori allocazione e performance, definisci obiettivi e piani di ribilanciamento, leggi movimenti di mercato e ottieni analisi AI sul tuo portafoglio. I dati del portafoglio restano sul dispositivo: nessun account, nessun server PluriFin che li riceve, nessuno strumento di analisi dell'uso. La diagnostica dei crash è facoltativa: solo su Android, e spenta finché non la accendi.\n\n**Piattaforme supportate**\n- Distribuite: app Android (Google Play) e versione web\n- iOS e desktop: non distribuiti in questa versione\nLa stessa codebase Flutter alimenta l'app Android e la versione web con UI responsive (mobile-first, adattamento automatico desktop e tablet).\n\n**Stack tecnico**\n- Flutter 3 + Dart 3 per la UI multi-piattaforma\n- flutter_bloc per lo state management (un evento → una transizione di stato, niente side-effect nei widget)\n- Hive (NoSQL locale) per portafogli, obiettivi e impostazioni, compresa la lingua scelta\n- shared_preferences per flag di stato (completamento onboarding, disclosure) e per la copia della lingua che tiene easy_localization\n- flutter_secure_storage per le API key (Keychain iOS, DPAPI Windows, libsecret Linux, Web Crypto su browser)\n- dio + retrofit + interceptor di retry per le chiamate HTTP\n- easy_localization per le 6 lingue supportate (it / en / es / fr / de / pt)\n- go_router per navigazione, deep link e ripristino dell'ultima route\n- syncfusion_flutter_charts e fl_chart per visualizzazioni\n\n**Filosofia di design**\n- **Privacy-first**: nessun account, nessuna pubblicità, nessuno strumento di analisi dell'uso; la diagnostica dei crash parte solo se la attivi. Chiavi API e dati del portafoglio sono conservati solo sul dispositivo e ne escono solo per le funzioni che attivi tu.\n- **Open data**: i dati di mercato gratuiti vengono da una pipeline pubblica (GitHub Actions + GitHub Pages) ispezionabile e riproducibile.\n- **Modulare e feature-first**: ogni area dell'app è isolata in `lib/features/<area>/` con BLoC dedicato, entità di dominio e widget di presentazione.\n- **Tre livelli di robustezza prezzo**: l'app prova fonti multiple in cascata e degrada con grazia se una chiave manca o un provider è giù.\n\n**Mappa delle aree**\n- Portafoglio: posizioni, valore totale, allocazione, treemap\n- Mercato: top movers giornalieri, calendario economico\n- Ribilanciamento: pesi target e delta calcolati\n- Obiettivi: target, milestone, sincronizzazione con il portafoglio\n- Analisi AI: report Gemini con preset e pannello trasparenza\n- Impostazioni: lingua, valuta, tema, chiavi API, esportazione e cancellazione dei dati, diagnostica dei crash"
       },
       "getting_started": {
         "title": "Per iniziare",
         "content": "Primo avvio passo-passo: dalla scelta della lingua alla prima analisi.",
-        "details": "**Primo avvio**\n1. **Lingua e valuta base** — alla prima apertura scegli la lingua dell'interfaccia e la valuta in cui vedrai totali e P&L (puoi cambiarle in seguito da Impostazioni → Generali).\n2. **Onboarding multi-step** — un tour delle aree principali (importazione, analisi, obiettivi, mercato).\n3. **Disclosure interattive** — tre schermate di consenso (Privacy, Storage locale, Connessioni di rete) che spiegano cosa l'app fa e non fa. Il consenso è obbligatorio per procedere e versionato (`*_v1`): se le policy cambiano in futuro le rivedrai.\n4. **Home con bottom navigation** — quattro schede: Portafoglio, Mercato, Ribilanciamento, Obiettivi.\n\n**Crea il primo portafoglio**\n- Tocca \"Crea portafoglio\" per partire vuoto e aggiungere posizioni manualmente, oppure\n- Tocca \"Importa\" per caricare un estratto del tuo broker (CSV o PDF).\n\n**Configurazione consigliata (opzionale)**\n- Apri Impostazioni → AI e inserisci la chiave Gemini per attivare le analisi AI e la chat.\n- Aggiungi le chiavi EODHD e/o FMP per quotazioni live e fallback prezzi.\nL'app funziona anche senza alcuna chiave: i top movers di mercato sono pubblici e gratuiti.\n\n**Note UX cross-device**\n- Su mobile: card scrollabili, spaziatura adattiva tramite flutter_screenutil, gesti tap/long-press.\n- Su desktop/web: stesso ordine di funzioni, larghezza piena, hover sui grafici.\n- Tema light/dark/system con cambio a runtime.\n\n**Ripristino sessione**\nSe chiudi l'app e la riapri entro pochi minuti, lo splash ti riporta direttamente sulla pagina su cui eri (best-effort, fallback su Home)."
+        "details": "**Primo avvio**\n1. **Lingua e valuta base** — alla prima apertura scegli la lingua dell'interfaccia e la valuta in cui vedrai totali e P&L (puoi cambiarle in seguito da Impostazioni → Generali).\n2. **Onboarding multi-step** — un tour delle aree principali (importazione, analisi, obiettivi, mercato).\n3. **Disclosure interattive e documenti legali** — tre schermate (privacy, archiviazione dei dati, connessioni di rete) spiegano cosa l'app fa e non fa, e vanno confermate per procedere; nell'ultimo passaggio accetti Privacy Policy, Termini di Servizio e Disclaimer finanziario. Se uno di questi documenti cambia versione, al primo avvio dopo l'aggiornamento dell'app torni alla presentazione iniziale per accettarlo di nuovo.\n4. **Home con bottom navigation** — quattro schede: Portafoglio, Mercato, Ribilanciamento, Obiettivi.\n\n**Crea il primo portafoglio**\n- Tocca \"Crea portafoglio\" per partire vuoto e aggiungere posizioni manualmente, oppure\n- Tocca \"Importa\" per caricare un estratto del tuo broker (CSV o PDF).\n\n**Configurazione consigliata (opzionale)**\n- Apri Impostazioni → AI e inserisci la chiave Gemini per attivare le analisi AI e la chat.\n- Aggiungi le chiavi EODHD e/o FMP per quotazioni live e fallback prezzi.\nL'app funziona anche senza alcuna chiave: i top movers di mercato sono pubblici e gratuiti.\n\n**Note UX cross-device**\n- Su mobile: card scrollabili, spaziatura adattiva tramite flutter_screenutil, gesti tap/long-press.\n- Su desktop/web: stesso ordine di funzioni, larghezza piena, hover sui grafici.\n- Tema light/dark/system con cambio a runtime.\n\n**Ripristino sessione**\nSe chiudi l'app e la riapri entro pochi minuti, lo splash ti riporta direttamente sulla pagina su cui eri (best-effort, fallback su Home)."
       },
       "importing": {
         "title": "Importazione dati e parser broker",
@@ -855,42 +873,42 @@
       "api_keys": {
         "title": "Chiavi API e provider opzionali",
         "content": "Quali chiavi servono, dove vengono salvate e cosa accade senza di esse.",
-        "details": "**Le tre chiavi opzionali**\n- **Gemini** (Google) — analisi AI e chat. Se assente, le funzioni AI sono disabilitate ma il resto dell'app funziona.\n- **EODHD** — quotazioni real-time, end-of-day e calendario economico. Se assente, prezzi solo da snapshot.\n- **FMP** (Financial Modeling Prep) — fallback quotazioni. Migliora la copertura su titoli che EODHD non gestisce bene.\n\nNessuna chiave è obbligatoria: l'app è progettata per essere utile anche \"a chiavi spente\" (top movers pubblici, gestione manuale del portafoglio).\n\n**Dove vivono le chiavi**\nLe chiavi sono salvate in `flutter_secure_storage`, che usa il keystore di sistema della piattaforma:\n- iOS: Keychain (criptato con classe `kSecAttrAccessibleAfterFirstUnlock`).\n- Android: EncryptedSharedPreferences con chiave AES-256 nel Keystore.\n- Windows: DPAPI per utente.\n- macOS: Keychain.\n- Linux: libsecret / Secret Service.\n- Web: Web Crypto API (con limiti del browser).\n\n**Catena di fallback prezzo**\nQuando devi aggiornare il valore di una posizione, l'app prova in ordine:\n1. EODHD real-time → se key EODHD presente e mercato aperto.\n2. EODHD end-of-day → se key EODHD presente.\n3. FMP → se key FMP presente.\n4. Snapshot pubblico → sempre disponibile, ma con `isPriceReliable=false` e icona di staleness.\n\n**Test connessione**\nIn Impostazioni → AI / Mercato puoi premere \"Test connessione\" per validare la chiave inserita: l'app fa una chiamata leggera all'endpoint del provider e ti dà conferma immediata.\n\n**Dove ottenere le chiavi**\n- Gemini: Google AI Studio (`aistudio.google.com`). Tier gratuito generoso per uso personale.\n- EODHD: `eodhd.com` — piano gratuito limitato, piani a pagamento per real-time esteso.\n- FMP: `financialmodelingprep.com` — piano gratuito con rate limit.\n\n**Best practice operative**\n- Ruota periodicamente le chiavi sui pannelli provider.\n- Non condividere screenshot che mostrano la chiave in chiaro.\n- In caso di sospetta compromissione, revoca subito dal pannello provider e genera una nuova chiave.\n- Reset dati in Impostazioni cancella anche le chiavi salvate."
+        "details": "**Le tre chiavi opzionali**\n- **Gemini** (Google) — analisi AI e chat. Se assente, le funzioni AI sono disabilitate ma il resto dell'app funziona.\n- **EODHD** — quotazioni real-time, end-of-day e calendario economico. Se assente, prezzi solo da snapshot.\n- **FMP** (Financial Modeling Prep) — fallback quotazioni. Migliora la copertura su titoli che EODHD non gestisce bene.\n\nNessuna chiave è obbligatoria: l'app è progettata per essere utile anche \"a chiavi spente\" (top movers pubblici, gestione manuale del portafoglio).\n\n**Dove vivono le chiavi**\nLe chiavi sono salvate in `flutter_secure_storage`, che usa l'archivio sicuro di ogni piattaforma:\n- iOS: Keychain, accessibile solo a dispositivo sbloccato.\n- Android: cifrate con AES-GCM, con la chiave protetta dall'Android Keystore.\n- Windows: DPAPI per utente.\n- macOS: Keychain.\n- Linux: libsecret / Secret Service.\n- Web: nell'archivio del browser (localStorage), senza la cifratura dell'app Android.\n\n**Catena di fallback prezzo**\nQuando devi aggiornare il valore di una posizione, l'app prova in ordine:\n1. EODHD real-time → se key EODHD presente e mercato aperto.\n2. EODHD end-of-day → se key EODHD presente.\n3. FMP → se key FMP presente.\n4. Snapshot pubblico → sempre disponibile, ma con `isPriceReliable=false` e icona di staleness.\n\n**Test connessione**\nIn Impostazioni → AI / Mercato puoi premere \"Test connessione\" per validare la chiave inserita: l'app fa una chiamata leggera all'endpoint del provider e ti dà conferma immediata.\n\n**Dove ottenere le chiavi**\n- Gemini: Google AI Studio (`aistudio.google.com`). Tier gratuito generoso per uso personale.\n- EODHD: `eodhd.com` — piano gratuito limitato, piani a pagamento per real-time esteso.\n- FMP: `financialmodelingprep.com` — piano gratuito con rate limit.\n\n**Best practice operative**\n- Ruota periodicamente le chiavi sui pannelli provider.\n- Non condividere screenshot che mostrano la chiave in chiaro.\n- In caso di sospetta compromissione, revoca subito dal pannello provider e genera una nuova chiave.\n- «Cancella Tutti i Dati» (Impostazioni > Gestione Dati) elimina anche le chiavi salvate."
       },
       "providers_catalog": {
         "title": "Catalogo provider supportati",
         "content": "I 10 provider di dati storici/real-time integrati nell'app, con endpoint, free tier e quando usarli.",
-        "details": "**Provider integrati (10 + Gemini AI)**\nL'app supporta 10 provider di dati di mercato (storico + real-time) e Google Gemini per l'analisi AI. Per ogni provider trovi una scheda espandibile in Impostazioni > Dati di mercato con endpoint di esempio, link signup, link docs e form per inserire la chiave. Le chiavi sono salvate in flutter_secure_storage (Keychain/DPAPI/libsecret).\n\n**EODHD** (già integrato a runtime)\n- Endpoint: https://eodhd.com/api -- parametro api_token\n- Free tier: 20 calls/giorno, 1 anno storico, ticker DEMO disponibili\n- Forte su: real-time + EOD + calendario economico globale\n\n**Financial Modeling Prep (FMP)** (già integrato a runtime)\n- Endpoint: https://financialmodelingprep.com/stable -- parametro apikey\n- Free tier Basic: 250 calls/giorno, 5 anni storico, 500 MB/30g banda\n- Forte su: top movers, fundamentals, calendario economico\n\n**Alpha Vantage**\n- Endpoint: https://www.alphavantage.co/query -- parametro apikey\n- Free tier: 25 calls/giorno, 5 calls/minuto, chiave a vita gratuita\n- Forte su: TIME_SERIES_DAILY profondo (20+ anni), 50+ indicatori tecnici, FX/crypto\n\n**Twelve Data**\n- Endpoint: https://api.twelvedata.com -- parametro apikey\n- Trial: 800 credits/giorno + WebSocket real-time gratuito\n- Forte su: multi-asset (azioni/forex/crypto/indici globali), real-time push\n\n**Finnhub**\n- Endpoint: https://finnhub.io/api/v1 -- parametro token\n- Free tier: 60 calls/minuto su endpoint base US\n- Forte su: real-time quote US, news, earnings calendar, fundamentals\n\n**Polygon.io**\n- Endpoint: https://api.polygon.io -- parametro apiKey\n- Free tier: 5 calls/minuto, EOD only, 2 anni storico\n- Forte su: aggregates OHLC su finestre custom (1m, 5m, 1h, 1d)\n\n**Marketstack** (apilayer)\n- Endpoint: https://api.marketstack.com/v2 -- parametro access_key\n- Free tier: 100 calls/mese (1.000 sul piano Free 1K aggiornato), EOD globale\n- Forte su: copertura 30.000+ ticker su molte borse europee/asiatiche\n\n**Tiingo**\n- Endpoint: https://api.tiingo.com -- parametro token (o header Authorization: Token <chiave>)\n- Free tier: 50 simboli/mese, 1.000 calls/ora, 30+ anni storico\n- Forte su: backtesting (storico profondo e affidabile), IEX delayed/real-time\n\n**Nasdaq Data Link** (ex-Quandl)\n- Endpoint: https://data.nasdaq.com/api/v3 -- parametro api_key\n- Free tier: 50.000 calls/giorno (300/10s, 2.000/10min), 40 dataset gratuiti\n- Forte su: time-series macro/commodity/alt-data, dataset esoterici\n\n**Stooq**\n- Endpoint: https://stooq.com/q/d/l/?s=<ticker>&i=d -- nessuna chiave\n- CSV pubblico, EOD su 12.000+ asset (azioni, indici, ETF, forex, crypto)\n- Forte su: fallback gratuito senza registrazione, storico decennale\n\n**Quale scegliere?**\n- Per **portafoglio US esclusivo + refresh frequente**: Finnhub (60/min) o Twelve Data (800/giorno).\n- Per **storico profondo per backtesting**: Tiingo o Alpha Vantage.\n- Per **mercati europei/asiatici**: Marketstack (paid plan), EODHD, FMP.\n- Per **macroeconomia / commodity**: Nasdaq Data Link.\n- Per **aggregates intraday gratuiti**: Polygon (5/min sufficienti per testing).\n- Per **fallback puro senza chiave**: Stooq.\n\n**Cascata di fallback prezzo (già attiva)**\n1. EODHD real-time (se chiave)\n2. EODHD EOD (se chiave)\n3. FMP (se chiave)\n4. Snapshot pubblico GitHub Pages\n\nGli altri 7 provider sono attualmente \"chiavi salvate + endpoint documentati\": l'integrazione runtime può essere abilitata per ogni provider nelle release future.\n\n**Sicurezza chiavi**\nOgni chiave è cifrata sul keystore di sistema. Mai loggata, mai esportata. Reset dati nelle Impostazioni cancella tutte le chiavi salvate."
+        "details": "**Provider integrati (10 + Gemini AI)**\nL'app supporta 10 provider di dati di mercato (storico + real-time) e Google Gemini per l'analisi AI. Per ogni provider trovi una scheda espandibile in Impostazioni > Dati di mercato con endpoint di esempio, link signup, link docs e form per inserire la chiave. Le chiavi sono salvate in flutter_secure_storage (Keychain/DPAPI/libsecret).\n\n**EODHD** (già integrato a runtime)\n- Endpoint: https://eodhd.com/api -- parametro api_token\n- Free tier: 20 calls/giorno, 1 anno storico, ticker DEMO disponibili\n- Forte su: real-time + EOD + calendario economico globale\n\n**Financial Modeling Prep (FMP)** (già integrato a runtime)\n- Endpoint: https://financialmodelingprep.com/stable -- parametro apikey\n- Free tier Basic: 250 calls/giorno, 5 anni storico, 500 MB/30g banda\n- Forte su: top movers, fundamentals, calendario economico\n\n**Alpha Vantage**\n- Endpoint: https://www.alphavantage.co/query -- parametro apikey\n- Free tier: 25 calls/giorno, 5 calls/minuto, chiave a vita gratuita\n- Forte su: TIME_SERIES_DAILY profondo (20+ anni), 50+ indicatori tecnici, FX/crypto\n\n**Twelve Data**\n- Endpoint: https://api.twelvedata.com -- parametro apikey\n- Trial: 800 credits/giorno + WebSocket real-time gratuito\n- Forte su: multi-asset (azioni/forex/crypto/indici globali), real-time push\n\n**Finnhub**\n- Endpoint: https://finnhub.io/api/v1 -- parametro token\n- Free tier: 60 calls/minuto su endpoint base US\n- Forte su: real-time quote US, news, earnings calendar, fundamentals\n\n**Polygon.io**\n- Endpoint: https://api.polygon.io -- parametro apiKey\n- Free tier: 5 calls/minuto, EOD only, 2 anni storico\n- Forte su: aggregates OHLC su finestre custom (1m, 5m, 1h, 1d)\n\n**Marketstack** (apilayer)\n- Endpoint: https://api.marketstack.com/v2 -- parametro access_key\n- Free tier: 100 calls/mese (1.000 sul piano Free 1K aggiornato), EOD globale\n- Forte su: copertura 30.000+ ticker su molte borse europee/asiatiche\n\n**Tiingo**\n- Endpoint: https://api.tiingo.com -- parametro token (o header Authorization: Token <chiave>)\n- Free tier: 50 simboli/mese, 1.000 calls/ora, 30+ anni storico\n- Forte su: backtesting (storico profondo e affidabile), IEX delayed/real-time\n\n**Nasdaq Data Link** (ex-Quandl)\n- Endpoint: https://data.nasdaq.com/api/v3 -- parametro api_key\n- Free tier: 50.000 calls/giorno (300/10s, 2.000/10min), 40 dataset gratuiti\n- Forte su: time-series macro/commodity/alt-data, dataset esoterici\n\n**Stooq**\n- Endpoint: https://stooq.com/q/d/l/?s=<ticker>&i=d -- nessuna chiave\n- CSV pubblico, EOD su 12.000+ asset (azioni, indici, ETF, forex, crypto)\n- Forte su: fallback gratuito senza registrazione, storico decennale\n\n**Quale scegliere?**\n- Per **portafoglio US esclusivo + refresh frequente**: Finnhub (60/min) o Twelve Data (800/giorno).\n- Per **storico profondo per backtesting**: Tiingo o Alpha Vantage.\n- Per **mercati europei/asiatici**: Marketstack (paid plan), EODHD, FMP.\n- Per **macroeconomia / commodity**: Nasdaq Data Link.\n- Per **aggregates intraday gratuiti**: Polygon (5/min sufficienti per testing).\n- Per **fallback puro senza chiave**: Stooq.\n\n**Cascata di fallback prezzo (già attiva)**\n1. EODHD real-time (se chiave)\n2. EODHD EOD (se chiave)\n3. FMP (se chiave)\n4. Snapshot pubblico GitHub Pages\n\nGli altri 7 provider sono attualmente \"chiavi salvate + endpoint documentati\": l'integrazione runtime può essere abilitata per ogni provider nelle release future.\n\n**Sicurezza chiavi**\nOgni chiave è salvata nell'archivio sicuro del sistema operativo (nella versione web, nell'archivio del browser senza la cifratura dell'app Android) e non è mai inclusa nel file di esportazione. «Cancella Tutti i Dati» (Impostazioni > Gestione Dati) elimina tutte le chiavi salvate."
       },
       "refresh_interval": {
         "title": "Frequenza di aggiornamento dati",
-        "content": "Ogni quanto i prezzi vengono considerati stantii e quindi rifetchati dal provider attivo.",
-        "details": "**Cosa controlla questa impostazione**\nIl menu Impostazioni > Dati di mercato > Frequenza di aggiornamento definisce la **soglia di staleness della cache prezzi**. Quando una posizione è visualizzata e la sua quotazione cached è più vecchia della soglia, l'app rifetcha. Tra due fetch consecutivi nessuna chiamata di rete viene fatta.\n\n**Senza nessuna chiave API personale**\nL'app si appoggia esclusivamente allo **snapshot giornaliero pubblico** generato dalla pipeline GitHub Actions:\n- Workflow `market-data-snapshot.yml` gira ogni giorno alle 22:35 UTC.\n- Workflow `daily-data-commit.yml` committa la \"proof of freshness\" alle 07:00 UTC.\n- L'hook locale `session-start.ps1` fa il pull dei nuovi dati a ogni apertura sessione.\n- Risultato: dati aggiornati **una volta al giorno**, allineati al close del giorno precedente. Nessuna chiamata API fatta dall'app.\n\n**Con chiave API personale**\nL'app può rifetchare in tempo reale (compatibilmente con il tier del provider). La frequenza scelta determina quante chiamate al giorno saranno necessarie.\n\n**Le 5 opzioni disponibili**\n- **Manuale** (default per tier free stretti): nessun fetch automatico. Tocchi 'Aggiorna' quando vuoi. Zero consumo API.\n- **Ogni ora**: ~24 chiamate/posizione/giorno. Solo per tier generosi (Finnhub 60/min, Twelve Data 800/giorno).\n- **Ogni 4 ore**: ~6 chiamate/posizione/giorno. Bilanciato per tier comfort (Twelve Data 130 posizioni, Tiingo 50 simboli/ora).\n- **Ogni 12 ore**: ~2 chiamate/posizione/giorno. Adatto a tier moderati (FMP 250/giorno = 125 posizioni, Polygon 5/min).\n- **Giornaliera** (default consigliato): 1 chiamata/posizione/giorno. Adatto anche al tier Alpha Vantage (25/giorno = 25 posizioni). Allineato con la cadenza dello snapshot pubblico.\n\n**Calcolo chiamate giornaliere**\nFormula semplice: `chiamate_giorno = posizioni x refresh_giorno`.\n\nEsempi:\n- 30 posizioni + Giornaliera = 30 chiamate/giorno (Alpha Vantage 25/giorno: SUPERA la quota).\n- 30 posizioni + Ogni 12h = 60 chiamate/giorno (FMP 250/giorno: 24% del tier).\n- 30 posizioni + Ogni 4h = 180 chiamate/giorno (Twelve Data 800/giorno: 22% del tier).\n- 30 posizioni + Ogni ora = 720 chiamate/giorno (Finnhub 60/min = 86.400/giorno: largamente sotto).\n\n**Semantica precisa**\nL'app non fa polling con un timer. La staleness è valutata **on-access**: quando apri Home/Mercato o tocchi 'Aggiorna', l'app verifica per ogni posizione `(ora_attuale - ora_cached) >= soglia` e rifetcha solo le posizioni che hanno bisogno. Questo evita chiamate inutili quando l'app è in background.\n\n**Quando alzare la frequenza**\n- Trading intraday su poche posizioni: Ogni ora con Finnhub.\n- Monitoraggio durante orario di mercato: Ogni 4h.\n- Rebalancing settimanale o controllo casual: Giornaliera o Manuale.\n\n**Quando abbassarla**\n- Tier free molto stretto (Alpha Vantage 25/giorno, Marketstack 100/mese).\n- Connessione metered/lenta.\n- Privacy-first: meno chiamate = meno tracce su provider esterni."
+        "content": "Ogni quanto l'app aggiorna da sola i prezzi delle posizioni, solo mentre è aperta.",
+        "details": "**Cosa controlla questa impostazione**\nImpostazioni > Dati di mercato > Frequenza di aggiornamento decide ogni quanto l'app aggiorna **da sola** i prezzi delle posizioni del portafoglio aperto. L'aggiornamento automatico parte quando l'ultimo aggiornamento riuscito di quel portafoglio, automatico o manuale, è più vecchio della frequenza scelta. Le posizioni si aggiornano tutte insieme. I top mover non dipendono da questa impostazione: si caricano all'apertura e quando tocchi Aggiorna.\n\n**Quando controlla**\n- All'apertura dell'app, dopo il caricamento dei top mover.\n- Quando torni nell'app dopo averla lasciata in background.\n- Quando cambi la frequenza: la nuova vale subito.\n- Quando cambi portafoglio.\n- Con l'app aperta, nel momento in cui i prezzi diventano più vecchi della frequenza.\n\n**Mai in background**\nL'aggiornamento automatico avviene solo con l'app aperta e in primo piano (nella versione web: con la pagina visibile e attiva). In background l'app non avvia aggiornamenti. Se la lasci mentre ne sta facendo uno, si ferma prima della richiesta successiva: si conclude solo ciò che era già partito (la posizione già richiesta o un download in corso), e le altre posizioni tengono il prezzo che avevano. Quando torni, l'aggiornamento dei prezzi riprende subito, anche se era un aggiornamento chiesto da te con la frequenza Manuale: dalle posizioni che mancavano se torni entro 15 minuti, altrimenti da capo. I top mover non riprendono da soli: si ricaricano quando tocchi Aggiorna.\n\n**Aggiornare a mano**\nIl pulsante Aggiorna, il trascinamento verso il basso nel Mercato e il salvataggio di una chiave aggiornano subito, qualunque frequenza tu abbia scelto, e fanno ripartire il conteggio. Mentre un aggiornamento è in corso, anche automatico, Aggiorna e il trascinamento non hanno effetto finché non finisce (il pulsante appare disattivato); una chiave salvata in quel momento viene usata subito dopo.\n\n**Senza nessuna chiave API personale**\nI prezzi vengono dallo **snapshot pubblico giornaliero** generato dalla pipeline GitHub Actions:\n- Workflow `market-data-snapshot.yml` gira ogni giorno alle 22:35 UTC.\n- Workflow `daily-data-commit.yml` committa la \"proof of freshness\" alle 07:00 UTC.\n- L'app scarica i file pubblici dello snapshot all'avvio e quando aggiorna i dati di mercato, in automatico o quando tocchi Aggiorna. L'indice dei prezzi resta in memoria per al massimo 4 ore, quindi una frequenza più breve non lo riscarica più spesso. Sono file pubblici, e la richiesta non contiene i dati del portafoglio. Se il download non riesce, l'app usa la copia salvata sul dispositivo, se c'è, e riprova dopo 15 minuti.\n- Risultato: i prezzi cambiano **una volta al giorno**, allineati alla chiusura del giorno di borsa precedente; una frequenza più breve fa solo arrivare prima lo snapshot nuovo. Nessuna chiamata ai fornitori che richiedono una chiave.\n\n**Con una chiave EODHD o FMP**\nOgni aggiornamento, automatico o manuale, chiede al fornitore il prezzo di ogni posizione: una chiamata per posizione con FMP, una o due con EODHD (tempo reale; se non dà un prezzo, anche la chiusura, tranne con chiave non valida, quota esaurita, troppe richieste o senza connessione). Una richiesta rimasta senza risposta, respinta per troppe richieste o fallita per un errore del server viene ripetuta fino a 3 volte. Se il fornitore rifiuta la richiesta (chiave non valida, quota esaurita, limite del piano, troppe richieste) l'app si ferma alla prima posizione e riprova da sola solo dopo un intervallo intero. Se due posizioni di fila restano senza risposta (rete assente, fornitore irraggiungibile o in errore) o nessuna posizione ne riceve una, l'app si ferma e riprova da sola dopo 15 minuti.\n\n**Le 5 opzioni disponibili**\n- **Manuale**: nessun aggiornamento automatico, nemmeno all'apertura. Nessuna chiamata ai fornitori finché non lo chiedi tu.\n- **Ogni ora**: fino a 24 aggiornamenti al giorno, se l'app resta aperta.\n- **Ogni 4 ore**: fino a 6 aggiornamenti al giorno.\n- **Ogni 12 ore**: fino a 2 aggiornamenti al giorno.\n- **Giornaliera** (predefinita): al massimo un aggiornamento al giorno.\n\n**Calcolo delle chiamate automatiche**\nCon una chiave, per gli aggiornamenti automatici che riescono al primo tentativo: `chiamate_giorno <= posizioni x aggiornamenti_giorno` con FMP, fino al doppio con EODHD. Si aggiungono gli aggiornamenti che chiedi tu, le ripetizioni delle richieste (fino a 3 per richiesta), i tentativi che non riescono (ogni 15 minuti finché il fornitore non risponde; se non risponde affatto, ognuno si ferma alla seconda posizione) e, dopo un aggiornamento interrotto, le posizioni chieste di nuovo se torni dopo 15 minuti.\n\nEsempi con 30 posizioni, se ogni aggiornamento riesce al primo tentativo:\n- Giornaliera con FMP: fino a 30 chiamate al giorno (piano gratuito da 250: 12%).\n- Ogni 12 ore con FMP: fino a 60 chiamate al giorno (24%).\n- Ogni 4 ore con FMP: fino a 180 chiamate al giorno (72%).\n- Ogni ora con FMP: fino a 720 chiamate al giorno, oltre il piano gratuito.\n- Giornaliera con EODHD: da 30 a 60 chiamate al giorno, oltre il piano gratuito (20).\n\n**Quando alzarla**\n- Controlli frequenti durante l'orario di borsa, con un piano che regge le chiamate.\n\n**Quando abbassarla**\n- Piano gratuito stretto (EODHD: 20 chiamate al giorno).\n- Connessione a consumo o lenta.\n- Meno chiamate = meno tracce presso i fornitori esterni."
       },
       "quota_alerts": {
         "title": "Alert quota e rate limit",
-        "content": "L'app mostra un banner persistente quando una chiave esaurisce la quota o riceve rate limit.",
-        "details": "**Cosa attiva l'alert**\nQuando una qualsiasi delle tue chiavi API riceve dal provider una risposta interpretata come limite raggiunto, l'app mostra un banner colorato in alto sopra qualsiasi schermata.\n\n**Le tre categorie rilevate**\n- **Rate limit** (HTTP 429 generico): troppe chiamate nella finestra temporale. Banner arancione, scompare dopo 12 secondi. Riprovare più tardi tipicamente risolve.\n- **Quota esaurita** (HTTP 429 + body con \"quota/exhausted/daily/monthly\" oppure HTTP 403 con \"limit/exceeded\"): tier giornaliero o mensile finito. Banner rosso. Devi attendere il reset o passare a un tier superiore.\n- **Chiave non valida** (HTTP 401 o 403 senza pattern di quota): chiave revocata, scaduta, mai esistita o digitata male. Banner rosso scuro. Vai in Impostazioni e rigenera/correggi la chiave.\n\n**Provider monitorati**\nGemini, EODHD, FMP, Alpha Vantage, Twelve Data, Finnhub, Polygon, Marketstack, Tiingo, Nasdaq Data Link. Ogni provider ha la propria etichetta nel banner per sapere subito quale chiave intervenire.\n\n**De-duplicazione**\nSe lo stesso `(provider, motivo)` si ripete entro 60 secondi, l'app **non** mostra di nuovo il banner per evitare spam. Dopo 60 secondi un nuovo errore identico fara riapparire l'alert.\n\n**Auto-dismiss**\nIl banner si chiude automaticamente dopo 12 secondi anche senza tap. Puoi chiuderlo manualmente con il bottone 'Chiudi' del banner.\n\n**Privacy del banner**\nIl banner mostra solo: nome provider, motivo (rate limit / quota / chiave invalida), e una traduzione del corpo errore se disponibile. **Mai** la chiave, mai gli endpoint completi, mai l'utente o l'IP.\n\n**Cosa fare quando appare un banner**\n1. **Rate limit**: aspetta 30-60 secondi e riprova. Se persiste, abbassa la frequenza di aggiornamento.\n2. **Quota esaurita**: vai sul pannello del provider, controlla l'utilizzo del giorno/mese. Considera un tier più alto o passa a un altro provider configurato in app.\n3. **Chiave non valida**: apri Impostazioni > Dati di mercato, espandi il provider, salva una nuova chiave.\n\n**Telemetria**\nL'evento è usato **solo** per il banner. Non viene loggato esternamente, non viene mandato a server di terze parti, non viene persistito tra sessioni."
+        "content": "L'app mostra un banner persistente quando una chiave esaurisce la quota o riceve un rate limit.",
+        "details": "**Cosa attiva l'alert**\nQuando una qualsiasi delle tue chiavi API riceve dal provider una risposta interpretata come limite raggiunto, l'app mostra un banner colorato in alto sopra qualsiasi schermata.\n\n**Le tre categorie rilevate**\n- **Rate limit** (HTTP 429 generico): troppe chiamate nella finestra temporale. Banner arancione, scompare dopo 12 secondi. Riprovare più tardi tipicamente risolve.\n- **Quota esaurita** (HTTP 429 + body con \"quota/exhausted/daily/monthly\" oppure HTTP 403 con \"limit/exceeded\"): tier giornaliero o mensile finito. Banner rosso. Devi attendere il reset o passare a un tier superiore.\n- **Chiave non valida** (HTTP 401 o 403 senza pattern di quota): chiave revocata, scaduta, mai esistita o digitata male. Banner rosso scuro. Vai in Impostazioni e rigenera/correggi la chiave.\n\n**Provider monitorati**\nGemini, EODHD, FMP, Alpha Vantage, Twelve Data, Finnhub, Polygon, Marketstack, Tiingo, Nasdaq Data Link. Ogni provider ha la propria etichetta nel banner per sapere subito su quale chiave intervenire.\n\n**De-duplicazione**\nSe lo stesso `(provider, motivo)` si ripete entro 60 secondi, l'app **non** mostra di nuovo il banner per evitare spam. Dopo 60 secondi un nuovo errore identico farà riapparire l'alert.\n\n**Auto-dismiss**\nIl banner si chiude automaticamente dopo 12 secondi anche senza tap. Puoi chiuderlo manualmente con il bottone 'Chiudi' del banner.\n\n**Privacy del banner**\nIl banner mostra solo il nome del provider e un messaggio fisso che spiega il motivo (rate limit / quota / chiave non valida). **Mai** la chiave, mai gli endpoint completi, mai l'utente o l'IP, mai il testo della risposta del provider.\n\n**Cosa fare quando appare un banner**\n1. **Rate limit**: aspetta 30-60 secondi e riprova. Se persiste, abbassa la frequenza di aggiornamento.\n2. **Quota esaurita**: vai sul pannello del provider, controlla l'utilizzo del giorno/mese. Considera un tier più alto o passa a un altro provider configurato in app.\n3. **Chiave non valida**: apri Impostazioni > Dati di mercato, espandi il provider, salva una nuova chiave.\n\n**Telemetria**\nL'evento è usato **solo** per il banner. Non viene loggato esternamente, non viene mandato a server di terze parti, non viene persistito tra sessioni."
       },
       "privacy_security": {
         "title": "Privacy e sicurezza",
-        "content": "Cosa l'app salva, cosa invia in rete, come dimostra rispetto della privacy.",
-        "details": "**Disclosure interattive**\nDurante l'onboarding accetti tre disclosure separate, persistite in `shared_preferences` con chiavi versionate (`*_v1`):\n- **Privacy** — natura locale dell'app, assenza di account remoti.\n- **Storage** — quali categorie di dati vengono salvate sul dispositivo.\n- **Network** — quali chiamate di rete possono partire e a quali endpoint.\nSe le policy cambiano, le chiavi versione vengono incrementate e ti viene richiesto un nuovo consenso.\n\n**Dove vivono i dati**\nRadice: `<DocumentsDir>/PortfolioManager/`\n- `data/` — database Hive (settings, portfolio, goals).\n- `cache/market/` — snapshot JSON di mercato (top_movers, prices_index).\n- `imports/` — copie dei file CSV/PDF importati (opzionale, controllato dall'utente).\n- `exports/` — backup JSON / PDF esportati dall'app.\nSu Web il path sentinella è virtuale e i dati vivono in IndexedDB tramite Hive.\n\n**Hive boxes**\n- `settings` (tema, lingua, valuta base, preferenze)\n- `portfolio` (entità Portfolio serializzata)\n- `goals` (lista InvestmentGoal serializzata)\nApertura con recovery: se un box è corrotto, viene eliminato e ricreato vuoto invece di bloccare l'app.\n\n**Telemetria**\nNessuna. Nessun analytics di terze parti, nessun crash reporting remoto, nessun beacon di apertura. La pagina Mercato fa una fetch HTTP a GitHub Pages (origine pubblica), nient'altro a meno che tu non configuri chiavi API.\n\n**Cosa va in rete (e a chi)**\n- Snapshot di mercato → endpoint pubblico GitHub Pages.\n- Analisi AI → solo se chiave Gemini presente, solo verso `generativelanguage.googleapis.com`, solo le slice di portafoglio che tu autorizzi nel pannello trasparenza.\n- Quotazioni live → solo se chiave EODHD/FMP presente, solo verso i loro endpoint.\n- Nient'altro.\n\n**Reset dati**\nDa Impostazioni → Reset dati: rimuove tutti i box Hive, le shared_preferences (incluse le disclosure) e le chiavi nel secure storage. Riapri l'app e ricominci dall'onboarding.\n\n**Best practice utente**\n- Tieni il dispositivo cifrato (FileVault, BitLocker, crittografia Android attiva di default su Android 6+).\n- Non installare APK da fonti non ufficiali se usi la build mobile.\n- Per la build web, evita browser pubblici condivisi: IndexedDB persiste tra sessioni."
+        "content": "Cosa l'app conserva, cosa esce dal dispositivo, come esporti e cancelli i tuoi dati.",
+        "details": "**In sintesi**\n- Nessun account e nessun server PluriFin che riceve i tuoi dati: portafogli, posizioni e obiettivi restano sul dispositivo.\n- Nessuna pubblicità e nessuno strumento di analisi dell'uso (analytics).\n- Alcuni collegamenti partono in automatico e non contengono i dati del portafoglio; altri solo se attivi la funzione che li richiede (vedi «Cosa esce dal dispositivo»).\n- Il testo completo è la Privacy Policy, in Impostazioni > Informazioni > Documenti legali.\n\n**Consensi e registro**\nDurante la presentazione iniziale confermi tre schermate informative (privacy, archiviazione dei dati, connessioni di rete) e nell'ultimo passaggio accetti Privacy Policy, Termini di Servizio e Disclaimer finanziario. Per ogni documento accettato l'app registra sul dispositivo la versione, la data e l'ora (UTC) e un'impronta SHA-256 del testo che ti è stato mostrato nella tua lingua. Quando uno dei tre documenti cambia versione, al primo avvio dopo l'aggiornamento dell'app torni alla presentazione iniziale e accetti la nuova versione nell'ultimo passaggio. Dopo un aggiornamento della Privacy Policy, se avevi accettato una versione precedente, per 30 giorni la scheda Portafoglio mostra un avviso che apre il testo.\n\n**Dove restano i dati**\n- Portafogli, posizioni, obiettivi, impostazioni, registro dei consensi e stato della prova e degli acquisti: in un database locale (Hive). Nell'app Android è cifrato con AES-256 e la chiave è custodita nell'archivio sicuro del sistema operativo.\n- Chiavi API: nell'archivio sicuro del sistema operativo, mai nel database.\n- Dati di mercato scaricati: in una cartella di cache (`PortfolioManager/cache/market/`); nella versione web l'app non li salva.\n- Estratti del broker: l'app conserva i dati estratti, non il file; la copia temporanea creata per leggerlo viene eliminata subito dopo.\n- Versione web: tutto resta nell'archivio del browser (IndexedDB e localStorage), senza la cifratura dell'app Android.\n\n**Se i dati locali non si aprono**\nNell'app Android, se una parte dei dati salvati è danneggiata e l'app non riesce più a leggerla, può rimuoverla per aprire il resto: l'archivio interessato viene ricreato vuoto oppure conservato solo fino al primo punto danneggiato. Ogni rimozione viene registrata prima di essere eseguita, e un avviso ti indica quali dati sono stati rimossi. Una rimozione che l'app non riesce a registrare non viene eseguita; e un archivio resta com'è anche quando l'app non riesce a leggerne il file, o quando non si lascia decifrare e nessun altro archivio conferma che la chiave di cifratura è quella giusta. In questi casi l'app mostra la schermata «Dati locali non accessibili», da cui puoi riprovare oppure, dopo una conferma, ripartire da zero eliminando i dati locali. Nella versione web, dove i dati non sono cifrati, un archivio che non si apre viene ricreato vuoto, senza avviso.\n\n**Cosa esce dal dispositivo**\nIn automatico, senza i dati del portafoglio:\n- i file pubblici dei dati di mercato, da `plurifin.app` (GitHub Pages, tramite Cloudflare): all'avvio l'app scarica sempre `top_movers.json` e, se non l'ha già fatto quel giorno, anche `prices_index.json`; scarica di nuovo `top_movers.json` quando aggiorni tu i dati di mercato (Aggiorna, il trascinamento verso il basso nel Mercato o il salvataggio di una chiave) e, senza una chiave EODHD o FMP, `prices_index.json` quando aggiorna i prezzi delle posizioni, secondo la frequenza di aggiornamento scelta o quando tocchi Aggiorna (vedi «Frequenza di aggiornamento dati»);\n- su Android, a ogni avvio, chiede a Google Play i prezzi dei piani e, se non hai un piano a pagamento attivo, se hai acquisti da ripristinare;\n- nella versione web, il browser scarica dai server di Google il motore grafico di Flutter e, se servono, dei caratteri tipografici.\nSolo se attivi la funzione:\n- analisi AI e chat, con la tua chiave Gemini: la richiesta va direttamente a Google (`generativelanguage.googleapis.com`) senza passare da PluriFin; prima di un'analisi puoi scegliere le sezioni da inviare e vedere l'anteprima del testo. Non è disponibile nella versione web;\n- prezzi delle posizioni, con la tua chiave EODHD o FMP: i ticker delle tue posizioni vanno direttamente al fornitore;\n- diagnostica dei crash (paragrafo seguente).\nLe chiavi di Alpha Vantage, Twelve Data, Finnhub, Polygon.io, Marketstack, Tiingo e Nasdaq Data Link si possono salvare, ma in questa versione l'app non usa questi fornitori e non invia loro nulla.\n\n**Diagnostica dei crash (facoltativa, solo Android)**\nL'interruttore «Diagnostica crash anonima» (Impostazioni > Privacy) è spento finché non lo accendi tu. Quando si verifica un errore imprevisto, o un errore di avvio che l'app ha gestito da sola, l'SDK Firebase Crashlytics di Google prepara un rapporto e lo conserva sul dispositivo anche con l'interruttore spento, senza inviarlo. Quando lo accendi, l'app invia a Google i rapporti conservati fino a quel momento e, da allora, quelli nuovi; quando lo spegni, l'invio si ferma. L'app non aggiunge ai rapporti i dati del portafoglio, le chiavi API o le conversazioni con l'AI. Su iOS, sui computer e nella versione web la diagnostica non è attiva.\n\n**Esportare i dati**\nImpostazioni > Gestione Dati > «Esporta Dati» e Impostazioni > Informazioni > Documenti legali > «Esporta i miei dati (GDPR)» avviano lo stesso flusso: un file JSON con portafogli e posizioni, obiettivi, impostazioni (senza chiavi API), registro dei consensi e stato della prova e degli acquisti. Prima di crearlo l'app ti avvisa che il file non è cifrato e ti chiede conferma; poi scegli dove salvarlo con la finestra di salvataggio del sistema (nella versione web il browser lo scarica). L'app non ne conserva copie e non lo può reimportare: è una copia leggibile dei tuoi dati, non un backup da ripristinare.\n\n**Cancella Tutti i Dati**\nImpostazioni > Gestione Dati > «Cancella Tutti i Dati» spegne la diagnostica dei crash ed elimina portafogli, obiettivi, impostazioni, chiavi API salvate, indicatori tecnici (comprese le conferme delle tre schermate informative), le copie delle esportazioni rimaste nella memoria dell'app dalle versioni precedenti e i file temporanei di importazione ed esportazione. Non elimina il registro dei consensi, lo stato della prova e degli acquisti, i dati di mercato scaricati e i rapporti di crash in attesa di invio; i file che hai esportato restano dove li hai salvati. Alla riapertura l'app riparte dalla scelta della lingua e dalla presentazione iniziale. Nell'app Android tutto ciò che l'app conserva si elimina disinstallandola o cancellandone i dati dalle impostazioni di sistema; nella versione web, cancellando i dati del sito dal browser.\n\n**Controllo del dispositivo**\n- Root e jailbreak: su Android e iOS, a ogni avvio, l'app cerca sul dispositivo alcuni segni di un sistema modificato, per esempio app che concedono i permessi di root. Se li trova mostra all'avvio un avviso, che si ripresenta finché non lo confermi con «Ho capito», e un avviso permanente in cima alle Impostazioni; se un controllo successivo non trova più segni e poi li ritrova, l'avviso all'avvio torna.\n- Bootloader: su Android, quando apri le Impostazioni e il sistema non risulta modificato, l'app controlla se il bootloader è sbloccato: crea nell'Android Keystore una chiave temporanea, ne legge il certificato di attestazione e la elimina subito. Se è sbloccato, in cima alle Impostazioni compare un avviso più leggero. Il risultato resta in memoria finché l'app è aperta. Su alcuni dispositivi, per creare il certificato, il sistema operativo può collegarsi ai server di Google per ottenere le proprie chiavi di attestazione (RKP): è una funzione del sistema, a cui l'app non aggiunge dati.\n- Nessuno dei due controlli blocca funzioni o invia il risultato a qualcuno. Nella versione web non vengono eseguiti.\n\n**Altre protezioni**\n- Indirizzi solo HTTPS per dati di mercato, Gemini, EODHD e FMP; nell'app Android la configurazione di sicurezza di rete disattiva il traffico non cifrato solo per i componenti di rete del sistema, non per le connessioni che l'app apre con il proprio codice (dio).\n- Su Android screenshot e registrazione dello schermo sono bloccati nelle schermate con i dati del portafoglio.\n- Il backup automatico di Android è disattivato: i dati dell'app non finiscono nei backup su Google Drive.\n\n**Buone pratiche**\n- Tieni attivi il blocco schermo e la cifratura del dispositivo.\n- Installa l'app solo da fonti ufficiali.\n- Nella versione web evita i browser condivisi: i dati restano nel browser finché non li cancelli."
       },
       "metrics": {
         "title": "Metriche di performance e rischio",
         "content": "Come l'app calcola P&L, volatilità, drawdown, Sharpe, Sortino e concentrazione.",
-        "details": "**P&L assoluto e percentuale**\n- P&L assoluto = valore corrente − costo base (entrambi convertiti in valuta base via `fxRateToBase`).\n- P&L percentuale = P&L assoluto ÷ costo base × 100.\n- Calcolato per posizione e aggregato per portafoglio.\n- L'app preserva la valuta originale di ogni posizione e applica il cambio al momento del rendering.\n\n**Allocazione**\nPercentuale di una posizione sul valore totale del portafoglio. Calcolata in valuta base: posizioni in valute diverse sono comparabili.\n\n**Volatilità**\nDeviazione standard dei rendimenti giornalieri della posizione/portafoglio. Richiede una serie storica di prezzi (disponibile per posizioni con copertura provider). Espressa annualizzata moltiplicando per √252.\n\n**Drawdown**\nDiscesa percentuale dal picco locale al minimo successivo. Il \"max drawdown\" è il massimo storico di queste discese. Indicatore di sopportazione richiesta in scenari avversi.\n\n**Sharpe Ratio**\n(Rendimento medio − tasso risk-free) ÷ volatilità totale. Quanto extra-rendimento ottieni per unità di rischio totale. Numeri tipici: <1 mediocre, 1-2 buono, >2 ottimo.\n\n**Sortino Ratio**\nVariante dello Sharpe che usa solo la deviazione dei rendimenti negativi al denominatore. Penalizza la volatilità al ribasso ignorando quella al rialzo. Più rilevante per investitori avversi alle perdite.\n\n**Beta e Alpha**\n- **Beta**: sensibilità al benchmark di mercato. β=1 si muove come il mercato; β>1 amplifica; β<1 attenua.\n- **Alpha**: rendimento extra rispetto a quello atteso dato il beta. Misura il \"valore aggiunto\" rispetto al passare passivo.\n\n**Concentrazione**\n- **Top-N weight**: peso aggregato delle prime N posizioni (default 5).\n- **Indice Herfindahl-Hirschman (HHI)**: somma dei quadrati delle quote percentuali. 10.000 = monopolio (una sola posizione), 0 = perfettamente diversificato. Soglia di attenzione tipica: 1.500 per portafogli azionari globali.\n\n**Limiti**\n- Le metriche basate su serie storiche richiedono dati di prezzo coperti dai provider (EODHD/FMP).\n- Senza chiavi, alcune metriche non vengono calcolate o usano lo snapshot pubblico (granularità giornaliera).\n- Beta e Alpha richiedono un benchmark coerente: l'app usa di default un proxy globale, configurabile in futuro per profilo investitore."
+        "details": "**P&L assoluto e percentuale**\n- P&L assoluto = valore corrente − costo base (entrambi convertiti in valuta base via `fxRateToBase`).\n- P&L percentuale = P&L assoluto ÷ costo base × 100.\n- Calcolato per posizione e aggregato per portafoglio.\n- L'app preserva la valuta originale di ogni posizione e applica il cambio al momento del rendering.\n\n**Allocazione**\nPercentuale di una posizione sul valore totale del portafoglio. Calcolata in valuta base: posizioni in valute diverse sono comparabili.\n\n**Volatilità**\nDeviazione standard dei rendimenti giornalieri della posizione/portafoglio. Richiede una serie storica di prezzi (disponibile per posizioni con copertura provider). Espressa annualizzata moltiplicando per √252.\n\n**Drawdown**\nDiscesa percentuale dal picco locale al minimo successivo. Il \"max drawdown\" è il massimo storico di queste discese. Indicatore di sopportazione richiesta in scenari avversi.\n\n**Sharpe Ratio**\n(Rendimento medio − tasso risk-free) ÷ volatilità totale. Quanto extra-rendimento ottieni per unità di rischio totale. Numeri tipici: <1 mediocre, 1-2 buono, >2 ottimo.\n\n**Sortino Ratio**\nVariante dello Sharpe che usa solo la deviazione dei rendimenti negativi al denominatore. Penalizza la volatilità al ribasso ignorando quella al rialzo. Più rilevante per investitori avversi alle perdite.\n\n**Beta e Alpha**\n- **Beta**: sensibilità al benchmark di mercato. β=1 si muove come il mercato; β>1 amplifica; β<1 attenua.\n- **Alpha**: rendimento extra rispetto a quello atteso dato il beta. Misura il \"valore aggiunto\" rispetto all'esposizione passiva.\n\n**Concentrazione**\n- **Top-N weight**: peso aggregato delle prime N posizioni (default 5).\n- **Indice Herfindahl-Hirschman (HHI)**: somma dei quadrati delle quote percentuali. 10.000 = monopolio (una sola posizione), 0 = perfettamente diversificato. Soglia di attenzione tipica: 1.500 per portafogli azionari globali.\n\n**Limiti**\n- Le metriche basate su serie storiche richiedono dati di prezzo coperti dai provider (EODHD/FMP).\n- Senza chiavi, alcune metriche non vengono calcolate o usano lo snapshot pubblico (granularità giornaliera).\n- Beta e Alpha richiedono un benchmark coerente: l'app usa di default un proxy globale, configurabile in futuro per profilo investitore."
       },
       "troubleshooting": {
         "title": "Risoluzione problemi",
         "content": "Diagnosi rapida dei problemi più comuni di import, prezzi, AI e UI.",
-        "details": "**Problemi di import**\n- Verifica che il profilo broker selezionato sia quello giusto (auto-detect non sempre indovina con CSV custom).\n- Rimuovi righe header duplicate che alcuni broker aggiungono in fondo all'export.\n- Controlla il formato numerico: 1.234,56 (EU) vs 1,234.56 (US). L'app auto-rileva, ma file misti possono confondere.\n- Per i PDF: usa l'export CSV se disponibile; l'OCR di scansioni non è supportato.\n- Se l'anteprima è vuota: prova il \"CSV generico\" come ultimo fallback.\n\n**Nessun prezzo live**\n- Conferma di aver salvato la chiave EODHD o FMP in Impostazioni.\n- Premi \"Test connessione\" per verificare che la chiave sia accettata.\n- Verifica il mapping `exchange` nei dettagli posizione: ticker ambigui (es. \"BMW\" presente su più borse) richiedono il suffisso esplicito.\n- Esegui un refresh manuale dopo l'aggiornamento delle chiavi.\n\n**Errori analisi AI**\n- Apri Impostazioni → AI e premi \"Test connessione\" per validare la chiave Gemini.\n- Verifica la quota giornaliera del tier gratuito sul pannello Google AI Studio.\n- Riprova con un prompt più corto o disattiva slice non essenziali nel pannello trasparenza.\n- Se l'errore persiste, controlla la connessione di rete e i firewall aziendali.\n\n**Comportamento UI inatteso**\n- Forza un riavvio dell'app (chiusura completa + riapertura).\n- Reimposta il tema da Impostazioni → Aspetto se vedi colori incoerenti.\n- Riapri l'onboarding da Impostazioni → Informazioni se vuoi rivedere il tour.\n- Cancella dati locali solo come ultima risorsa: perderai portafogli e obiettivi non esportati.\n\n**Problemi specifici Web**\n- Se IndexedDB non è disponibile (modalità incognito o quote eccedute), Hive non riesce a inizializzare. Usa una finestra normale e libera spazio.\n- Estensioni che bloccano il fetch (uBlock aggressive list) possono impedire il caricamento dei mover. Whitelist `*.github.io`.\n\n**Problemi specifici Desktop**\n- flutter_secure_storage su Linux richiede libsecret (`sudo apt install libsecret-1-dev` prima della build).\n- Su Windows, alcune policy aziendali bloccano DPAPI: in tal caso le chiavi non sono persistite e devi reinserirle a ogni avvio."
+        "details": "**Problemi di import**\n- Verifica che il profilo broker selezionato sia quello giusto (auto-detect non sempre indovina con CSV custom).\n- Rimuovi righe header duplicate che alcuni broker aggiungono in fondo all'export.\n- Controlla il formato numerico: 1.234,56 (EU) vs 1,234.56 (US). L'app auto-rileva, ma file misti possono confondere.\n- Per i PDF: usa l'export CSV se disponibile; l'OCR di scansioni non è supportato.\n- Se l'anteprima è vuota: prova il \"CSV generico\" come ultimo fallback.\n\n**Nessun prezzo live**\n- Conferma di aver salvato la chiave EODHD o FMP in Impostazioni.\n- Premi \"Test connessione\" per verificare che la chiave sia accettata.\n- Verifica il mapping `exchange` nei dettagli posizione: ticker ambigui (es. \"BMW\" presente su più borse) richiedono il suffisso esplicito.\n- Esegui un refresh manuale dopo l'aggiornamento delle chiavi.\n\n**Errori analisi AI**\n- Apri Impostazioni → AI e premi \"Test connessione\" per validare la chiave Gemini.\n- Verifica la quota giornaliera del tier gratuito sul pannello Google AI Studio.\n- Riprova con un prompt più corto o disattiva slice non essenziali nel pannello trasparenza.\n- Se l'errore persiste, controlla la connessione di rete e i firewall aziendali.\n\n**Comportamento UI inatteso**\n- Forza un riavvio dell'app (chiusura completa + riapertura).\n- Reimposta il tema da Impostazioni → Aspetto se vedi colori incoerenti.\n- Riapri l'onboarding da Impostazioni → Informazioni se vuoi rivedere il tour.\n- Usa «Cancella Tutti i Dati» solo come ultima risorsa: portafogli e obiettivi vengono eliminati e l'app non può reimportare il file di esportazione, che resta una copia leggibile dei tuoi dati.\n\n**Problemi specifici Web**\n- Se IndexedDB non è disponibile (modalità incognito o quote eccedute), Hive non riesce a inizializzare. Usa una finestra normale e libera spazio.\n- Estensioni che bloccano il fetch (uBlock aggressive list) possono impedire il caricamento dei mover. Aggiungi `plurifin.app` alla whitelist.\n\n**Problemi specifici Desktop**\n- flutter_secure_storage su Linux richiede libsecret (`sudo apt install libsecret-1-dev` prima della build).\n- Su Windows, alcune policy aziendali bloccano DPAPI: in tal caso le chiavi non sono persistite e devi reinserirle a ogni avvio."
       },
       "glossary": {
         "title": "Glossario degli investimenti",
         "content": "Definizioni dei termini principali usati nell'app, nei report AI e nella sezione obiettivi.",
-        "details": "**P&L** — Profit & Loss. Differenza tra valore corrente e costo base, in assoluto o in percentuale.\n\n**Costo Base** — Capitale originariamente investito nella posizione, pre-commissioni se non diversamente specificato.\n\n**Allocazione** — Peso percentuale di una posizione sul valore totale del portafoglio.\n\n**Asset Class** — Categoria di strumento: azioni, ETF, obbligazioni, crypto, opzioni, future, materie prime, liquidità.\n\n**Asset Allocation** — Distribuzione strategica del capitale fra asset class diverse, decisa in funzione di orizzonte temporale, tolleranza al rischio e obiettivi.\n\n**Volatilità** — Misura della dispersione dei rendimenti nel tempo, di solito espressa come deviazione standard annualizzata.\n\n**Drawdown** — Discesa percentuale dal picco locale al minimo successivo. Il max drawdown è il peggior calo storico.\n\n**Sharpe Ratio** — Rendimento eccedente il risk-free, normalizzato per volatilità totale.\n\n**Sortino Ratio** — Variante dello Sharpe con sola volatilità negativa al denominatore.\n\n**Beta** — Sensibilità della posizione/portafoglio rispetto al benchmark.\n\n**Alpha** — Extra-rendimento rispetto a quello atteso dato il beta, ovvero 'valore aggiunto' rispetto al passivo.\n\n**Diversificazione** — Distribuzione del rischio su più asset, settori, regioni e valute per ridurre la concentrazione.\n\n**Herfindahl (HHI)** — Indice di concentrazione: somma dei quadrati delle quote. 10.000 = una sola posizione.\n\n**Valuta Base** — Valuta in cui l'app aggrega totali e P&L. Configurata in Impostazioni > Generali.\n\n**FX Rate** — Tasso di cambio applicato alle posizioni in valuta diversa per il consolidamento in valuta base.\n\n**ISIN** — International Securities Identification Number, codice univoco a 12 caratteri di uno strumento finanziario.\n\n**Ticker** — Sigla breve dello strumento (es. AAPL per Apple), specifico per borsa.\n\n**Treemap** — Visualizzazione gerarchica in cui l'area di ogni rettangolo è proporzionale alla grandezza dell'elemento.\n\n**Squarified** — Algoritmo di treemap che minimizza l'aspect ratio dei rettangoli per leggibilità.\n\n**Obiettivo SMART** — Specifico, Misurabile, Achievable (raggiungibile), Realistico, Temporizzato. Una buona definizione di obiettivo deve rispettare i 5 criteri.\n\n**Orizzonte temporale** — Tempo che separa il momento attuale dalla data in cui ti servirà il capitale. Influenza la tolleranza al rischio e la scelta degli asset.\n\n**Tolleranza al rischio** — Capacità soggettiva di sopportare oscillazioni di valore senza modificare la strategia. Conservativa, moderata, aggressiva.\n\n**Liquidità** — Velocità con cui un asset si converte in contanti senza perdita significativa di valore.\n\n**Interesse composto** — Rendimento generato non solo dal capitale iniziale, ma anche dai rendimenti accumulati nel tempo. Motore principale della crescita di lungo periodo.\n\n**DCA (Dollar Cost Averaging)** — Strategia di ingresso che frammenta l'investimento in piccole quote ricorrenti per attenuare l'effetto del market timing.\n\n**Lump Sum** — Strategia opposta al DCA: investi tutto il capitale in un unico momento.\n\n**Fondo di emergenza** — Riserva di liquidità (3-6 mesi di spese fisse) tenuta fuori dal portafoglio investito, pensata per eventi inattesi.\n\n**FIRE (Financial Independence, Retire Early)** — Obiettivo di accumulare capitale tale che la rendita passiva superi le spese annuali, smettendo di dipendere dal lavoro retribuito.\n\n**Safe Withdrawal Rate (regola del 4%)** — Stima storica del prelievo annuale sostenibile da un portafoglio diversificato (~4%) senza esaurire il capitale in 30 anni.\n\n**Dividend Yield** — Rapporto fra dividendo annuo per azione e prezzo corrente. Misura di rendita immediata da una azione/ETF.\n\n**Yield on Cost** — Dividendo annuo diviso per il costo base personale, non per il prezzo di mercato. Mostra la rendita effettiva sul prezzo a cui hai comprato.\n\n**Total Return** — Rendimento complessivo che include sia plusvalenze sia dividendi reinvestiti.\n\n**Bond Ladder** — Tecnica di diversificazione obbligazionaria con scadenze scaglionate per ridurre il rischio tasso e mantenere liquidità costante.\n\n**Inflation Hedge** — Asset che proteggono dal calo del potere d'acquisto: azioni reali, immobili, oro, TIPS.\n\n**Tax-Loss Harvesting** — Vendita di posizioni in perdita per realizzare minusvalenze fiscali, compensando plusvalenze altrove.\n\n**Glide Path** — Curva di riduzione dell'esposizione azionaria man mano che ci si avvicina alla data obiettivo.\n\n**Portfolio Drift** — Scostamento progressivo dei pesi reali rispetto all'allocazione target dovuto ai movimenti di mercato.\n\n**Banda di Ribilanciamento** — Soglia di scostamento (es. +/- 5%) oltre la quale conviene ribilanciare per riportarsi al target.\n\n**Pianificazione successoria** — Insieme di strumenti (testamento, trust, polizze) per trasferire il patrimonio agli eredi minimizzando le imposte."
+        "details": "**P&L** — Profit & Loss. Differenza tra valore corrente e costo base, in assoluto o in percentuale.\n\n**Costo Base** — Capitale originariamente investito nella posizione, pre-commissioni se non diversamente specificato.\n\n**Allocazione** — Peso percentuale di una posizione sul valore totale del portafoglio.\n\n**Asset Class** — Categoria di strumento: azioni, ETF, obbligazioni, crypto, opzioni, future, materie prime, liquidità.\n\n**Asset Allocation** — Distribuzione strategica del capitale fra asset class diverse, decisa in funzione di orizzonte temporale, tolleranza al rischio e obiettivi.\n\n**Volatilità** — Misura della dispersione dei rendimenti nel tempo, di solito espressa come deviazione standard annualizzata.\n\n**Drawdown** — Discesa percentuale dal picco locale al minimo successivo. Il max drawdown è il peggior calo storico.\n\n**Sharpe Ratio** — Rendimento eccedente il risk-free, normalizzato per volatilità totale.\n\n**Sortino Ratio** — Variante dello Sharpe con sola volatilità negativa al denominatore.\n\n**Beta** — Sensibilità della posizione/portafoglio rispetto al benchmark.\n\n**Alpha** — Extra-rendimento rispetto a quello atteso dato il beta, ovvero 'valore aggiunto' rispetto al passivo.\n\n**Diversificazione** — Distribuzione del rischio su più asset, settori, regioni e valute per ridurre la concentrazione.\n\n**Herfindahl (HHI)** — Indice di concentrazione: somma dei quadrati delle quote. 10.000 = una sola posizione.\n\n**Valuta Base** — Valuta in cui l'app aggrega totali e P&L. Configurata in Impostazioni > Generali.\n\n**FX Rate** — Tasso di cambio applicato alle posizioni in valuta diversa per il consolidamento in valuta base.\n\n**ISIN** — International Securities Identification Number, codice univoco a 12 caratteri di uno strumento finanziario.\n\n**Ticker** — Sigla breve dello strumento (es. AAPL per Apple), specifico per borsa.\n\n**Treemap** — Visualizzazione gerarchica in cui l'area di ogni rettangolo è proporzionale alla grandezza dell'elemento.\n\n**Squarified** — Algoritmo di treemap che minimizza l'aspect ratio dei rettangoli per leggibilità.\n\n**Obiettivo SMART** — Specifico, Misurabile, Achievable (raggiungibile), Realistico, Temporizzato. Una buona definizione di obiettivo deve rispettare i 5 criteri.\n\n**Orizzonte temporale** — Tempo che separa il momento attuale dalla data in cui ti servirà il capitale. Influenza la tolleranza al rischio e la scelta degli asset.\n\n**Tolleranza al rischio** — Capacità soggettiva di sopportare oscillazioni di valore senza modificare la strategia. Conservativa, moderata, aggressiva.\n\n**Liquidità** — Velocità con cui un asset si converte in contanti senza perdita significativa di valore.\n\n**Interesse composto** — Rendimento generato non solo dal capitale iniziale, ma anche dai rendimenti accumulati nel tempo. Motore principale della crescita di lungo periodo.\n\n**DCA (Dollar Cost Averaging)** — Strategia di ingresso che frammenta l'investimento in piccole quote ricorrenti per attenuare l'effetto del market timing.\n\n**Lump Sum** — Strategia opposta al DCA: investi tutto il capitale in un unico momento.\n\n**Fondo di emergenza** — Riserva di liquidità (3-6 mesi di spese fisse) tenuta fuori dal portafoglio investito, pensata per eventi inattesi.\n\n**FIRE (Financial Independence, Retire Early)** — Obiettivo di accumulare capitale tale che la rendita passiva superi le spese annuali, smettendo di dipendere dal lavoro retribuito.\n\n**Safe Withdrawal Rate (regola del 4%)** — Stima storica del prelievo annuale sostenibile da un portafoglio diversificato (~4%) senza esaurire il capitale in 30 anni.\n\n**Dividend Yield** — Rapporto fra dividendo annuo per azione e prezzo corrente. Misura di rendita immediata da un'azione/ETF.\n\n**Yield on Cost** — Dividendo annuo diviso per il costo base personale, non per il prezzo di mercato. Mostra la rendita effettiva sul prezzo a cui hai comprato.\n\n**Total Return** — Rendimento complessivo che include sia plusvalenze sia dividendi reinvestiti.\n\n**Bond Ladder** — Tecnica di diversificazione obbligazionaria con scadenze scaglionate per ridurre il rischio tasso e mantenere liquidità costante.\n\n**Inflation Hedge** — Asset che proteggono dal calo del potere d'acquisto: azioni legate ad asset reali, immobili, oro, TIPS.\n\n**Tax-Loss Harvesting** — Vendita di posizioni in perdita per realizzare minusvalenze fiscali, compensando plusvalenze altrove.\n\n**Glide Path** — Curva di riduzione dell'esposizione azionaria man mano che ci si avvicina alla data obiettivo.\n\n**Portfolio Drift** — Scostamento progressivo dei pesi reali rispetto all'allocazione target dovuto ai movimenti di mercato.\n\n**Banda di Ribilanciamento** — Soglia di scostamento (es. +/- 5%) oltre la quale conviene ribilanciare per riportarsi al target.\n\n**Pianificazione successoria** — Insieme di strumenti (testamento, trust, polizze) per trasferire il patrimonio agli eredi minimizzando le imposte."
       }
     }
   },
@@ -903,7 +921,7 @@
     "footer": "Potrai cambiarle in seguito da Impostazioni > Generali."
   },
   "errors": {
-    "generic": "Qualcosa e andato storto. Riprova.",
+    "generic": "Qualcosa è andato storto. Riprova.",
     "network": "Errore di rete. Controlla la tua connessione.",
     "file_invalid": "Formato file non valido. Seleziona un file CSV o PDF valido.",
     "parse_error": "Impossibile elaborare il file. Controlla il formato.",
@@ -931,7 +949,7 @@
       "action": "Aggiungi",
       "first": "Aggiungi il primo obiettivo",
       "title": "Nuovo obiettivo",
-      "coming_soon": "Questa funzionalità sara disponibile presto"
+      "coming_soon": "Questa funzionalità sarà disponibile presto"
     },
     "tabs": {
       "list": "Elenco",
@@ -1082,8 +1100,8 @@
       "cta_accept": "Accetto e voglio continuare",
       "sections": {
         "no_advice": {
-          "title": "Non e consulenza finanziaria",
-          "body": "Portfolio Manager e uno strumento informativo. I contenuti e le analisi mostrati non costituiscono consulenza finanziaria, fiscale o legale ai sensi del TUF (D.Lgs. 58/1998) o di norme analoghe. Decidi sempre con un professionista abilitato."
+          "title": "Non è consulenza finanziaria",
+          "body": "Portfolio Manager è uno strumento informativo. I contenuti e le analisi mostrati non costituiscono consulenza finanziaria, fiscale o legale ai sensi del TUF (D.Lgs. 58/1998) o di norme analoghe. Decidi sempre con un professionista abilitato."
         },
         "ai_warning": {
           "title": "Limiti dell'analisi AI",
@@ -1095,7 +1113,7 @@
         },
         "risk": {
           "title": "Rischio di mercato",
-          "body": "Gli investimenti possono perdere valore. Performance passate non garantiscono risultati futuri. Esposizione a strumenti complessi (derivati, leverage, crypto) può comportare la perdita totale del capitale."
+          "body": "Gli investimenti possono perdere valore. Performance passate non garantiscono risultati futuri. L'esposizione a strumenti complessi (derivati, leverage, crypto) può comportare la perdita totale del capitale."
         }
       },
       "checks": {
@@ -1103,6 +1121,12 @@
         "not_fiduciary": "Capisco che PluriFin non gestisce i miei capitali.",
         "own_responsibility": "Mi assumo la responsabilità delle decisioni di investimento."
       }
+    },
+    "privacy_update": {
+      "title": "Privacy Policy aggiornata",
+      "body": "È in vigore la versione {version} dell'informativa privacy, che hai accettato. Puoi rileggerla quando vuoi.",
+      "read": "Leggi",
+      "close": "Chiudi"
     },
     "documents": {
       "title": "Documenti legali",
@@ -1131,10 +1155,19 @@
         "legalese": "Portfolio Manager (PluriFin) - Copyright (C) 2026 Filippo Salemi."
       },
       "export": {
+        "confirm_title": "Esportare i tuoi dati?",
+        "confirm_body": "Il file JSON contiene tutti i dati del tuo portafoglio: portafogli e posizioni, obiettivi, impostazioni, registro dei consensi e stato della prova e degli acquisti. Le chiavi API non sono incluse. Il file non è cifrato: chi lo apre può leggerne tutto il contenuto.",
+        "confirm_where_device": "Nella schermata successiva scegli dove salvarlo. L'app non ne conserva una copia.",
+        "confirm_where_web": "Il browser lo scarica come un normale download. L'app non ne conserva una copia.",
+        "confirm_action": "Esporta",
+        "saved": "File salvato nella posizione che hai scelto.",
+        "download_started": "Download avviato: trovi il file tra i download del browser.",
+        "cancelled": "Esportazione annullata: non è stato salvato nessun file.",
+        "failed_retry": "Esportazione non riuscita. Se nella posizione scelta è comparso un file, potrebbe essere incompleto: eliminalo e riprova.",
         "title": "Esporta i miei dati (GDPR)",
         "description": "Genera un file JSON con portafogli, obiettivi, consensi e impostazioni. Le chiavi API non sono incluse.",
         "success_title": "Export completato",
-        "success_body": "Il file e stato salvato sul tuo dispositivo. Puoi allegarlo a una richiesta di accesso GDPR.",
+        "success_body": "Il file è stato salvato sul tuo dispositivo. Puoi allegarlo a una richiesta di accesso GDPR.",
         "failed": "Export fallito: {}"
       }
     }
@@ -1145,7 +1178,7 @@
       "headline": "Sblocca tutta la potenza dell'app",
       "subheadline": "Import multi-broker, analisi AI, obiettivi e mercato in tempo reale. Senza pubblicità, senza vendita di dati.",
       "trial_badge": "7 giorni di prova gratuita, senza carta richiesta",
-      "trial_cta": "Inizia con prova gratuita 7 giorni",
+      "trial_cta": "Inizia la prova gratuita di 7 giorni",
       "trial_cta_subtitle": "Nessuna carta richiesta. Cancella quando vuoi.",
       "audience_single": "Singolo",
       "audience_family": "Famiglia",
@@ -1156,17 +1189,17 @@
       "restore_cta": "Ripristina acquisti",
       "disclaimer": {
         "title": "Informazioni sull'abbonamento",
-        "body": "I pagamenti sono gestiti da Google Play. Refund entro 48h direttamente da Play. Le sub annuali si rinnovano automaticamente; gestione e annullamento dal Play Store. Le opzioni Lifetime sono acquisti una tantum, accesso a vita su questo Google account."
+        "body": "I pagamenti sono gestiti da Google Play. Rimborso entro 48h direttamente da Play. Gli abbonamenti annuali si rinnovano automaticamente; gestione e annullamento dal Play Store. Le opzioni Lifetime sono acquisti una tantum, con accesso a vita su questo account Google."
       },
       "product": {
         "yearly_single": {
           "title": "Annuale Singolo",
-          "description": "1 device. Rinnovo automatico annuale.",
+          "description": "1 dispositivo. Rinnovo automatico annuale.",
           "cta": "Abbonati a 4,99 €/anno"
         },
         "lifetime_single": {
           "title": "Lifetime Singolo",
-          "description": "1 device. Una tantum, accesso a vita.",
+          "description": "1 dispositivo. Una tantum, accesso a vita.",
           "cta": "Acquista a 29,99 €"
         },
         "yearly_family": {
@@ -1200,7 +1233,7 @@
       },
       "ai": {
         "title": "Analisi AI non disponibile",
-        "body": "L'analisi AI Gemini richiede Premium. Disponibile sull'app Android dopo trial gratuito di 7 giorni."
+        "body": "L'analisi AI Gemini richiede Premium. Disponibile sull'app Android dopo una prova gratuita di 7 giorni."
       },
       "goals": {
         "title": "Obiettivi non disponibili",
@@ -1213,24 +1246,41 @@
       "action": "Verifica ora"
     },
     "review_prompt": {
-      "unavailable_fallback": "Grazie per usare PluriFin! Lascia una recensione su Play Store quando ti va."
+      "unavailable_fallback": "Grazie per usare PluriFin! Lascia una recensione sul Play Store quando ti va."
     }
   },
   "storage_locked": {
     "title": "Dati locali non accessibili",
-    "message": "L'app non riesce ad aprire i dati salvati su questo dispositivo: la chiave di cifratura custodita dal sistema non corrisponde piu' ai file presenti. Puo' succedere dopo un aggiornamento dell'app o del sistema operativo.",
-    "message_migration": "L'app non ha potuto completare un passaggio di aggiornamento dei dati locali e si e' fermata per non danneggiarli. I tuoi dati sono ancora su questo dispositivo: nella maggior parte dei casi basta riprovare o riaprire l'app.",
-    "data_intact": "I tuoi dati non sono stati cancellati: restano su questo dispositivo e nessuna operazione automatica li rimuovera'.",
+    "message": "L'app non riesce ad aprire i dati salvati su questo dispositivo: la chiave di cifratura custodita dal sistema non corrisponde più ai file presenti. Può succedere dopo un aggiornamento dell'app o del sistema operativo.",
+    "message_migration": "L'app non ha potuto completare un passaggio di aggiornamento dei dati locali e si è fermata per non danneggiarli. I tuoi dati sono ancora su questo dispositivo: nella maggior parte dei casi basta riprovare o riaprire l'app.",
+    "data_intact": "I tuoi dati non sono stati cancellati: sono ancora su questo dispositivo.",
     "what_to_do": "Chiudi e riapri l'app, oppure riavvia il dispositivo: su alcuni sistemi l'archivio sicuro diventa leggibile solo dopo il primo sblocco. Se il problema resta, scrivi a support@plurifin.app indicando il codice qui sotto.",
     "support_code": "Codice assistenza",
     "details": "Dettagli tecnici",
     "retry_failed": "I dati non sono ancora accessibili.",
+    "reset_refused_unrecorded": "Non è stato cancellato nulla. L'app non è riuscita a registrare l'avvio della cancellazione e si è fermata prima di cancellare qualsiasi cosa, compresa la chiave di cifratura: i tuoi dati sono ancora su questo dispositivo. Riprova dopo aver riavviato il dispositivo, oppure scrivi a support@plurifin.app indicando il codice qui sopra.",
+    "reset_notice_title": "Cancellazione non confermata",
+    "reset_notice_body": "È stata richiesta una cancellazione dei dati locali e l'app non ha la conferma che sia stata completata. Alcuni o tutti i dati potrebbero essere stati cancellati.",
+    "reset_notice_ack": "Ho capito",
+    "message_recovery": "Una parte dei dati salvati su questo dispositivo non è leggibile e andrebbe ricreata, ma l'app non è riuscita a registrare prima l'operazione e si è fermata lasciandola com'è. I tuoi dati sono ancora su questo dispositivo: nella maggior parte dei casi basta riprovare o riaprire l'app.",
+    "recovery_notice_title": "Dati illeggibili rimossi",
+    "notice_title_both": "I dati locali potrebbero essere incompleti",
+    "recovery_notice_body": "L'app ha trovato su questo dispositivo dati che non riusciva a leggere e li ha rimossi per poter aprire il resto.",
+    "recovery_notice_emptied": "Dati ricreati vuoti: {areas}.",
+    "recovery_notice_reduced": "Dati conservati solo in parte: {areas}.",
+    "notice_check": "Controlla che portafogli, obiettivi e impostazioni siano quelli che ti aspetti.",
+    "area_settings": "impostazioni",
+    "area_portfolios": "portafogli",
+    "area_goals": "obiettivi",
+    "area_subscription": "stato dell'abbonamento",
+    "area_consents": "consensi",
     "reset_button": "Riparti da zero ed elimina i dati locali",
     "reset_dialog_title": "Eliminare i dati locali?",
-    "reset_dialog_body": "Verranno eliminati definitivamente da questo dispositivo portafogli, obiettivi, impostazioni, consensi e stato dell'abbonamento. L'operazione non e' reversibile e non tocca i backup che hai esportato.",
+    "reset_dialog_body": "Verranno eliminati definitivamente da questo dispositivo portafogli, obiettivi, impostazioni, consensi e stato dell'abbonamento. L'operazione non è reversibile e non tocca i backup che hai esportato.",
     "reset_dialog_confirm": "Elimina tutto",
-    "reset_failed": "Non e' stato possibile completare l'operazione.",
-    "reset_refused": "Non e' stato cancellato nulla. L'app non e' riuscita a verificare l'esito della cancellazione e si e' fermata invece di distruggere l'unica chiave che puo' ancora leggere i tuoi dati: i dati sono ancora su questo dispositivo. Riprova dopo aver riavviato il dispositivo, oppure scrivi a support@plurifin.app indicando il codice qui sopra.",
-    "reset_partial": "Non è stato possibile completare la cancellazione. Una parte dei dati locali potrebbe essere già stata cancellata; ciò che resta è ancora su questo dispositivo e l'app ha conservato l'unica chiave che può ancora leggerlo. Riprova dopo aver riavviato il dispositivo, oppure scrivi a support@plurifin.app indicando il codice qui sopra."
+    "reset_failed": "Non è stato possibile completare l'operazione.",
+    "reset_refused": "Non è stato cancellato nulla. L'app non è riuscita a verificare l'esito della cancellazione e si è fermata prima di cancellare qualsiasi cosa, compresa la chiave di cifratura: i tuoi dati sono ancora su questo dispositivo. Riprova dopo aver riavviato il dispositivo, oppure scrivi a support@plurifin.app indicando il codice qui sopra.",
+    "reset_interrupted": "È stata richiesta una cancellazione dei dati locali e l'app non ha la conferma che sia stata completata. Alcuni o tutti i dati potrebbero essere già stati cancellati; ciò che resta è ancora su questo dispositivo.",
+    "reset_partial": "Non è stato possibile completare la cancellazione. Una parte dei dati locali potrebbe essere già stata cancellata; ciò che resta è ancora su questo dispositivo e l'app non ha cancellato la chiave di cifratura. Riprova dopo aver riavviato il dispositivo, oppure scrivi a support@plurifin.app indicando il codice qui sopra."
   }
 }
