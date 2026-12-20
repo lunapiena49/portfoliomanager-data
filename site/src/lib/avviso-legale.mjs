@@ -28,19 +28,34 @@
 // eseguono per contratto (integrations/costruito/servizio.test.mjs). Il ritardo
 // possibile e' quello di un cron mancato: qualche ora o un giorno in PIU', mai
 // uno in meno.
+// S424 (NU-S424-PM-PRIVACY-1-0-6, risposta "A"): la privacy passa a 1.0.6
+// (2026-12-20) col ramo S344 fuso; Termini 1.1.2 e disclaimer 1.0.1 restano.
+// La 1.0.6 non e' ancora in linea: `pubblicato` torna null (avviso spento) e
+// lo riscrive chi pubblica, col giorno del merge della PR al repo pubblico
+// (strumenti/pubblica-avviso.mjs). Con '2026-11-23' finestraAvviso fermava la
+// build: 'pubblicato 2026-11-23 prima di privacy 2026-12-20'.
+// S424 PMPUB (NU-S424-PM-PRIVACY-ORA, risposta "A (Consigliata)"): la 1.0.6
+// esce ora, senza la release Play. `pubblicato` lo scrive
+// strumenti/pubblica-avviso.mjs. Questa pubblicazione cambia SOLO la privacy:
+// Termini 1.1.2 e disclaimer 1.0.1 sono in linea dal 2026-11-23 (PR #99), e
+// l'avviso continua a nominarli (la loro promessa di 30 giorni scade il
+// 2026-12-23: con il nuovo giorno restano nell'avviso piu' a lungo, mai meno).
+// Per questo la frase nelle sei lingue dice "una modifica ai documenti legali"
+// e l'elenco dice le versioni in vigore, non "nuove versioni di tre documenti"
+// (integrations/avviso-legale.test.mjs, TUTTI_NUOVI).
 // ASCII-only: questo file e' codice.
 
 export const AVVISO_LEGALE = Object.freeze({
   /** Primo giorno in cui il sito serve i documenti qui sotto, ora di Roma,
    *  'AAAA-MM-GG'. null = non ancora pubblicati (avviso spento). */
-  pubblicato: '2026-11-23',
+  pubblicato: '2026-12-20',
   /** Giorni promessi: Termini 1.1.0 sez. 9, privacy 1.0.3 sez. 11. */
   giorni: 30,
   /** I documenti annunciati: `id` = nome del file in /legal/<lingua>/ (lo
    *  scrive scripts/legal/build_legal_html.ps1 dell'app), `sorgente` = file in
    *  assets/legal/<lingua>/ dell'app; versione e data della sua testata. */
   documenti: Object.freeze([
-    Object.freeze({ id: 'privacy', sorgente: 'privacy_policy', versione: '1.0.5', aggiornato: '2026-11-22' }),
+    Object.freeze({ id: 'privacy', sorgente: 'privacy_policy', versione: '1.0.6', aggiornato: '2026-12-20' }),
     Object.freeze({ id: 'terms', sorgente: 'terms_of_service', versione: '1.1.2', aggiornato: '2026-11-22' }),
     Object.freeze({ id: 'disclaimer', sorgente: 'disclaimer_financial', versione: '1.0.1', aggiornato: '2026-11-22' }),
   ]),

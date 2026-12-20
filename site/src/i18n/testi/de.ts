@@ -49,7 +49,7 @@ const de: Testi = {
     datiEsempio: 'Beispieldaten.',
     avvisoLegale: {
       etichetta: 'Hinweis zu den Rechtsdokumenten',
-      frase: 'Am {data} hat PluriFin neue Fassungen von drei Dokumenten der App Portfolio Manager veröffentlicht:',
+      frase: 'Am {data} hat PluriFin eine Änderung der Rechtsdokumente der App Portfolio Manager veröffentlicht. Die geltenden Fassungen sind:',
       documenti: { privacy: 'Datenschutzerklärung', terms: 'Nutzungsbedingungen', disclaimer: 'Finanz-Disclaimer' },
       e: ' und ',
     },
@@ -106,7 +106,7 @@ const de: Testi = {
         ],
         [
           'Das Portfolio bleibt auf dem Telefon, verschlüsselt mit AES-256. PluriFin hat kein Archiv, in dem es liegen könnte, und verlangt kein Nutzerkonto: Wo nichts lagert, gibt es nichts zu stehlen.',
-          'Bei PluriFin kommt das Portfolio nie an. Testphase und Abo werden nur auf dem Gerät gespeichert: Die App schickt PluriFin weder den Kaufbeleg noch eine Gerätekennung. Die Analyse mit künstlicher Intelligenz ist freiwillig: Wer sie einschaltet, schickt die Frage und die Zusammensetzung des Portfolios an Google Gemini, mit einem selbst eingetragenen Schlüssel.',
+          'Bei PluriFin kommt das Portfolio nie an. Testphase und Abo werden nur auf dem Gerät gespeichert: Die App schickt PluriFin weder den Kaufbeleg noch eine Gerätekennung. Die Analyse mit künstlicher Intelligenz ist freiwillig: Wer sie einschaltet, schickt die Frage und die Daten des Portfolios an Google Gemini, mit einem selbst eingetragenen Schlüssel.',
         ],
         [
           'Die Preisliste hat vier Zeilen. Nach sieben Tagen Testphase ohne Kreditkarte wird gewählt: ein Jahresabo oder eine einzige Zahlung, für immer. Der Familientarif gilt für die Person, die kauft, und für bis zu fünf Mitglieder ihrer Google-Familiengruppe.',
@@ -178,7 +178,7 @@ const de: Testi = {
         titolo: 'Was man sieht, sobald die Depots vereint sind',
         paragrafi: [
           'Sind die Depots vereint, zeigt die App das ganze Portfolio in einer einzigen Währung, die Aufteilung nach Anlageklassen sowie Gewinn und Verlust jeder Position. Die Ziele sagen, wie viel bis zur Zielmarke fehlt und wie viel jeden Monat einzuzahlen ist; das Rebalancing schlägt vor, wie man zu den festgelegten Anteilen zurückkehrt.',
-          'Die Analyse mit künstlicher Intelligenz ist freiwillig und nutzt Google Gemini, mit einem Schlüssel, den Nutzer selbst eintragen. Wer sie einschaltet, schickt Google die Frage und die Zusammensetzung des Portfolios: Titel, Stückzahlen, Durchschnittskurse. Die Antworten sind Anregungen, die ein Modell erzeugt, keine individuelle Beratung, und sie können Fehler enthalten: Die Entscheidungen bleiben bei denen, die investieren.',
+          'Die Analyse mit künstlicher Intelligenz ist freiwillig und nutzt Google Gemini, mit einem Schlüssel, den Nutzer selbst eintragen. Wer sie einschaltet, schickt Google die Frage und Daten des Portfolios: Eine Analyse schickt immer eine Übersicht mit Namen und Kennung des Kontos; Positionen und übrige Abschnitte gehen mit, wenn die gewählte Analyse sie enthält, und die vollständige Analyse, die voreingestellte, enthält sie schon angehakt, doch vor dem Senden lassen sie sich abwählen; das Anlegerprofil geht nur mit, wenn Nutzer es hinzufügen; der Chat schickt zusätzlich die 10 wertmäßig größten Positionen und die früheren Nachrichten des Gesprächs. Die vollständige Liste steht in der Datenschutzerklärung. Die Antworten sind Anregungen, die ein Modell erzeugt, keine individuelle Beratung, und sie können Fehler enthalten: Die Entscheidungen bleiben bei denen, die investieren.',
         ],
       },
     ],
@@ -207,9 +207,16 @@ const de: Testi = {
             'Das Portfolio: nie. Auch nicht der Kaufbeleg oder eine Gerätekennung: Die siebentägige Testphase und das Abo werden nur auf dem Gerät gespeichert.',
         },
         {
-          termine: 'An Dritte, nur wenn Nutzer es einschalten',
+          id: 'automatico',
+          termine: 'An Google, automatisch',
           descrizione:
-            'Ist die künstliche Intelligenz eingeschaltet, gehen die Frage und die Zusammensetzung des Portfolios (Titel, Stückzahlen, Durchschnittskurse) an Google Gemini. Sind die Echtzeitkurse eingeschaltet, gehen die Symbole der Titel an den gewählten Anbieter. In beiden Fällen geht die Anfrage vom Telefon aus und läuft nicht über PluriFin.',
+            'Auf Android fragt die App bei jedem Start bei Google Play die Preise ihrer Tarife ab und, wenn kein kostenpflichtiger Tarif aktiv ist, ob Käufe wiederherzustellen sind. In der Webversion holt der Browser von fonts.gstatic.com, einem Server von Google, einige Schriftarten, die die App nicht enthält, und Google sieht die IP-Adresse der Anfrage. Ab und zu, höchstens einmal alle 90 Tage, kann die App das Bewertungsfenster von Google Play öffnen: Was dort geschrieben wird, verwaltet Google. „Alle Daten löschen“ löscht auch das Datum der letzten Anfrage, deshalb kann das Fenster nach dem Löschen schon vor Ablauf der 90 Tage wiederkommen. Auf einigen Android-Geräten veranlasst die Prüfung des Bootloaders beim Öffnen der Einstellungen das Betriebssystem, bei den Servern von Google eigene Attestierungsschlüssel anzufordern: Das ist eine Funktion des Systems, der die App keine Daten hinzufügt. Keine dieser Anfragen enthält das Portfolio.',
+        },
+        {
+          id: 'su-richiesta',
+          termine: 'An Dritte, wenn Nutzer es einschalten',
+          descrizione:
+            'Ist die künstliche Intelligenz eingeschaltet, gehen die Frage und Daten des Portfolios an Google Gemini. Eine Analyse schickt immer eine Übersicht (Name und Kennung des Kontos, Währung, Wert, Kosten, Ergebnis und Zahl der Positionen); die Positionen (bis zu 50: Titel, Stückzahlen, Kurse und Ergebnisse) und die übrigen Abschnitte gehen mit, wenn die gewählte Analyse sie enthält, und die vollständige Analyse, die voreingestellte, enthält sie schon angehakt; vor dem Senden lassen sie sich abwählen. Das Anlegerprofil (Name, Kontoart, Alter, Ziele, geschätztes Vermögen) geht nur mit, wenn Nutzer es hinzufügen. Der Chat schickt immer den Namen des Kontos, die Summen, die 10 wertmäßig größten Positionen und die früheren Nachrichten des Gesprächs. Sind die Echtzeitkurse eingeschaltet, gehen die Symbole der Titel an den gewählten Anbieter. In beiden Fällen geht die Anfrage vom Telefon aus und läuft nicht über PluriFin.',
         },
         {
           termine: 'An die Website-Hoster',
@@ -228,7 +235,7 @@ const de: Testi = {
         {
           termine: 'Ausgang',
           descrizione:
-            '„Meine Daten exportieren“ erzeugt eine JSON-Datei mit dem gesamten Inhalt; „Alle Daten löschen“ entfernt ihn vom Telefon.',
+            '„Meine Daten exportieren“ erzeugt eine JSON-Datei mit den Portfoliodaten, ohne die API-Schlüssel. In den Einstellungen löscht eine einzige Aktion Portfolios, Ziele, Einstellungen und gespeicherte Schlüssel und schaltet die Absturzdiagnose aus; unter anderem bleiben das Einwilligungsprotokoll und die Dateien, die Sie exportiert haben, wie die Datenschutzerklärung erklärt. Beim Deinstallieren der Android-App wird alles gelöscht, was die App speichert; in der Webversion beim Löschen der Websitedaten im Browser.',
         },
       ],
       chiusa: 'Der vollständige Text steht in der Datenschutzerklärung, in sechs Sprachen.',

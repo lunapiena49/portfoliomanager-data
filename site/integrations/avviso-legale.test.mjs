@@ -34,7 +34,13 @@ const GIORNO = 24 * 60 * 60 * 1000;
 const ORA = 60 * 60 * 1000;
 /** Un avviso pubblicato, per provare la finestra a prescindere dallo stato
  *  del file (oggi null: il deploy non c'e' ancora stato). */
-const PROVA = Object.freeze({ ...AVVISO_LEGALE, pubblicato: '2026-11-24' });
+// S424: the fixture carries its own documents, dated 2026-11-22 (the S398
+// publication its days were chosen around). With the live list, a document
+// updated later (privacy 1.0.6, 2026-12-20) made finestraAvviso throw
+// "pubblicato 2026-11-24 prima di privacy 2026-12-20" in every leg that
+// tests the window math, not the file. The live file keeps its own check.
+const DOCUMENTI_PROVA = Object.freeze(AVVISO_LEGALE.documenti.map((d) => Object.freeze({ ...d, aggiornato: '2026-11-22' })));
+const PROVA = Object.freeze({ ...AVVISO_LEGALE, pubblicato: '2026-11-24', documenti: DOCUMENTI_PROVA });
 /** I .md dell'app (solo nel repo portfolio_manager) e l'HTML che il repo
  *  pubblico serve (dist/legal/ accanto a site/, solo nel repo pubblico). */
 const LEGALI_APP = path.resolve(SITO, '..', '..', '..', '..', '..', 'assets', 'legal');
@@ -99,7 +105,7 @@ test('un solo punto di verita\': pubblicato e\' null o un giorno; nessuna data d
   assert.equal(AVVISO_LEGALE.giorni, 30, 'la promessa in vigore dice 30 giorni');
   assert.deepEqual(Object.keys(AVVISO_LEGALE).sort(), ['documenti', 'giorni', 'pubblicato'], 'una seconda data accanto a pubblicato');
   assert.deepEqual(ID_DOCUMENTI, ['privacy', 'terms', 'disclaimer']);
-  assert.deepEqual(AVVISO_LEGALE.documenti.map((d) => d.versione), ['1.0.5', '1.1.2', '1.0.1'], 'versioni della decisione');
+  assert.deepEqual(AVVISO_LEGALE.documenti.map((d) => d.versione), ['1.0.6', '1.1.2', '1.0.1'], 'versioni della decisione (S424: privacy 1.0.6, NU-S424-PM-PRIVACY-1-0-6)');
   if (AVVISO_LEGALE.pubblicato === null) {
     assert.equal(finestraAvviso(), null);
     for (const t of ['2026-11-22T12:00:00Z', '2026-12-31T12:00:00Z', '2030-01-01T00:00:00Z']) {
@@ -204,6 +210,40 @@ test('ricostruzione: site-deploy.yml si ricostruisce da solo ogni giorno, dopo l
   }
 });
 
+// S424 PMPUB: una pubblicazione puo' cambiare un documento solo. La 1.0.6
+// cambia la privacy; Termini 1.1.2 e disclaimer 1.0.1 sono in linea dal
+// 2026-11-23 (PR #99). La frase di S398 ("le nuove versioni di tre documenti")
+// datata al giorno della 1.0.6 diceva nuovi anche quei due. La frase dice
+// che e' stata pubblicata una modifica, e l'elenco dice le versioni in vigore:
+// non conta i documenti e non li dice tutti nuovi.
+export const TUTTI_NUOVI = {
+  it: /\btre\b|nuove versioni/i,
+  en: /\bthree\b|new versions/i,
+  es: /\btres\b|nuevas versiones/i,
+  fr: /\btrois\b|nouvelles versions/i,
+  de: /\bdrei\b|neue Fassungen/i,
+  pt: /\btrês\b|novas versões/i,
+};
+const FRASE_S398 = {
+  it: 'Il {data} PluriFin ha pubblicato le nuove versioni di tre documenti dell’app Portfolio Manager:',
+  en: 'On {data}, PluriFin published new versions of three documents of the Portfolio Manager app:',
+  es: 'El {data}, PluriFin publicó nuevas versiones de tres documentos de la app Portfolio Manager:',
+  fr: 'Le {data}, PluriFin a publié de nouvelles versions de trois documents de l’application Portfolio Manager\u00a0:',
+  de: 'Am {data} hat PluriFin neue Fassungen von drei Dokumenten der App Portfolio Manager veröffentlicht:',
+  pt: 'Em {data}, a PluriFin publicou novas versões de três documentos da app Portfolio Manager:',
+};
+
+test('sei lingue: la frase non dice nuovi tutti i documenti dell\'elenco (S424: cambia solo la privacy); mutante: la frase di S398 viene fermata; confine', async () => {
+  for (const l of LINGUE) {
+    const a = (await carica(l)).comune.avvisoLegale;
+    assert.ok(!TUTTI_NUOVI[l].test(a.frase), `${l}: la frase dice nuovi tutti i documenti: ${a.frase}`);
+    assert.ok(TUTTI_NUOVI[l].test(FRASE_S398[l]), `${l}: la frase di S398 passa`);
+  }
+  // Confine: "tre" dentro un'altra parola o una data non scatta.
+  assert.ok(!TUTTI_NUOVI.it.test('Il 3 dicembre PluriFin ha pubblicato una modifica: trenta giorni'));
+  assert.ok(!TUTTI_NUOVI.en.test('On 3 December, PluriFin published a change: threefold'));
+});
+
 test('sei lingue: la frase ha {data} una volta, i tre documenti e la congiunzione; niente trattini ne\' tre punti', async () => {
   for (const l of LINGUE) {
     const a = (await carica(l)).comune.avvisoLegale;
@@ -268,7 +308,7 @@ test('sei lingue: l\'attacco della frase nei giorni 1, 8, 11 (it elide l\'artico
   };
   const frasi = Object.fromEntries(await Promise.all(LINGUE.map(async (l) => [l, (await carica(l)).comune.avvisoLegale.frase])));
   for (const [giorno, perLingua] of Object.entries(attese)) {
-    const avviso = { ...AVVISO_LEGALE, pubblicato: giorno };
+    const avviso = { ...PROVA, pubblicato: giorno };
     for (const [l, atteso] of Object.entries(perLingua)) {
       const { prima, data, dopo } = pezziFrase(l, frasi[l], avviso);
       const resa = `${prima}${data}${dopo}`;
@@ -280,7 +320,7 @@ test('sei lingue: l\'attacco della frase nei giorni 1, 8, 11 (it elide l\'artico
     }
   }
   // Errori: l'italiano senza articolo davanti alla data, {data} doppia o assente.
-  const p = { ...AVVISO_LEGALE, pubblicato: '2026-12-08' };
+  const p = { ...PROVA, pubblicato: '2026-12-08' };
   assert.throws(() => pezziFrase('it', 'Dal {data} PluriFin ha pubblicato:', p), /articolo/);
   assert.throws(() => pezziFrase('fr', 'Le {data} et {data} :', p), /una volta sola/);
   assert.throws(() => pezziFrase('en', 'PluriFin published:', p), /una volta sola/);
@@ -333,14 +373,14 @@ test('documenti annunciati = documenti dell\'app (versione e data, tre documenti
 });
 
 test('regola di pubblicazione: documenti in linea senza pubblicato, o pubblicato senza documenti, sono rossi', () => {
-  const nuove = Object.fromEntries(LINGUE.flatMap((l) => AVVISO_LEGALE.documenti.map((d) => [`${l}/${d.id}`, { versione: d.versione, aggiornato: d.aggiornato }])));
+  const nuove = Object.fromEntries(LINGUE.flatMap((l) => PROVA.documenti.map((d) => [`${l}/${d.id}`, { versione: d.versione, aggiornato: d.aggiornato }])));
   // Il servito misurato il 2026-11-22 (PM_AVVISO_MANIFEST): nessuno dei tre e' quello annunciato.
   const SERVITO = { privacy: ['1.0.3', '2026-09-21'], terms: ['1.1.0', '2026-08-15'], disclaimer: ['1.0.0', '2026-07-14'] };
   const vecchie = Object.fromEntries(Object.keys(nuove).map((k) => {
     const [versione, aggiornato] = SERVITO[k.split('/')[1]];
     return [k, { versione, aggiornato }];
   }));
-  const nulla = { ...AVVISO_LEGALE, pubblicato: null };
+  const nulla = { ...PROVA, pubblicato: null };
   assert.match(verdettoPubblicazione(nuove, nulla), /pubblicato` e' null/);
   assert.equal(verdettoPubblicazione(nuove, PROVA), null);
   assert.equal(verdettoPubblicazione(vecchie, nulla), null);
@@ -379,13 +419,13 @@ test('le testate servite si leggono da dist/legal/ E dalle pagine del sito (36 p
 });
 
 test('gambe dell\'oracolo S398: le due vie verdi per errore ora sono rosse', () => {
-  const nuove = Object.fromEntries(LINGUE.flatMap((l) => AVVISO_LEGALE.documenti.map((d) => [`${l}/${d.id}`, { versione: d.versione, aggiornato: d.aggiornato }])));
+  const nuove = Object.fromEntries(LINGUE.flatMap((l) => PROVA.documenti.map((d) => [`${l}/${d.id}`, { versione: d.versione, aggiornato: d.aggiornato }])));
   const pagineNuove = Object.fromEntries(Object.entries(nuove).map(([k, v]) => [`pagina:${k}`, v]));
   const VECCHIE = { privacy: ['1.0.3', '2026-09-21'], terms: ['1.1.0', '2026-08-15'], disclaimer: ['1.0.0', '2026-07-14'] };
   const vecchia = (k) => { const [versione, aggiornato] = VECCHIE[k.split('/').at(-1)]; return { versione, aggiornato }; };
   const legaliVecchi = Object.fromEntries(Object.keys(nuove).map((k) => [k, vecchia(k)]));
   const pagineVecchie = Object.fromEntries(Object.keys(pagineNuove).map((k) => [k, vecchia(k)]));
-  const nulla = { ...AVVISO_LEGALE, pubblicato: null };
+  const nulla = { ...PROVA, pubblicato: null };
   // (a) pubblicato null, dist/legal nuovo tranne de/privacy (e pagine vecchie).
   const a = { ...nuove, 'de/privacy': vecchia('de/privacy'), ...pagineVecchie };
   assert.match(verdettoPubblicazione(a, nulla), /17 su 36/);

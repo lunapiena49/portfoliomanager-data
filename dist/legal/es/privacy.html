@@ -29,118 +29,167 @@
 
     </nav>
 <h1>Política de Privacidad -- Portfolio Manager by PluriFin</h1>
-<p><strong>Versión</strong>: 1.0.5 <strong>Última actualización</strong>: 2026-11-22 <strong>Idioma original</strong>: Italiano (versión vinculante para la jurisdicción)</p>
+<p><strong>Versión</strong>: 1.0.6 <strong>Última actualización</strong>: 2026-12-20 <strong>Idioma original</strong>: italiano (en caso de diferencias entre las versiones lingüísticas prevalece el texto italiano)</p>
 <hr/>
 <h2>1. Responsable del tratamiento</h2>
 <ul>
-<li><strong>Nombre</strong>: Filippo Salemi</li>
-<li><strong>Forma jurídica</strong>: persona física (desarrollador independiente)</li>
-<li><strong>Marca comercial</strong>: PluriFin</li>
+<li><strong>Responsable</strong>: Filippo Salemi, persona física (desarrollador independiente), que opera con la marca PluriFin</li>
 <li><strong>País</strong>: Italia</li>
-<li><strong>Email para solicitudes RGPD y privacidad</strong>: <code>gdpr@plurifin.app</code></li>
+<li><strong>Email para privacidad y para ejercer tus derechos</strong>: <code>gdpr@plurifin.app</code></li>
 <li><strong>Email general</strong>: <code>info@plurifin.app</code></li>
 </ul>
-<p>No se ha designado Delegado de Protección de Datos (DPO) por tratarse de persona física fuera de los supuestos del art. 37 RGPD.</p>
-<h2>2. Resumen (TL;DR)</h2>
+<p>No se ha designado un delegado de protección de datos (DPO): el responsable es una persona física y la actividad no entra en los supuestos del art. 37 del Reglamento (UE) 2016/679 ("RGPD").</p>
+<p>Esta política se refiere a la app Portfolio Manager, a su versión web (<code>plurifin.app/app/</code>) y al sitio <code>plurifin.app</code>.</p>
+<h2>2. Resumen</h2>
 <ul>
-<li>Todos los datos de cartera (posiciones, transacciones, objetivos, ajustes)</li>
+<li>Los datos de tu cartera (carteras, posiciones, objetivos, ajustes) se guardan en tu dispositivo. En la app de Android están cifrados; en la versión web permanecen en el navegador sin cifrar.</li>
+<li>PluriFin no tiene un servidor que reciba tus datos: la app no requiere cuenta y no envía nada a PluriFin.</li>
+<li>Algunas conexiones se producen automáticamente y no contienen los datos de tu cartera: la descarga de datos de mercado públicos y, en Android, las consultas a Google Play sobre planes y compras (secciones 4.1 y 4.2).</li>
+<li>Otros datos salen del dispositivo solo si activas una función que los necesita: el análisis con inteligencia artificial con tu clave de Gemini, los precios con tu clave de EODHD o FMP, el diagnóstico de fallos (secciones 4.3, 4.4 y 4.5).</li>
+<li>La app no contiene publicidad ni herramientas de análisis de uso (analytics), y PluriFin no vende datos.</li>
+<li>Puedes ver, exportar y borrar tus datos desde la app, con los límites descritos en las secciones 6 y 7.</li>
 </ul>
-<p>se almacenan <strong>solo en el dispositivo del usuario</strong> en forma cifrada. No   los recibimos, almacenamos ni transmitimos a servidores PluriFin.</p>
+<h2>3. Datos guardados en el dispositivo</h2>
+<h3>3.1 Qué se guarda</h3>
 <ul>
-<li>La app <strong>no usa analíticas de terceros activas</strong> en esta versión (sin</li>
+<li><strong>Carteras y posiciones</strong>: los datos que introduces o importas de los extractos del bróker, por ejemplo nombre e identificador de la cuenta, valores (ticker y nombre), cantidades, precios, divisas, costes y resultados; si el extracto importado los contiene, también los datos del perfil del inversor (por ejemplo nombre, tipo de cuenta, edad, objetivos, patrimonio estimado).</li>
+<li><strong>Objetivos</strong>: título, importe, plazo y aportaciones.</li>
+<li><strong>Ajustes</strong>: idioma, divisa, tema, objetivos de reequilibrio, la última pantalla abierta (para volver a ella si reabres la app en menos de 10 minutos) y otras preferencias.</li>
+<li><strong>Registro de consentimientos</strong> (sección 3.3) y <strong>estado de la prueba y de las compras</strong> (sección 3.4).</li>
+<li><strong>Claves API</strong> que introduces para Gemini y para los proveedores de datos de mercado.</li>
+<li><strong>Datos de mercado públicos</strong> descargados (sección 4.1), en una carpeta de caché; en la versión web la app no los guarda.</li>
+<li><strong>Indicadores técnicos</strong>, guardados sin cifrar en las preferencias del sistema reservadas a la app (SharedPreferences) y sin datos de tu cartera: el idioma elegido (que la biblioteca de traducciones, easy_localization, también guarda ahí), si completaste la presentación inicial y viste las pantallas informativas, tu elección sobre el diagnóstico de fallos, los contadores usados para la solicitud de valoración (número de importaciones, número de posiciones introducidas a mano, fecha de la última solicitud; sección 4.2), el estado del aviso de actualización de esta política (sección 11), si confirmaste el aviso sobre la comprobación del dispositivo (sección 8), los indicadores de las migraciones internas ya realizadas y dos indicadores que recuerdan un restablecimiento de los datos locales iniciado y una parte dañada eliminada (sección 7), que la app, salvo la versión web, copia también en un pequeño archivo de su propia memoria.</li>
+<li><strong>Informes de fallos</strong> pendientes de envío, si se han generado (sección 4.5).</li>
 </ul>
-<p>Facebook SDK, sin AppsFlyer, sin Sentry, sin eventos de Google Analytics   generados por la app). Hay una propiedad Google Analytics for Firebase   (GA4) vinculada al proyecto Firebase <code>portfolio-manager-f6f8d</code> para   futuras evoluciones: la versión 1.0.0+10 no incluye el SDK   <code>firebase_analytics</code>, por lo que el binario no genera ningún evento de   analítica. Ver sección 4 (sub-encargados) para la declaración completa.</p>
+<p>Cuando importas un extracto (CSV o PDF), el archivo se lee en el dispositivo: la app guarda los datos extraídos, no una copia del archivo. La posible copia temporal creada para leerlo se elimina justo después de la lectura.</p>
+<h3>3.2 Cómo se protegen</h3>
 <ul>
-<li>En Android, la app integra una <strong>diagnóstica anónima opcional de crash vía Firebase Crashlytics</strong> (Google Ireland Limited): desactivada por defecto, activable por el usuario desde Ajustes &gt; Privacidad. Nunca datos de cartera, claves API ni contenido de IA. Cubre también los <strong>fallos de arranque que la app ha gestionado por sí misma</strong> (por ejemplo, el almacenamiento local que no se ha podido abrir). Con la opción desactivada no se transmite nada; los informes tampoco se descartan: el SDK de Crashlytics <strong>los conserva en el dispositivo</strong> y los envía solo si y cuando actives la opción. Residen en el almacenamiento de la app, así que desinstalarla o borrar sus datos los elimina. Ver sección 4 (sub-encargados).</li>
-<li>La app <strong>no comparte datos con anunciantes</strong>. No hay publicidad.</li>
-<li>Existen <strong>funcionalidades opcionales</strong> que, si el usuario las activa,</li>
+<li>En la app de Android, las carteras, los objetivos, los ajustes, el registro de consentimientos y el estado de la prueba y de las compras se guardan en una base de datos local (Hive) cifrada con AES-256 (CBC).</li>
+<li>La clave de cifrado (32 bytes) se genera en el dispositivo y se guarda en el almacenamiento seguro del sistema operativo (en Android, protegido por Android Keystore). Nunca se envía fuera del dispositivo.</li>
+<li>La integridad de cada registro se comprueba con el control CRC32 de Hive: sirve para detectar datos dañados o una clave incorrecta y no es una firma criptográfica.</li>
+<li>Las claves API se guardan en el mismo almacenamiento seguro del sistema operativo, nunca en la base de datos.</li>
+<li>Los indicadores técnicos y los datos de mercado descargados se guardan sin cifrar y no contienen los datos de tu cartera.</li>
+<li>El archivo de exportación (sección 6) contiene los datos de tu cartera y no está cifrado. La app no lo conserva: lo guardas tú, donde elijas.</li>
+<li>En la versión web todos los datos, incluidas las claves API que introduces, permanecen en el almacenamiento del navegador (IndexedDB y localStorage) sin el cifrado de la app de Android.</li>
 </ul>
-<p>transmiten datos a procesadores de terceros: IA Gemini y precios de   mercado en tiempo real de los proveedores que el usuario configura con su   propia clave (EODHD, FMP y los demás de la sección 3.5). Cada una requiere   acción explícita del usuario.</p>
+<h3>3.3 Registro de consentimientos</h3>
+<p>Cuando aceptas un documento legal en la app, la app registra en el dispositivo el documento, la versión, la fecha y la hora (UTC) y, para los documentos incluidos en la app, una huella SHA-256 del texto exacto que se te mostró en tu idioma. El registro sirve para demostrar el consentimiento (art. 7.1 RGPD); base jurídica: cumplimiento de una obligación legal (art. 6.1.c RGPD). La función «Borrar Todos los Datos» no lo elimina (sección 7).</p>
+<h3>3.4 Prueba gratuita y compras (Android)</h3>
 <ul>
-<li>La prueba gratuita y la suscripción se registran **solo en el</li>
+<li>En el primer inicio la app activa una prueba gratuita de 7 días. Para gestionarla genera en el dispositivo un valor aleatorio y obtiene de él un identificador (una huella SHA-256), que guarda en el dispositivo junto con las fechas de inicio y fin de la prueba. El identificador no deriva de identificadores del dispositivo o de la cuenta y no se envía a nadie.</li>
+<li>Las compras se realizan a través de Google Play. La app recibe de Google Play el resultado de las compras de sus propios planes y guarda en el dispositivo el plan activo y sus fechas; no recibe los datos de pago. La app no envía el recibo de compra ni otros datos de la compra a servidores de PluriFin: el recibo vuelve solo a Google Play, que lo usa para confirmar la compra.</li>
+<li>En la versión web la prueba y las compras no están disponibles.</li>
 </ul>
-<p>dispositivo**: la app no envía a servidores de PluriFin ni el recibo de   compra ni un identificador del dispositivo (secciones 3.2 y 3.3).</p>
+<h2>4. Datos que salen del dispositivo</h2>
+<h3>4.1 Datos de mercado públicos (automático)</h3>
+<p>Cuando la app se inicia (también la primera vez, antes de la presentación inicial) y cuando carga o actualiza los datos de mercado, descarga los archivos públicos <code>top_movers.json</code> y <code>prices_index.json</code>, publicados por PluriFin en GitHub Pages y, para el dominio <code>plurifin.app</code>, distribuidos a través de Cloudflare. Al inicio descarga siempre <code>top_movers.json</code> y, si no lo ha hecho ese día, también <code>prices_index.json</code>; sin una clave de EODHD o FMP vuelve a descargar <code>prices_index.json</code> cuando actualiza los precios de tus posiciones, según la frecuencia de actualización elegida o cuando pulsas Actualizar. La solicitud no contiene los datos de tu cartera: quien aloja los archivos recibe solo los datos técnicos de la conexión (por ejemplo dirección IP, fecha y hora, tipo de cliente). Si no has introducido una clave de EODHD o FMP, los precios de tus posiciones se buscan en el archivo descargado, en el dispositivo. Base jurídica: interés legítimo en ofrecer datos de mercado actualizados (art. 6.1.f RGPD).</p>
+<h3>4.2 Google Play (solo Android)</h3>
 <ul>
-<li>El usuario puede exportar y borrar todos los datos en cualquier momento</li>
+<li>En cada inicio la app pregunta a Google Play, a través de la app Play Store del dispositivo, los precios de sus planes y, si no tienes un plan de pago activo, si tienes compras que restaurar. Cuando compras un plan, el pago lo gestiona íntegramente Google Play.</li>
+<li>Como desarrollador, PluriFin puede ver en Google Play Console la información de los pedidos que Google pone a su disposición (por ejemplo número de pedido, producto y fecha) y la usa solo para gestionar compras, reembolsos y solicitudes de asistencia.</li>
+<li>Tras algunas importaciones o posiciones introducidas, o algunos días después de una compra, la app puede pedirte que la valores con la ventana de reseñas de Google Play, como máximo una vez cada 90 días. «Borrar Todos los Datos» borra también la fecha de la última solicitud: tras el borrado la ventana puede volver antes de los 90 días. Lo que escribas allí lo gestiona Google Play.</li>
+<li>Base jurídica: ejecución del contrato (art. 6.1.b RGPD). Los tratamientos realizados por Google Play se rigen por la política de privacidad de Google.</li>
 </ul>
-<p>desde Ajustes, sin necesidad de contactar al responsable.</p>
-<h2>3. Categorías de datos tratados</h2>
-<h3>3.1 Datos locales en el dispositivo</h3>
-<p>Se quedan <strong>solo</strong> en el dispositivo, en un archivo local cifrado (Hive AES-256 con clave en el keystore del sistema operativo):</p>
-<p>| Categoría | Ejemplos | Base jurídica | Conservación | |---|---|---|---| | Datos de cartera | nombre, ticker, cantidad, precio medio, broker, fecha | art. 6.1.b RGPD | Hasta borrado por usuario | | Objetivos financieros | título, importe meta, vencimiento, aportaciones | art. 6.1.b RGPD | Hasta borrado por usuario | | Preferencias | idioma, divisa, tema, notificaciones, modo demo | art. 6.1.b RGPD | Hasta desinstalación | | Auditoría de consentimientos | timestamp, versión documento, decisión (aceptar/rechazar), hash texto | art. 6.1.c RGPD | Hasta borrado o desinstalación | | Claves API del usuario | claves de los proveedores activados: Gemini, EODHD, FMP, Alpha Vantage, Twelve Data, Finnhub, Polygon.io, Marketstack, Tiingo, Nasdaq Data Link (introducidas manualmente) | art. 6.1.b RGPD | Hasta eliminación por usuario |</p>
-<p>Cifrado AES-256 en modo CBC; la clave de 32 bytes está en el keystore del sistema (Android Keystore / iOS Keychain / DPAPI). La integridad de cada registro se comprueba con un código CRC32: detecta un registro dañado o leído con la clave equivocada. No es una firma criptográfica (no es un HMAC) y no protege frente a una modificación hecha a propósito por quien ya tiene acceso a los archivos de la app. Las claves API se guardan en <code>flutter_secure_storage</code>, que usa el mismo keystore.</p>
-<p>Quedan en cambio <strong>sin cifrar</strong>, en las preferencias del sistema reservadas a la app (SharedPreferences), algunos ajustes técnicos sin datos de cartera: el idioma elegido (que la biblioteca de traducciones, easy_localization, también guarda aquí), la elección sobre el diagnóstico de fallos, el fin de la introducción inicial, la lectura de las pantallas informativas, los indicadores de migraciones internas ya hechas y los contadores que deciden cuándo pedir una reseña en Google Play (número de importaciones, número de posiciones introducidas a mano, fecha de la última petición).</p>
-<h3>3.2 Compras a través de Google Play</h3>
-<p>El pago lo gestiona por completo Google Play: PluriFin <strong>no</strong> recibe nombre, email, dirección ni datos de pago.</p>
-<p>Tras una compra, Google Play comunica a la app, en el dispositivo, el resultado y el identificador del producto comprado (<code>productId</code>: una de las cuatro variantes Premium, anual o de por vida, individual o familiar). La app guarda la suscripción activa en el archivo local cifrado (sección 3.1). En esta versión la app <strong>no</strong> envía el recibo de compra (<code>purchaseToken</code>) ni otros datos de la compra a servidores de PluriFin: el recibo vuelve solo a Google Play, que lo usa para confirmar la compra.</p>
-<h3>3.3 Prueba gratuita y huella del dispositivo (solo Android)</h3>
-<p>En el primer arranque la app inicia la prueba gratuita de 7 días y la registra solo en el dispositivo. Para ello calcula un <code>device_id_hash</code>: la huella SHA-256 de un valor aleatorio de 32 bytes, generado en la primera ejecución y guardado en el keystore del sistema (<code>flutter_secure_storage</code>). La huella <strong>no</strong> deriva del Android ID ni de otros identificadores del dispositivo o del usuario, y no usa valores facilitados por un servidor.</p>
-<p>La huella se queda en el archivo local cifrado junto con las fechas de inicio y fin de la prueba; en esta versión <strong>no</strong> se envía a PluriFin ni a terceros. Al desinstalar la app se borra el valor aleatorio, y una nueva instalación genera una huella distinta.</p>
-<h3>3.4 Datos a Gemini (solo si el usuario activa)</h3>
-<p>Si el usuario introduce su clave Gemini y abre el chat IA, el prompt (pregunta + estructura de cartera anónima: ticker, cantidad, precio medio, asignación %) se transmite directamente a Google Gemini. Aplican los <a href="https://ai.google.dev/terms">Google Gemini API Terms</a>. PluriFin no intermedia ni almacena.</p>
-<h3>3.5 Datos a los proveedores de mercado (solo si el usuario activa)</h3>
-<p>La app soporta 10 proveedores de datos de mercado que el usuario puede configurar independientemente introduciendo su API key en Ajustes. Cuando el usuario solicita una actualización de precios, la app transmite los tickers directamente al proveedor elegido. PluriFin no intermedia ni almacena.</p>
-<p>Proveedores soportados y políticas de privacidad:</p>
+<h3>4.3 Análisis con inteligencia artificial (Gemini, opcional)</h3>
+<p>Solo funciona si introduces en Ajustes tu propia clave API de Google Gemini y no está disponible en la versión web. Cuando pides un análisis o escribes en el chat, la app envía directamente a Google (API de Gemini), con tu clave:</p>
 <ul>
-<li><a href="https://eodhd.com/financial-academy/privacy-policy/">EODHD</a></li>
-<li><a href="https://site.financialmodelingprep.com/privacy-policy">Financial Modeling Prep (FMP)</a></li>
-<li><a href="https://www.alphavantage.co/privacy/">Alpha Vantage</a></li>
-<li><a href="https://twelvedata.com/privacy">Twelve Data</a></li>
-<li><a href="https://finnhub.io/privacy-policy">Finnhub</a></li>
-<li><a href="https://polygon.io/privacy">Polygon.io</a></li>
-<li><a href="https://marketstack.com/privacy">Marketstack</a></li>
-<li><a href="https://www.tiingo.com/about/privacy">Tiingo</a></li>
-<li><a href="https://www.nasdaq.com/privacy-statement">Nasdaq Data Link</a></li>
-<li><a href="https://stooq.com">Stooq</a>: descarga CSV pública sin API key (la</li>
+<li>para el análisis: un resumen de la cartera (nombre e identificador de la cuenta tal como aparecen en la app, divisa base, valor, coste, resultado y número de posiciones) y las secciones que elijas entre posiciones principales (hasta 50: ticker, nombre, tipo, sector, cantidad, precio, valor, coste, resultado), asignaciones por sector, tipo de instrumento, región y divisa, índices de concentración, estadísticas de la cuenta, rentabilidades históricas y perfil del inversor (nombre, tipo de cuenta, edad, objetivos, patrimonio estimado);</li>
+<li>para el chat: nombre de la cuenta, divisa base, valor y resultado totales, número de posiciones y las 10 posiciones de mayor valor (ticker, valor y resultado porcentual), junto con los mensajes de la conversación en curso;</li>
+<li>tu pregunta o solicitud.</li>
 </ul>
-<p>solicitud HTTP va directamente del dispositivo a stooq.com)</p>
-<p>Para cada proveedor, la transmisión se produce <strong>solo</strong> si el usuario:</p>
-<ol>
-<li>ha introducido su API key en Ajustes (Stooq excluido, es gratuito);</li>
-<li>ha seleccionado el proveedor como activo para la actualización.</li>
-</ol>
-<p>El usuario puede eliminar la clave o desactivar el proveedor en cualquier momento.</p>
-<h2>4. Subprocesadores</h2>
-<p>| Subprocesador | Finalidad | Datos | Cuándo | |---|---|---|---| | Google Play Billing | Pago y suscripción | Datos de pago y de la compra, tratados por Google: PluriFin no los recibe | Solo si compra | | Google Gemini API | Análisis IA | Prompt + cartera anónima | Solo si activa | | EODHD | Precios real-time e históricos | Lista tickers | Solo si activa | | FMP | Precios real-time, fundamentales | Lista tickers | Solo si activa | | Alpha Vantage | Precios históricos | Lista tickers | Solo si activa | | Twelve Data | Precios real-time e históricos | Lista tickers | Solo si activa | | Finnhub | Precios real-time | Lista tickers | Solo si activa | | Polygon.io | Precios históricos | Lista tickers | Solo si activa | | Marketstack | Precios end-of-day | Lista tickers | Solo si activa | | Tiingo | Precios real-time e históricos | Lista tickers | Solo si activa | | Nasdaq Data Link | Precios históricos | Lista tickers | Solo si activa | | Stooq | Descarga CSV pública precios históricos | Lista tickers (sin API key) | Solo si activa Stooq | | Google Ireland Limited -- Firebase Crashlytics | Diagnóstica anónima de crash | Stack trace ofuscado, modelo de dispositivo, OS, versión de la app, Firebase Installation ID anónimo | Solo si el usuario activa "Diagnóstica crash anónima" en Ajustes &gt; Privacidad. Desactivada por defecto. Los informes generados mientras la opción está desactivada (crashes y fallos de arranque gestionados) permanecen en el dispositivo a cargo del SDK y se transmiten solo después de que el usuario la active. | | Google LLC -- Google Analytics for Firebase (GA4) | Preparación futura para analítica agregada de estabilidad (propiedad GA4 vinculada al proyecto Firebase) | <strong>Ningún dato transmitido en la versión 1.0.0+10</strong> (el SDK <code>firebase_analytics</code> no está en pubspec). Cuando <code>firebase_analytics</code> se integre en una versión futura, GA4 recibirá eventos auto-recogidos (vistas de pantalla, app_start/app_foreground, <code>app_exception</code> agregado desde Crashlytics). El usuario será re-consentido en ese momento | Inactivo en la versión 1.0.0+10. Se activará solo después de una actualización futura de la app + re-consentimiento del usuario. | | Cloudflare, Inc. -- red delante del dominio <code>plurifin.app</code> | Entrega del sitio, documentos legales, webapp demo y datos de mercado públicos | Registros técnicos de acceso (IP, user-agent, hora) | Cada vez que la app o el navegador descargan un recurso del dominio <code>plurifin.app</code> | | GitHub Pages | Hosting legal/webapp/sitio | IP request HTTP | En cada visita |</p>
-<h2>5. Transferencias fuera de la UE</h2>
-<p>Google, Cloudflare y GitHub son sociedades USA. Transferencias bajo:</p>
+<p>Antes de enviar un análisis puedes abrir la vista previa exacta del texto que se enviará. La verificación de la clave desde Ajustes envía a Google solo una solicitud de prueba, sin datos de la cartera. La solicitud va de tu dispositivo a Google sin pasar por PluriFin, que no la recibe ni la guarda; se aplican los <a href="https://ai.google.dev/terms">términos de la API de Gemini</a> que aceptaste con Google. Si eliminas la clave, desde ese momento no se envía ninguna solicitud. Base jurídica: ejecución del contrato, a petición tuya (art. 6.1.b RGPD).</p>
+<h3>4.4 Precios de EODHD o FMP (opcional)</h3>
+<p>Si introduces una clave API de EODHD o de Financial Modeling Prep (FMP), cuando la app carga o actualiza los datos de mercado (por ejemplo al abrir la pantalla principal) envía directamente al proveedor, con tu clave, los tickers de tus posiciones para obtener sus precios; con una clave de FMP también puede pedir precios y variaciones de los valores que aparecen en las listas de mercado. Si tienes ambas claves, para los precios de las posiciones se usa EODHD. No se envía ningún otro dato de la cartera y la solicitud no pasa por PluriFin. Base jurídica: ejecución del contrato, a petición tuya (art. 6.1.b RGPD).</p>
+<h3>4.5 Diagnóstico de fallos (opcional, solo Android)</h3>
 <ul>
-<li>Cláusulas Contractuales Tipo UE 2021/914</li>
-<li>EU-US Data Privacy Framework (Google)</li>
-<li>Políticas de cada proveedor (EODHD, FMP)</li>
+<li>El interruptor «Diagnóstico anónimo de fallos» (Ajustes &gt; Privacidad) está apagado hasta que tú lo enciendas.</li>
+<li>Cuando se produce un error inesperado, o un error de arranque que la app gestionó por sí misma (por ejemplo el almacenamiento local que no se pudo abrir), el SDK Firebase Crashlytics de Google prepara un informe y lo guarda en el dispositivo, incluso con el interruptor apagado.</li>
+<li>Con el interruptor apagado no se envía nada. Cuando lo enciendes, la app empieza a enviar a Google los informes guardados hasta ese momento y, desde entonces, los nuevos. Cuando lo apagas, el envío se detiene y los informes no enviados permanecen en el dispositivo; se eliminan si desinstalas la app o borras sus datos desde los ajustes del sistema.</li>
+<li>Según la documentación de Google, un informe contiene: la traza del error (ofuscada en las versiones publicadas), el tipo y el mensaje del error, fecha y hora, identificador y versión de la app, sistema operativo y versión, modelo del dispositivo, arquitectura del procesador, memoria y espacio disponibles, algunos estados del dispositivo (por ejemplo orientación de la pantalla, app en primer o segundo plano, dispositivo con root) e identificadores aleatorios de la instalación, entre ellos el Firebase installation ID.</li>
+<li>La app no añade a los informes los datos de tu cartera, las claves API ni el contenido de las conversaciones con la IA.</li>
+<li>Google trata los informes por cuenta de PluriFin y, según su documentación, los conserva 90 días antes de iniciar su eliminación. Base jurídica: tu consentimiento (art. 6.1.a RGPD), que puedes retirar en cualquier momento apagando el interruptor.</li>
+<li>En iOS, en los ordenadores y en la versión web el diagnóstico no está activo.</li>
 </ul>
-<p>Quien no quiera transferencias fuera de la UE puede no activar las funciones opcionales.</p>
-<h2>6. Derechos del interesado (arts. 15-22 RGPD)</h2>
-<p>| Derecho | Cómo ejercerlo | |---|---| | Acceso | Ajustes &gt; Privacidad &gt; Exportar mis datos (ZIP) | | Rectificación | Edición directa en la app | | Supresión | Ajustes &gt; Privacidad &gt; Borrar todos los datos / desinstalar | | Limitación | Desactivar funciones opcionales | | Portabilidad | Ajustes &gt; Privacidad &gt; Exportar (JSON+CSV) | | Oposición | Desactivar funciones opcionales | | Reclamación | <a href="https://www.garanteprivacy.it/">Garante (Italia)</a>, AEPD (España) o autoridad nacional |</p>
-<p>Solicitudes: <code>gdpr@plurifin.app</code>. Respuesta en 30 días (art. 12.3 RGPD).</p>
-<h2>7. Conservación</h2>
-<p>Datos locales hasta borrado por el usuario. Auditoría consentimientos: hasta export y borrado explícitos. Prueba gratuita y suscripción: solo en el dispositivo (secciones 3.2 y 3.3), sin copia en PluriFin. Subprocesadores: política propia.</p>
+<h3>4.6 Versión web</h3>
+<ul>
+<li>La versión web funciona en el navegador: los datos permanecen en el almacenamiento del navegador (sección 3.2) y no incluye el análisis con IA, la importación, los objetivos, la prueba ni las compras.</li>
+<li>Para funcionar, el navegador descarga el motor gráfico de Flutter del mismo dominio <code>plurifin.app</code> y, de los servidores de Google, algunas fuentes no incluidas en la app (<code>fonts.gstatic.com</code>): Google recibe los datos técnicos de la conexión (por ejemplo dirección IP y tipo de navegador).</li>
+<li>Las páginas de la versión web las sirve GitHub Pages a través de Cloudflare (sección 10).</li>
+<li>Si introduces una clave de EODHD o FMP, se aplican las reglas de la sección 4.4.</li>
+</ul>
+<h3>4.7 Claves de otros proveedores</h3>
+<p>En Ajustes también puedes guardar claves para Alpha Vantage, Twelve Data, Finnhub, Polygon.io, Marketstack, Tiingo y Nasdaq Data Link, y aparece Stooq, que no necesita clave. En esta versión la app no usa estos proveedores: no les envía ningún dato y las claves permanecen en el dispositivo.</p>
+<h2>5. Destinatarios y transferencias fuera de la Unión Europea</h2>
+<p>Los únicos sujetos que pueden recibir datos a través de la app o del sitio son:</p>
+<ul>
+<li><strong>Google</strong>: Google Play (sección 4.2), la API de Gemini si la usas con tu clave (sección 4.3), Firebase Crashlytics si activas el diagnóstico (sección 4.5), los servidores de fuentes <code>fonts.gstatic.com</code> para la versión web (sección 4.6) y, en algunos dispositivos Android, el servicio con el que el sistema operativo obtiene sus propias claves de atestación (sección 8). <a href="https://policies.google.com/privacy">Política de privacidad de Google</a></li>
+<li><strong>EODHD</strong> y <strong>Financial Modeling Prep (FMP)</strong>, solo si introduces su clave (sección 4.4). <a href="https://eodhd.com/financial-academy/privacy-policy/">Política de privacidad de EODHD</a>, <a href="https://site.financialmodelingprep.com/privacy-policy">política de privacidad de FMP</a></li>
+<li><strong>GitHub, Inc.</strong> (GitHub Pages), que aloja el sitio, la versión web y los archivos de datos de mercado y recibe los datos técnicos de las conexiones. <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">Declaración de privacidad de GitHub</a></li>
+<li><strong>Cloudflare, Inc.</strong>, que distribuye el dominio <code>plurifin.app</code> y recibe los datos técnicos de las conexiones y, en caso de errores de conexión, los informes que le envía el navegador. <a href="https://www.cloudflare.com/privacypolicy/">Política de privacidad de Cloudflare</a></li>
+</ul>
+<p>Cuando usas tu propia clave para Gemini, EODHD o FMP, la solicitud sale de tu dispositivo y la relación es entre tú y el proveedor, en las condiciones que aceptaste con él: PluriFin no ve la solicitud.</p>
+<p>Google, GitHub y Cloudflare tienen su sede en Estados Unidos. Las transferencias se basan en el Marco de Privacidad de Datos UE-EE. UU. para las empresas adheridas (la lista es pública en <a href="https://www.dataprivacyframework.gov/list">dataprivacyframework.gov</a>) o en las cláusulas contractuales tipo de la Comisión Europea. Para EODHD y FMP se aplican las condiciones que aceptaste con ellos. Si no activas las funciones opcionales, del dispositivo solo salen los datos técnicos de las conexiones descritas en las secciones 4.1, 4.2 y 4.6, además de la posible solicitud de claves del sistema operativo descrita en la sección 8.</p>
+<h2>6. Tus derechos</h2>
+<p>Tienes derecho de acceso, rectificación, supresión, limitación, portabilidad y oposición (arts. 15-22 RGPD), a retirar en cualquier momento tu consentimiento sin que ello afecte al tratamiento ya realizado y a presentar una reclamación ante una autoridad de control: en Italia el <a href="https://www.garanteprivacy.it/">Garante per la protezione dei dati personali</a>, o la autoridad del país donde vives.</p>
+<p>Como los datos están en tu dispositivo, la mayoría de los derechos se ejercen directamente en la app:</p>
+<ul>
+<li><strong>Acceso y rectificación</strong>: ves y modificas carteras, posiciones y objetivos en la app.</li>
+<li><strong>Exportación</strong>: Ajustes &gt; Gestión de Datos &gt; «Exportar Datos», o Ajustes &gt; Acerca de &gt; Documentos legales &gt; «Exportar mis datos (RGPD)», crea un archivo JSON con carteras y posiciones, objetivos, ajustes (sin claves API), el registro de consentimientos y el estado de la prueba y de las compras. Antes de crearlo, la app te avisa de que el archivo no está cifrado y te pide confirmación; después eliges dónde guardarlo con la ventana de guardado del sistema (en Android, por ejemplo, la carpeta Descargas). En la versión web el navegador lo descarga como cualquier otra descarga. La app no conserva copias del archivo.</li>
+<li><strong>Supresión</strong>: Ajustes &gt; Gestión de Datos &gt; «Borrar Todos los Datos» (sección 7), o desinstalar la app.</li>
+<li><strong>Retirada del consentimiento al diagnóstico de fallos</strong>: apaga el interruptor (sección 4.5).</li>
+<li><strong>Limitación y oposición</strong>: no actives, o desactiva, las funciones opcionales, eliminando la clave o apagando el interruptor.</li>
+</ul>
+<p>Para todo lo demás escribe a <code>gdpr@plurifin.app</code>. Respondemos en el plazo de un mes desde la recepción (art. 12.3 RGPD), en el idioma de la solicitud. PluriFin no guarda copias de los datos de tu dispositivo.</p>
+<h2>7. Conservación y supresión</h2>
+<ul>
+<li>Los datos del dispositivo permanecen hasta que los borras (el elemento concreto, o con «Borrar Todos los Datos») o desinstalas la app. La excepción es una parte dañada que la app ya no puede leer: para abrir el resto, la app puede eliminarla, con un aviso en la app de Android y sin aviso en la versión web.</li>
+<li>«Borrar Todos los Datos» apaga el diagnóstico de fallos (sección 4.5) y elimina carteras, objetivos, ajustes, claves API guardadas, indicadores técnicos, las copias de exportaciones que las versiones anteriores dejaron en la memoria de la app y los archivos temporales de importación y exportación. No elimina el registro de consentimientos, el estado de la prueba y de las compras, los datos de mercado públicos descargados ni los informes de fallos pendientes de envío.</li>
+<li>Si la app no puede abrir los datos guardados en el dispositivo, la pantalla «Datos locales no accesibles» ofrece «Empezar de cero y borrar los datos locales»: tras tu confirmación elimina carteras, objetivos, ajustes, el registro de consentimientos y el estado de la prueba y de las compras y, en la app de Android, también la clave de cifrado. Las claves API guardadas, los indicadores técnicos, los datos de mercado públicos descargados y los informes de fallos pendientes de envío permanecen en el dispositivo.</li>
+<li>Los archivos que exportaste (sección 6) permanecen donde los guardaste: la app no los conserva ni los elimina, ni con «Borrar Todos los Datos» ni al desinstalarla.</li>
+<li>En la app de Android, todo lo que guarda la app se elimina al desinstalarla o al borrar sus datos desde los ajustes del sistema; en la versión web, al borrar los datos del sitio en el navegador.</li>
+<li>Los informes de fallos enviados los conserva Google durante 90 días (sección 4.5).</li>
+<li>En los proveedores que usas con tu clave (Google Gemini, EODHD, FMP), la conservación se rige por sus condiciones.</li>
+<li>Si nos escribes, conservamos el mensaje y tu dirección durante el tiempo necesario para gestionar la solicitud y demostrar que la hemos gestionado.</li>
+</ul>
 <h2>8. Seguridad</h2>
 <ul>
-<li>Hive AES-256 (CBC) con control de integridad CRC32 (no un HMAC)</li>
-<li><code>flutter_secure_storage</code> para claves API</li>
-<li>HTTPS solo (TLS 1.2+)</li>
-<li><code>FLAG_SECURE</code> Android en páginas sensibles</li>
-<li><code>allowBackup=false</code></li>
-<li>Detección root/jailbreak con degradación graceful</li>
-<li>Obfuscation Dart en releases</li>
+<li>Cifrado AES-256 de los datos locales en la app de Android, con la clave en el almacenamiento seguro del sistema operativo (sección 3.2).</li>
+<li>Conexiones cifradas: las direcciones configuradas en la app para los datos de mercado, Gemini, EODHD y FMP son todas direcciones HTTPS. En la app de Android la configuración de seguridad de red también desactiva el tráfico sin cifrar, pero solo para los componentes de red del sistema que la aplican: las conexiones que la app abre con su propio código, incluidas las que se acaban de enumerar, no pasan por ella y se basan en las direcciones HTTPS.</li>
+<li>En Android, las capturas y la grabación de pantalla están bloqueadas (FLAG_SECURE) en las pantallas con datos de la cartera: la pantalla principal con las pestañas Cartera, Mercado, Reequilibrio y Objetivos, el detalle, la introducción y la edición de posiciones, la importación, la creación de la cartera, el análisis con IA y el chat.</li>
+<li>La copia de seguridad automática de Android está desactivada (<code>android:allowBackup="false"</code>): los datos de la app no se incluyen en las copias de seguridad de Google Drive.</li>
+<li>Comprobación del dispositivo: en Android e iOS, en cada inicio, la app busca en el dispositivo algunos indicios de un sistema modificado (root o jailbreak), por ejemplo la presencia de apps que conceden permisos de root. Si los encuentra, muestra al iniciarse un aviso, que vuelve a aparecer hasta que lo confirmas con su botón, y un aviso permanente en la parte superior de Ajustes; si una comprobación posterior ya no encuentra indicios y luego los vuelve a encontrar, el aviso al iniciarse regresa. No bloquea ninguna función y el resultado no se envía a nadie.</li>
+<li>Bootloader: en Android, cuando abres Ajustes, la app comprueba en el dispositivo si el bootloader está desbloqueado. Para saberlo, crea en Android Keystore una clave temporal, lee su certificado de atestación y la elimina enseguida. Si el bootloader está desbloqueado y el sistema no parece modificado, en la parte superior de Ajustes aparece un aviso más leve; no hay avisos al iniciarse y no se bloquea ninguna función. El resultado permanece en memoria mientras la app está abierta: no se guarda ni se envía. En algunos dispositivos, para crear el certificado, el sistema operativo puede conectarse a los servidores de Google para obtener sus propias claves de atestación (aprovisionamiento remoto de claves, RKP): es una función del sistema operativo gestionada por Google, a la que la app no añade datos.</li>
+<li>En la versión web estas comprobaciones no se realizan.</li>
+<li>Las versiones de Android publicadas se compilan con ofuscación del código Dart.</li>
+<li>La app no escribe archivos de registro con tus datos.</li>
+<li>Ninguna medida es infalible: en un dispositivo comprometido la protección de los datos locales es menor.</li>
 </ul>
-<h2>9. Menores (art. 8 RGPD)</h2>
-<p>App no destinada a menores de 18 años. Público: solo adultos (18+). Padres/tutores pueden solicitar borrado en <code>gdpr@plurifin.app</code>.</p>
-<h2>10. Cookies</h2>
-<p>App móvil: ninguna cookie. Webapp: <code>localStorage</code> + cookie técnica GitHub Pages. Sitio vitrina: GoatCounter self-hosted (sin cookie, sin fingerprinting).</p>
-<h2>11. Cambios</h2>
-<p>Notificación vía app (re-consent). Versiones anteriores en repo <code>lunapiena49/portfoliomanager-data</code>, historial Git.</p>
+<h2>9. Menores</h2>
+<p>La app no está destinada a menores de 18 años y PluriFin no recoge conscientemente datos de menores. Si un padre, una madre o un tutor cree que un menor nos ha facilitado datos, puede escribir a <code>gdpr@plurifin.app</code>.</p>
+<h2>10. Cookies y sitio web</h2>
+<ul>
+<li>La app de Android no usa cookies.</li>
+<li>El sitio <code>plurifin.app</code> y la versión web están alojados en GitHub Pages y se distribuyen a través de Cloudflare. Las páginas no instalan cookies ni contienen herramientas de análisis o de publicidad. GitHub y Cloudflare tratan los datos técnicos de las conexiones (por ejemplo la dirección IP) para prestar y proteger el servicio, según sus políticas de privacidad (sección 5).</li>
+<li>La versión web guarda los datos en el almacenamiento del navegador (sección 3.2), no en cookies.</li>
+<li>El sitio no tiene formularios de registro: sus contactos son direcciones de correo electrónico (sección 12). Si nos escribes, se aplica lo indicado en la sección 7.</li>
+</ul>
+<h2>11. Cambios en esta política</h2>
+<ul>
+<li>Cuando cambiamos esta política de forma sustancial aumentamos el número de versión indicado arriba.</li>
+<li>En el primer inicio tras la actualización de la app que contiene la nueva versión, la app te lleva de nuevo a la presentación inicial: para continuar debes aceptar la nueva versión en el último paso. Hasta que la aceptes, la app se queda en la presentación inicial.</li>
+<li>Después de que la aceptes, durante 30 días la pestaña Cartera de la pantalla principal muestra un aviso que indica la nueva versión y abre el texto. Puedes cerrarlo con «Cerrar»; si no, desaparece por sí solo al cumplirse los 30 días. El aviso solo aparece si habías aceptado una versión anterior; si usas «Borrar Todos los Datos», un aviso ya cerrado puede volver a aparecer hasta que se cumplan los 30 días.</li>
+<li>La versión vigente está publicada en la app y en el sitio <code>plurifin.app</code>. Las versiones anteriores están disponibles previa solicitud a <code>gdpr@plurifin.app</code>.</li>
+</ul>
 <h2>12. Contactos</h2>
 <ul>
-<li>RGPD: <code>gdpr@plurifin.app</code></li>
-<li>Privacidad: <code>privacy@plurifin.app</code></li>
-<li>Soporte: <code>support@plurifin.app</code></li>
-<li>Legal: <code>legal@plurifin.app</code></li>
-<li>Público Play Store: <code>info@plurifin.app</code></li>
+<li>Privacidad y ejercicio de derechos: <code>gdpr@plurifin.app</code></li>
+<li>Privacidad y seguridad: <code>privacy@plurifin.app</code></li>
+<li>Asistencia: <code>support@plurifin.app</code></li>
+<li>Cuestiones legales: <code>legal@plurifin.app</code></li>
+<li>Contacto general: <code>info@plurifin.app</code></li>
 </ul>
-<h2>13. Jurisdicción y ley aplicable</h2>
-<p>Ley italiana y RGPD. Para consumidores, fuero del consumidor según D.Lgs. 206/2005 (Italia) o equivalentes nacionales más protectores.</p>
+<h2>13. Ley aplicable</h2>
+<p>Esta política se rige por el Reglamento (UE) 2016/679 (RGPD) y por la ley italiana. Para las controversias es competente el fuero del consumidor según el D.Lgs. 206/2005 italiano (Código de consumo). Quedan a salvo las normas más favorables al consumidor del país donde resides y tu derecho a dirigirte a la autoridad de control de tu país.</p>
 <p>En caso de discrepancia entre las versiones lingüísticas del presente documento, prevalece el texto italiano.</p>
 
     <footer class="doc-footer">

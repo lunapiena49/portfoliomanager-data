@@ -44,7 +44,7 @@ const pt: Testi = {
     datiEsempio: 'Dados de exemplo.',
     avvisoLegale: {
       etichetta: 'Aviso sobre os documentos legais',
-      frase: 'Em {data}, a PluriFin publicou novas versões de três documentos da app Portfolio Manager:',
+      frase: 'Em {data}, a PluriFin publicou uma alteração aos documentos legais da app Portfolio Manager. As versões em vigor são:',
       documenti: { privacy: 'Política de privacidade', terms: 'Termos de serviço', disclaimer: 'Disclaimer financeiro' },
       e: ' e ',
     },
@@ -101,7 +101,7 @@ const pt: Testi = {
         ],
         [
           'A carteira fica no telemóvel, cifrada com AES-256. A PluriFin não tem um arquivo onde a guardar e não pede que se crie uma conta: não há nada para roubar onde não há nada em depósito.',
-          'À PluriFin a carteira nunca chega. O teste e a subscrição ficam registados apenas no dispositivo: a app não envia à PluriFin nem o recibo da compra nem um identificador do dispositivo. A análise com inteligência artificial é facultativa: quem a ativa envia a pergunta e a composição da carteira ao Google Gemini, com uma chave que introduz pessoalmente.',
+          'À PluriFin a carteira nunca chega. O teste e a subscrição ficam registados apenas no dispositivo: a app não envia à PluriFin nem o recibo da compra nem um identificador do dispositivo. A análise com inteligência artificial é facultativa: quem a ativa envia a pergunta e os dados da carteira ao Google Gemini, com uma chave que introduz pessoalmente.',
         ],
         [
           'O preçário tem quatro linhas. Depois de sete dias de teste sem cartão de crédito, escolhe-se: uma subscrição anual ou um só pagamento, para sempre. O plano Família vale para quem compra e para os membros do seu grupo familiar da Google, até cinco.',
@@ -173,7 +173,7 @@ const pt: Testi = {
         titolo: 'O que se vê, depois de reunidas as contas',
         paragrafi: [
           'Reunidas as contas, a app mostra a carteira inteira numa só moeda, a repartição por tipos de ativo, e os ganhos e perdas de cada posição. Os objetivos dizem quanto falta para a meta e quanto pôr de parte todos os meses; o rebalanceamento propõe como voltar aos pesos decididos.',
-          'A análise com inteligência artificial é facultativa e usa o Google Gemini, com uma chave que o utilizador introduz pessoalmente. Quem a ativa envia à Google a pergunta e a composição da carteira: títulos, quantidades, preços médios. As respostas são pistas geradas por um modelo, não aconselhamento personalizado, e podem conter erros: as decisões continuam a ser de quem investe.',
+          'A análise com inteligência artificial é facultativa e usa o Google Gemini, com uma chave que o utilizador introduz pessoalmente. Quem a ativa envia à Google a pergunta e dados da carteira: uma análise envia sempre um resumo com o nome e o identificador da conta; as posições e as outras secções vão quando a análise escolhida as inclui, e a análise completa, a predefinida, inclui-as já marcadas, mas podem ser desmarcadas antes do envio; o perfil do investidor só vai se o utilizador o acrescentar; o chat envia também as 10 posições de maior valor e as mensagens anteriores da conversa. A lista completa está na política de privacidade. As respostas são pistas geradas por um modelo, não aconselhamento personalizado, e podem conter erros: as decisões continuam a ser de quem investe.',
         ],
       },
     ],
@@ -202,9 +202,16 @@ const pt: Testi = {
             'A carteira, nunca. Nem o recibo da compra nem um identificador do dispositivo: o teste de sete dias e a subscrição ficam registados apenas aí.',
         },
         {
-          termine: 'A terceiros, só se o utilizador o ativar',
+          id: 'automatico',
+          termine: 'À Google, automaticamente',
           descrizione:
-            'Com a inteligência artificial ativada, a pergunta e a composição da carteira (títulos, quantidades, preços médios) vão para o Google Gemini. Com os preços em tempo real ativados, os símbolos dos títulos vão para o fornecedor escolhido. Nos dois casos o pedido parte do telemóvel e não passa pela PluriFin.',
+            'No Android, em cada arranque, a app pergunta ao Google Play os preços dos seus planos e, se não houver um plano pago ativo, se há compras a restaurar. Na versão web, o navegador vai buscar a fonts.gstatic.com, um servidor da Google, alguns tipos de letra que a app não inclui, e a Google vê o endereço IP do pedido. De vez em quando, no máximo uma vez a cada 90 dias, a app pode abrir a janela de avaliação do Google Play: o que lá se escreve é gerido pela Google. «Limpar Todos os Dados» apaga também a data do último pedido, por isso, depois da limpeza, a janela pode voltar antes dos 90 dias. Em alguns dispositivos Android, ao abrir as Definições, a verificação do bootloader leva o sistema operativo a pedir aos servidores da Google as suas próprias chaves de atestação: é uma função do sistema, à qual a app não acrescenta dados. Nenhum destes pedidos contém a carteira.',
+        },
+        {
+          id: 'su-richiesta',
+          termine: 'A terceiros, se o utilizador o ativar',
+          descrizione:
+            'Com a inteligência artificial ativada, a pergunta e dados da carteira vão para o Google Gemini. Uma análise envia sempre um resumo (nome e identificador da conta, moeda, valor, custo, resultado e número de posições); as posições (até 50: títulos, quantidades, preços e resultados) e as outras secções vão quando a análise escolhida as inclui, e a análise completa, a predefinida, inclui-as já marcadas: podem ser desmarcadas antes do envio. O perfil do investidor (nome, tipo de conta, idade, objetivos, património estimado) só vai se o utilizador o acrescentar. O chat envia sempre o nome da conta, os totais, as 10 posições de maior valor e as mensagens anteriores da conversa. Com os preços em tempo real ativados, os símbolos dos títulos vão para o fornecedor escolhido. Nos dois casos o pedido parte do telemóvel e não passa pela PluriFin.',
         },
         {
           termine: 'A quem aloja o site',
@@ -223,7 +230,7 @@ const pt: Testi = {
         {
           termine: 'Saída',
           descrizione:
-            '«Exportar os meus dados» gera um ficheiro JSON com todo o conteúdo; «Limpar todos os dados» elimina-o do telemóvel.',
+            '«Exportar os meus dados» gera um ficheiro JSON com os dados da carteira, sem as chaves API. Nas definições, uma única ação apaga carteiras, objetivos, definições e chaves guardadas e desliga o diagnóstico de falhas; mantêm-se, entre outros, o registo de consentimentos e os ficheiros que exportou, como explica a Política de privacidade. Ao desinstalar a app para Android, é eliminado tudo o que a app guarda; na versão web, ao apagar os dados do site no navegador.',
         },
       ],
       chiusa: 'O texto completo está na política de privacidade, em seis línguas.',
