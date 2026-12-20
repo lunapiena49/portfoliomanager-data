@@ -19,6 +19,7 @@ import {
   dataAvviso,
   documento,
   finestraAvviso,
+  fraseNominaCambiati,
   giornoDiRoma,
   giornoDopo,
   indirizzoDocumento,
@@ -242,6 +243,50 @@ test('sei lingue: la frase non dice nuovi tutti i documenti dell\'elenco (S424: 
   // Confine: "tre" dentro un'altra parola o una data non scatta.
   assert.ok(!TUTTI_NUOVI.it.test('Il 3 dicembre PluriFin ha pubblicato una modifica: trenta giorni'));
   assert.ok(!TUTTI_NUOVI.en.test('On 3 December, PluriFin published a change: threefold'));
+});
+
+// S424 PMNOTICE (verdetto DOCPRIV5, W1): la frase di S424 PMPUB ("una modifica
+// ai documenti legali") non diceva QUALE documento cambia. Mutanti: quella
+// frase e quella di S398 tornano -> rosso.
+const FRASE_S424_PMPUB = {
+  it: 'Il {data} PluriFin ha pubblicato una modifica ai documenti legali dell’app Portfolio Manager. Le versioni in vigore sono:',
+  en: 'On {data}, PluriFin published a change to the legal documents of the Portfolio Manager app. The versions in force are:',
+  es: 'El {data}, PluriFin publicó un cambio en los documentos legales de la app Portfolio Manager. Las versiones vigentes son:',
+  fr: 'Le {data}, PluriFin a publié une modification des documents juridiques de l’application Portfolio Manager. Les versions en vigueur sont\u00a0:',
+  de: 'Am {data} hat PluriFin eine Änderung der Rechtsdokumente der App Portfolio Manager veröffentlicht. Die geltenden Fassungen sind:',
+  pt: 'Em {data}, a PluriFin publicou uma alteração aos documentos legais da app Portfolio Manager. As versões em vigor são:',
+};
+
+test('sei lingue: la frase nomina i documenti con cambiato vero (S424: la privacy) e nessun altro; mutanti: frasi di S424 PMPUB e S398 rosse', async () => {
+  // I dati: questa pubblicazione cambia la privacy soltanto.
+  assert.deepEqual(AVVISO_LEGALE.documenti.map((d) => [d.id, d.cambiato]),
+    [['privacy', true], ['terms', false], ['disclaimer', false]], 'documenti cambiati della pubblicazione 2026-12-20');
+  for (const l of LINGUE) {
+    const a = (await carica(l)).comune.avvisoLegale;
+    // Happy path: la frase in linea.
+    assert.deepEqual(fraseNominaCambiati(l, a.frase, a.documenti), [], `${l}: ${a.frase}`);
+    // Mutante: la frase che non dice quale documento.
+    const vaga = fraseNominaCambiati(l, FRASE_S424_PMPUB[l], a.documenti);
+    assert.equal(vaga.length, 1, `${l}: la frase di S424 PMPUB passa: ${vaga.join('; ')}`);
+    assert.match(vaga[0], /non nomina il documento cambiato privacy/);
+    // Mutante: la frase di S398 (tre documenti nuovi) non nomina la privacy.
+    assert.ok(fraseNominaCambiati(l, FRASE_S398[l], a.documenti).length > 0, `${l}: la frase di S398 passa`);
+    // Confine: la frase che nomina ANCHE i Termini dice cambiato un documento che non cambia.
+    const anche = fraseNominaCambiati(l, `${a.frase} ${a.documenti.terms.toLowerCase()}`, a.documenti);
+    assert.deepEqual(anche, [`${l}: la frase nomina terms ("${a.documenti.terms}"), che non cambia`]);
+    // Confine: le maiuscole non contano (en "privacy policy" = etichetta "Privacy policy").
+    assert.deepEqual(fraseNominaCambiati(l, a.frase.toUpperCase(), a.documenti), [], `${l}: maiuscole`);
+  }
+  // Errori: dati che non reggono la domanda.
+  const it = (await carica('it')).comune.avvisoLegale;
+  const senzaCambiati = { ...AVVISO_LEGALE, documenti: AVVISO_LEGALE.documenti.map((d) => ({ ...d, cambiato: false })) };
+  assert.throws(() => fraseNominaCambiati('it', it.frase, it.documenti, senzaCambiati), /nessun documento con cambiato vero/);
+  const senzaCampo = { ...AVVISO_LEGALE, documenti: AVVISO_LEGALE.documenti.map(({ cambiato, ...d }) => d) };
+  assert.throws(() => fraseNominaCambiati('it', it.frase, it.documenti, senzaCampo), /cambiato non e' vero\/falso/);
+  assert.throws(() => fraseNominaCambiati('it', it.frase, { ...it.documenti, privacy: ' ' }), /manca l'etichetta di privacy/);
+  // Un'altra pubblicazione (cambiano i Termini): la frase in linea ora e' rossa due volte.
+  const altra = { ...AVVISO_LEGALE, documenti: AVVISO_LEGALE.documenti.map((d) => ({ ...d, cambiato: d.id === 'terms' })) };
+  assert.equal(fraseNominaCambiati('it', it.frase, it.documenti, altra).length, 2);
 });
 
 test('sei lingue: la frase ha {data} una volta, i tre documenti e la congiunzione; niente trattini ne\' tre punti', async () => {

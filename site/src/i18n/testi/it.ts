@@ -50,7 +50,7 @@ const it: Testi = {
     datiEsempio: 'Dati di esempio.',
     avvisoLegale: {
       etichetta: 'Avviso sui documenti legali',
-      frase: 'Il {data} PluriFin ha pubblicato una modifica ai documenti legali dell’app Portfolio Manager. Le versioni in vigore sono:',
+      frase: 'Il {data} PluriFin ha pubblicato la nuova versione della Privacy Policy dell’app Portfolio Manager. Le versioni in vigore sono:',
       documenti: { privacy: 'Privacy Policy', terms: 'Termini di servizio', disclaimer: 'Disclaimer finanziario' },
       e: ' e ',
     },
