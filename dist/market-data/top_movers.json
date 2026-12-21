@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-20T01:25:24.381138+00:00",
+  "generated_at_utc": "2026-12-21T01:33:24.813934+00:00",
   "source": "EODHD_BULK_LAST_DAY",
   "timeframes": [
     "1D",
@@ -54,9 +54,9 @@
       "timeframes": {
         "1D": {
           "eligible_symbols": 3089,
-          "eligible_before_filters": 47098,
-          "eligible_after_price_filter": 41537,
-          "eligible_after_dollar_volume_filter": 7181,
+          "eligible_before_filters": 48781,
+          "eligible_after_price_filter": 42174,
+          "eligible_after_dollar_volume_filter": 7182,
           "eligible_after_investor_filters": 3134,
           "filters": {
             "min_price": 5.0,
@@ -80,7 +80,7 @@
           "investor_grade_diagnostics": {
             "skipped_below_investor_price": 575,
             "skipped_below_investor_dollar_volume": 3459,
-            "skipped_above_change_cap": 6,
+            "skipped_above_change_cap": 7,
             "skipped_below_history_depth": 0,
             "skipped_excluded_pattern": 7
           },
@@ -1791,8 +1791,8 @@
         },
         "5D": {
           "eligible_symbols": 2267,
-          "eligible_before_filters": 47022,
-          "eligible_after_price_filter": 41480,
+          "eligible_before_filters": 48700,
+          "eligible_after_price_filter": 42114,
           "eligible_after_dollar_volume_filter": 7174,
           "eligible_after_investor_filters": 2279,
           "filters": {
@@ -3528,8 +3528,8 @@
         },
         "1M": {
           "eligible_symbols": 2266,
-          "eligible_before_filters": 46772,
-          "eligible_after_price_filter": 41290,
+          "eligible_before_filters": 48440,
+          "eligible_after_price_filter": 41917,
           "eligible_after_dollar_volume_filter": 7140,
           "eligible_after_investor_filters": 2272,
           "filters": {
@@ -5265,8 +5265,8 @@
         },
         "1Y": {
           "eligible_symbols": 1502,
-          "eligible_before_filters": 41806,
-          "eligible_after_price_filter": 36841,
+          "eligible_before_filters": 43324,
+          "eligible_after_price_filter": 37382,
           "eligible_after_dollar_volume_filter": 6666,
           "eligible_after_investor_filters": 1503,
           "filters": {
@@ -7009,10 +7009,10 @@
       "as_of_date": "2026-12-18",
       "timeframes": {
         "1D": {
-          "eligible_symbols": 849,
-          "eligible_before_filters": 6631,
-          "eligible_after_price_filter": 6377,
-          "eligible_after_dollar_volume_filter": 2139,
+          "eligible_symbols": 848,
+          "eligible_before_filters": 6637,
+          "eligible_after_price_filter": 6380,
+          "eligible_after_dollar_volume_filter": 2142,
           "eligible_after_investor_filters": 887,
           "filters": {
             "min_price": 5.0,
@@ -7035,8 +7035,8 @@
           },
           "investor_grade_diagnostics": {
             "skipped_below_investor_price": 85,
-            "skipped_below_investor_dollar_volume": 1163,
-            "skipped_above_change_cap": 4,
+            "skipped_below_investor_dollar_volume": 1167,
+            "skipped_above_change_cap": 3,
             "skipped_below_history_depth": 0,
             "skipped_excluded_pattern": 0
           },
@@ -8746,11 +8746,11 @@
           ]
         },
         "5D": {
-          "eligible_symbols": 623,
-          "eligible_before_filters": 6618,
-          "eligible_after_price_filter": 6367,
-          "eligible_after_dollar_volume_filter": 2137,
-          "eligible_after_investor_filters": 636,
+          "eligible_symbols": 622,
+          "eligible_before_filters": 6624,
+          "eligible_after_price_filter": 6370,
+          "eligible_after_dollar_volume_filter": 2140,
+          "eligible_after_investor_filters": 635,
           "filters": {
             "min_price": 5.0,
             "min_dollar_volume": 50000000,
@@ -8772,7 +8772,7 @@
           },
           "investor_grade_diagnostics": {
             "skipped_below_investor_price": 85,
-            "skipped_below_investor_dollar_volume": 1410,
+            "skipped_below_investor_dollar_volume": 1414,
             "skipped_above_change_cap": 6,
             "skipped_below_history_depth": 0,
             "skipped_excluded_pattern": 0
@@ -10483,11 +10483,11 @@
           ]
         },
         "1M": {
-          "eligible_symbols": 626,
-          "eligible_before_filters": 6577,
-          "eligible_after_price_filter": 6327,
-          "eligible_after_dollar_volume_filter": 2132,
-          "eligible_after_investor_filters": 637,
+          "eligible_symbols": 625,
+          "eligible_before_filters": 6582,
+          "eligible_after_price_filter": 6330,
+          "eligible_after_dollar_volume_filter": 2135,
+          "eligible_after_investor_filters": 636,
           "filters": {
             "min_price": 5.0,
             "min_dollar_volume": 50000000,
@@ -10509,7 +10509,7 @@
           },
           "investor_grade_diagnostics": {
             "skipped_below_investor_price": 85,
-            "skipped_below_investor_dollar_volume": 1406,
+            "skipped_below_investor_dollar_volume": 1410,
             "skipped_above_change_cap": 4,
             "skipped_below_history_depth": 0,
             "skipped_excluded_pattern": 0
@@ -12220,11 +12220,11 @@
           ]
         },
         "1Y": {
-          "eligible_symbols": 440,
-          "eligible_before_filters": 6179,
-          "eligible_after_price_filter": 5942,
-          "eligible_after_dollar_volume_filter": 2064,
-          "eligible_after_investor_filters": 442,
+          "eligible_symbols": 439,
+          "eligible_before_filters": 6185,
+          "eligible_after_price_filter": 5945,
+          "eligible_after_dollar_volume_filter": 2067,
+          "eligible_after_investor_filters": 441,
           "filters": {
             "min_price": 5.0,
             "min_dollar_volume": 100000000,
@@ -12246,8 +12246,8 @@
           },
           "investor_grade_diagnostics": {
             "skipped_below_investor_price": 78,
-            "skipped_below_investor_dollar_volume": 1525,
-            "skipped_above_change_cap": 17,
+            "skipped_below_investor_dollar_volume": 1528,
+            "skipped_above_change_cap": 18,
             "skipped_below_history_depth": 2,
             "skipped_excluded_pattern": 0
           },
@@ -13892,9 +13892,9 @@
               "name": "GDWN",
               "price": 14880.0,
               "close": 14880.0,
-              "volume": 12925,
-              "dollar_volume": 192324000.0,
-              "dollarVolume": 192324000.0,
+              "volume": 11025,
+              "dollar_volume": 164052000.0,
+              "dollarVolume": 164052000.0,
               "market_cap": 0,
               "marketCap": 0,
               "currency": "GBP",
@@ -20364,8 +20364,8 @@
       "timeframes": {
         "1D": {
           "eligible_symbols": 173,
-          "eligible_before_filters": 2632,
-          "eligible_after_price_filter": 2515,
+          "eligible_before_filters": 2637,
+          "eligible_after_price_filter": 2520,
           "eligible_after_dollar_volume_filter": 637,
           "eligible_after_investor_filters": 174,
           "filters": {
@@ -23568,9 +23568,9 @@
               "name": "BN",
               "price": 59.57,
               "close": 59.57,
-              "volume": 5997991,
-              "dollar_volume": 357300323.87,
-              "dollarVolume": 357300323.87,
+              "volume": 6010210,
+              "dollar_volume": 358028209.7,
+              "dollarVolume": 358028209.7,
               "market_cap": 0,
               "marketCap": 0,
               "currency": "CAD",
@@ -23668,8 +23668,8 @@
         },
         "1M": {
           "eligible_symbols": 115,
-          "eligible_before_filters": 2574,
-          "eligible_after_price_filter": 2459,
+          "eligible_before_filters": 2575,
+          "eligible_after_price_filter": 2460,
           "eligible_after_dollar_volume_filter": 627,
           "eligible_after_investor_filters": 115,
           "filters": {
@@ -24249,9 +24249,9 @@
               "name": "BN",
               "price": 59.57,
               "close": 59.57,
-              "volume": 5997991,
-              "dollar_volume": 357300323.87,
-              "dollarVolume": 357300323.87,
+              "volume": 6010210,
+              "dollar_volume": 358028209.7,
+              "dollarVolume": 358028209.7,
               "market_cap": 0,
               "marketCap": 0,
               "currency": "CAD",
@@ -25371,8 +25371,8 @@
         },
         "1Y": {
           "eligible_symbols": 77,
-          "eligible_before_filters": 2260,
-          "eligible_after_price_filter": 2162,
+          "eligible_before_filters": 2264,
+          "eligible_after_price_filter": 2166,
           "eligible_after_dollar_volume_filter": 584,
           "eligible_after_investor_filters": 77,
           "filters": {
@@ -26566,9 +26566,9 @@
               "name": "BN",
               "price": 59.57,
               "close": 59.57,
-              "volume": 5997991,
-              "dollar_volume": 357300323.87,
-              "dollarVolume": 357300323.87,
+              "volume": 6010210,
+              "dollar_volume": 358028209.7,
+              "dollarVolume": 358028209.7,
               "market_cap": 0,
               "marketCap": 0,
               "currency": "CAD",
@@ -45054,7 +45054,7 @@
     }
   ],
   "counts": {
-    "input_rows": 70229,
+    "input_rows": 71923,
     "markets": 8
   },
   "market": "US",
