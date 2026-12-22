@@ -346,6 +346,27 @@
     "success": "Portfolio imported successfully!",
     "error": "Failed to import portfolio",
     "no_positions_read": "No positions were found in the file, so nothing was imported. Check that the selected broker matches the file.",
+    "success_left_out": "Portfolio imported, except: {titles}. The file has sales of these securities without their purchases. Export your transactions from the first purchase, in a single file.",
+    "quantities_to_check": "Check the quantity of: {titles}. The file lacks earlier purchases, or has transactions the app cannot read, such as splits or mergers.",
+    "only_sales_without_purchase": "Nothing was imported: the file has sales without their purchases. Export your transactions from the first purchase, in a single file.",
+    "no_open_positions": "The file was read, but it shows no securities you still hold: only closed positions, dividends or deposits. Nothing was imported. Export all your transactions, from the first purchase.",
+    "only_unread_moves": "Nothing was imported: for {titles} the file only has transactions the app cannot read, such as mergers or spin-offs. Add these titles by hand.",
+    "check_title": "Before importing",
+    "account_currency_question": "The file does not state the currency of your account. Which currency is the account in?",
+    "account_currency_label": "Account currency",
+    "accounts_differ": "The files seem to come from accounts in different currencies. Import them one at a time.",
+    "splits_not_shown": "XTB's Cash Operations do not include stock splits. If one of your titles has split since you bought it, its quantity will be wrong: import the Open Positions sheet instead, saved as CSV.",
+    "rate_missing": "There is no exchange rate to {base}. Enter the current one: you can find it in your broker's app or in a currency converter.",
+    "prefer_new_portfolio": "If you don't know it, cancel and import the file into a new portfolio: no rate is needed there.",
+    "rate_invalid": "Enter the rate, for example 0.25.",
+    "rate_unlikely": "1 {currency} is usually worth about {typical} {base}. Check the number.",
+    "rate_confirm_title": "Is the exchange rate right?",
+    "rate_confirm_direction": "Check which way round it goes:",
+    "rate_confirm_change": "Change it",
+    "rate_confirm_right": "Yes, it's right",
+    "continue_import": "Continue",
+    "account_currency_unnamed": "The file does not state the account currency: totals are in {currency}.",
+    "account_currency_assumed": "The file does not state the account currency: {currency} was assumed. If the account is in another currency, import the file into a new portfolio.",
     "positions_found": "{count} positions found",
     "preview": "Preview",
     "import_button": "Import",
@@ -383,9 +404,9 @@
       "etrade": "In E*TRADE: Accounts > Portfolio > Download",
       "robinhood": "In Robinhood: Account > Statements & History > Export",
       "vanguard": "In Vanguard: My Accounts > Download Holdings",
-      "degiro": "In DEGIRO: Activity > Account Statement > Export CSV",
+      "degiro": "In DEGIRO, with the site in English: Activity > Transactions > Export CSV. Choose a period that starts from your first purchase: with a partial period, the quantities are wrong.",
       "trading212": "In Trading 212: History > Export CSV",
-      "xtb": "In XTB: History > Cash Operations > Export",
+      "xtb": "In XTB: History > Cash Operations > Export. If the file is Excel, open it and save the Cash Operations sheet as CSV. If one of your titles has split, save the Open Positions sheet instead: it has the updated quantities. Do not import both sheets.",
       "revolut": "In Revolut: Stocks > Statements > Export CSV",
       "generic": "Export your positions as a CSV or PDF file from your broker's platform"
     }
@@ -716,7 +737,7 @@
       "intro": "Configure one or more providers for historical and real-time quotes. Without any key the app uses the free daily snapshot (refreshed once a day at 22:35 UTC by the public pipeline).",
       "refresh_interval": {
         "title": "Refresh frequency",
-        "description": "How often the app refreshes the position prices by itself, only while it is open in the foreground: never in the background, where a refresh in progress stops too. With an EODHD or FMP key each refresh costs one call per position (up to two with EODHD), plus any repeated requests; without a key it re-reads the public snapshot, which changes once a day. The Refresh button and pull-to-refresh on the Market tab refresh at once, except while a refresh is already running.",
+        "description": "How often the app refreshes the position prices by itself, only while it is open in the foreground: never in the background, where a refresh in progress stops too. With an EODHD or FMP key each refresh costs one call per position (up to two with EODHD), plus any repeated requests; without a key it re-reads the public snapshot, which changes once a day. FMP only covers United States titles: the others come from the public snapshot. The Refresh button and pull-to-refresh on the Market tab refresh at once, except while a refresh is already running.",
         "options": {
           "manual": "Manual (only when you tap Refresh)",
           "hourly": "Hourly",
@@ -897,7 +918,7 @@
       "metrics": {
         "title": "Performance and risk metrics",
         "content": "How the app computes P&L, volatility, drawdown, Sharpe, Sortino, and concentration.",
-        "details": "**Absolute and percentage P&L**\n- Absolute P&L = current value − cost basis (both converted to base currency via `fxRateToBase`).\n- Percentage P&L = absolute P&L ÷ cost basis × 100.\n- Computed per position and aggregated for the portfolio.\n- The app preserves each position's original currency and applies the FX rate at render time.\n\n**Allocation**\nA position's percentage of total portfolio value. Computed in base currency: positions in different currencies are comparable.\n\n**Volatility**\nStandard deviation of daily returns of the position/portfolio. Requires a price time series (available for positions with provider coverage). Annualized by multiplying by √252.\n\n**Drawdown**\nPercentage decline from the local peak to the subsequent trough. The \"max drawdown\" is the historical maximum of these declines. An indicator of the loss tolerance required in adverse scenarios.\n\n**Sharpe Ratio**\n(Mean return − risk-free rate) ÷ total volatility. Excess return per unit of total risk. Typical numbers: <1 mediocre, 1-2 good, >2 excellent.\n\n**Sortino Ratio**\nSharpe variant using only the deviation of negative returns in the denominator. Penalizes downside volatility while ignoring upside. More relevant for loss-averse investors.\n\n**Beta and Alpha**\n- **Beta**: sensitivity to the market benchmark. β=1 moves like the market; β>1 amplifies; β<1 dampens.\n- **Alpha**: excess return over what was expected given the beta. Measures \"value added\" relative to passive exposure.\n\n**Concentration**\n- **Top-N weight**: aggregate weight of the top N positions (default 5).\n- **Herfindahl-Hirschman Index (HHI)**: sum of the squares of percentage shares. 10,000 = monopoly (single position), 0 = perfectly diversified. Typical attention threshold: 1,500 for global equity portfolios.\n\n**Limits**\n- Time-series-based metrics need price data covered by providers (EODHD/FMP).\n- Without keys, some metrics are not computed or use the public snapshot (daily granularity).\n- Beta and Alpha need a coherent benchmark: the app uses a global proxy by default, configurable in the future per investor profile."
+        "details": "**Absolute and percentage P&L**\n- Absolute P&L = current value − cost basis (both converted to base currency via `fxRateToBase`).\n- Percentage P&L = absolute P&L ÷ cost basis × 100.\n- Computed per position and aggregated for the portfolio.\n- Each position uses a single exchange rate, the one read from the imported file (DEGIRO: the last trade). If you bought at different rates, cost and P&L in base currency can differ from what you actually paid.\n- The app preserves each position's original currency and applies the FX rate at render time.\n\n**Allocation**\nA position's percentage of total portfolio value. Computed in base currency: positions in different currencies are comparable.\n\n**Volatility**\nStandard deviation of daily returns of the position/portfolio. Requires a price time series (available for positions with provider coverage). Annualized by multiplying by √252.\n\n**Drawdown**\nPercentage decline from the local peak to the subsequent trough. The \"max drawdown\" is the historical maximum of these declines. An indicator of the loss tolerance required in adverse scenarios.\n\n**Sharpe Ratio**\n(Mean return − risk-free rate) ÷ total volatility. Excess return per unit of total risk. Typical numbers: <1 mediocre, 1-2 good, >2 excellent.\n\n**Sortino Ratio**\nSharpe variant using only the deviation of negative returns in the denominator. Penalizes downside volatility while ignoring upside. More relevant for loss-averse investors.\n\n**Beta and Alpha**\n- **Beta**: sensitivity to the market benchmark. β=1 moves like the market; β>1 amplifies; β<1 dampens.\n- **Alpha**: excess return over what was expected given the beta. Measures \"value added\" relative to passive exposure.\n\n**Concentration**\n- **Top-N weight**: aggregate weight of the top N positions (default 5).\n- **Herfindahl-Hirschman Index (HHI)**: sum of the squares of percentage shares. 10,000 = monopoly (single position), 0 = perfectly diversified. Typical attention threshold: 1,500 for global equity portfolios.\n\n**Limits**\n- Time-series-based metrics need price data covered by providers (EODHD/FMP).\n- Without keys, some metrics are not computed or use the public snapshot (daily granularity).\n- Beta and Alpha need a coherent benchmark: the app uses a global proxy by default, configurable in the future per investor profile."
       },
       "troubleshooting": {
         "title": "Troubleshooting",

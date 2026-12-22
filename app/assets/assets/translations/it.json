@@ -346,6 +346,27 @@
     "success": "Portafoglio importato con successo!",
     "error": "Impossibile importare il portafoglio",
     "no_positions_read": "Nel file non è stata trovata nessuna posizione, quindi non è stato importato nulla. Verifica che il broker selezionato corrisponda al file.",
+    "success_left_out": "Portafoglio importato, tranne: {titles}. Il file contiene vendite di questi titoli senza i relativi acquisti. Esporta le operazioni dal primo acquisto, in un solo file.",
+    "quantities_to_check": "Controlla la quantità di: {titles}. Nel file mancano acquisti precedenti, oppure ci sono operazioni che l'app non legge, come split o fusioni.",
+    "only_sales_without_purchase": "Non è stato importato nulla: il file contiene vendite senza i relativi acquisti. Esporta le operazioni dal primo acquisto, in un solo file.",
+    "no_open_positions": "Il file è stato letto, ma nessun titolo risulta ancora posseduto: contiene solo posizioni chiuse, dividendi o versamenti. Non è stato importato nulla. Esporta tutte le operazioni, dal primo acquisto.",
+    "only_unread_moves": "Non è stato importato nulla: per {titles} il file contiene solo operazioni che l'app non legge, come fusioni o scissioni. Aggiungi questi titoli a mano.",
+    "check_title": "Prima di importare",
+    "account_currency_question": "Il file non indica la valuta del tuo conto. In quale valuta è il conto?",
+    "account_currency_label": "Valuta del conto",
+    "accounts_differ": "I file sembrano di conti in valute diverse. Importali uno alla volta.",
+    "splits_not_shown": "Le Cash Operations di XTB non riportano gli split. Se un tuo titolo ha avuto uno split dopo l'acquisto, la quantità sarà sbagliata: importa invece il foglio Open Positions, salvato in CSV.",
+    "rate_missing": "Manca il cambio in {base}. Scrivi quello attuale: lo trovi nell'app del tuo broker o in un convertitore di valute.",
+    "prefer_new_portfolio": "Se non lo conosci, annulla e importa il file in un nuovo portafoglio: lì il cambio non serve.",
+    "rate_invalid": "Scrivi il cambio, per esempio 0,25.",
+    "rate_unlikely": "Di solito 1 {currency} vale circa {typical} {base}. Controlla il numero.",
+    "rate_confirm_title": "Il cambio è giusto?",
+    "rate_confirm_direction": "Controlla il verso del cambio:",
+    "rate_confirm_change": "Correggi",
+    "rate_confirm_right": "Sì, è giusto",
+    "continue_import": "Continua",
+    "account_currency_unnamed": "Il file non indica la valuta del conto: i totali sono in {currency}.",
+    "account_currency_assumed": "Il file non indica la valuta del conto: è stata considerata {currency}. Se il conto è in un'altra valuta, importa il file in un nuovo portafoglio.",
     "positions_found": "{count} posizioni trovate",
     "preview": "Anteprima",
     "import_button": "Importa",
@@ -383,9 +404,9 @@
       "etrade": "In E*TRADE: Accounts > Portfolio > Download",
       "robinhood": "In Robinhood: Account > Statements & History > Export",
       "vanguard": "In Vanguard: My Accounts > Download Holdings",
-      "degiro": "In DEGIRO: Activity > Account Statement > Export CSV",
+      "degiro": "In DEGIRO, con il sito in inglese: Activity > Transactions > Export CSV. Scegli un periodo che inizi dal tuo primo acquisto: se il periodo è parziale, le quantità sono sbagliate.",
       "trading212": "In Trading 212: History > Export CSV",
-      "xtb": "In XTB: History > Cash Operations > Export",
+      "xtb": "In XTB: History > Cash Operations > Export. Se il file è Excel, aprilo e salva il foglio Cash Operations come CSV. Se un tuo titolo ha avuto uno split, salva invece il foglio Open Positions: contiene le quantità aggiornate. Non importare i due fogli insieme.",
       "revolut": "In Revolut: Stocks > Statements > Export CSV",
       "generic": "Esporta le tue posizioni come file CSV o PDF dalla piattaforma del tuo broker"
     }
@@ -716,7 +737,7 @@
       "intro": "Configura uno o più provider per ottenere quotazioni storiche e in tempo reale. Senza nessuna chiave l'app usa lo snapshot giornaliero gratuito (aggiornato una volta al giorno alle 22:35 UTC dalla pipeline pubblica).",
       "refresh_interval": {
         "title": "Frequenza di aggiornamento",
-        "description": "Ogni quanto l'app aggiorna da sola i prezzi delle posizioni, solo mentre è aperta in primo piano: mai in background, dove si ferma anche l'aggiornamento in corso. Con una chiave EODHD o FMP ogni aggiornamento costa una chiamata per posizione (con EODHD fino a due), più le eventuali ripetizioni; senza chiave rilegge lo snapshot pubblico, che cambia una volta al giorno. Il pulsante Aggiorna e il trascinamento verso il basso nel Mercato aggiornano subito, tranne mentre un aggiornamento è già in corso.",
+        "description": "Ogni quanto l'app aggiorna da sola i prezzi delle posizioni, solo mentre è aperta in primo piano: mai in background, dove si ferma anche l'aggiornamento in corso. Con una chiave EODHD o FMP ogni aggiornamento costa una chiamata per posizione (con EODHD fino a due), più le eventuali ripetizioni; senza chiave rilegge lo snapshot pubblico, che cambia una volta al giorno. FMP dà solo i titoli degli Stati Uniti: gli altri vengono dallo snapshot pubblico. Il pulsante Aggiorna e il trascinamento verso il basso nel Mercato aggiornano subito, tranne mentre un aggiornamento è già in corso.",
         "options": {
           "manual": "Manuale (solo quando tocchi Aggiorna)",
           "hourly": "Ogni ora",
@@ -897,7 +918,7 @@
       "metrics": {
         "title": "Metriche di performance e rischio",
         "content": "Come l'app calcola P&L, volatilità, drawdown, Sharpe, Sortino e concentrazione.",
-        "details": "**P&L assoluto e percentuale**\n- P&L assoluto = valore corrente − costo base (entrambi convertiti in valuta base via `fxRateToBase`).\n- P&L percentuale = P&L assoluto ÷ costo base × 100.\n- Calcolato per posizione e aggregato per portafoglio.\n- L'app preserva la valuta originale di ogni posizione e applica il cambio al momento del rendering.\n\n**Allocazione**\nPercentuale di una posizione sul valore totale del portafoglio. Calcolata in valuta base: posizioni in valute diverse sono comparabili.\n\n**Volatilità**\nDeviazione standard dei rendimenti giornalieri della posizione/portafoglio. Richiede una serie storica di prezzi (disponibile per posizioni con copertura provider). Espressa annualizzata moltiplicando per √252.\n\n**Drawdown**\nDiscesa percentuale dal picco locale al minimo successivo. Il \"max drawdown\" è il massimo storico di queste discese. Indicatore di sopportazione richiesta in scenari avversi.\n\n**Sharpe Ratio**\n(Rendimento medio − tasso risk-free) ÷ volatilità totale. Quanto extra-rendimento ottieni per unità di rischio totale. Numeri tipici: <1 mediocre, 1-2 buono, >2 ottimo.\n\n**Sortino Ratio**\nVariante dello Sharpe che usa solo la deviazione dei rendimenti negativi al denominatore. Penalizza la volatilità al ribasso ignorando quella al rialzo. Più rilevante per investitori avversi alle perdite.\n\n**Beta e Alpha**\n- **Beta**: sensibilità al benchmark di mercato. β=1 si muove come il mercato; β>1 amplifica; β<1 attenua.\n- **Alpha**: rendimento extra rispetto a quello atteso dato il beta. Misura il \"valore aggiunto\" rispetto all'esposizione passiva.\n\n**Concentrazione**\n- **Top-N weight**: peso aggregato delle prime N posizioni (default 5).\n- **Indice Herfindahl-Hirschman (HHI)**: somma dei quadrati delle quote percentuali. 10.000 = monopolio (una sola posizione), 0 = perfettamente diversificato. Soglia di attenzione tipica: 1.500 per portafogli azionari globali.\n\n**Limiti**\n- Le metriche basate su serie storiche richiedono dati di prezzo coperti dai provider (EODHD/FMP).\n- Senza chiavi, alcune metriche non vengono calcolate o usano lo snapshot pubblico (granularità giornaliera).\n- Beta e Alpha richiedono un benchmark coerente: l'app usa di default un proxy globale, configurabile in futuro per profilo investitore."
+        "details": "**P&L assoluto e percentuale**\n- P&L assoluto = valore corrente − costo base (entrambi convertiti in valuta base via `fxRateToBase`).\n- P&L percentuale = P&L assoluto ÷ costo base × 100.\n- Calcolato per posizione e aggregato per portafoglio.\n- Per ogni posizione vale un solo cambio, quello letto nel file importato (DEGIRO: l'ultima operazione). Se hai comprato a cambi diversi, costo e P&L in valuta base possono differire da quanto hai versato.\n- L'app preserva la valuta originale di ogni posizione e applica il cambio al momento del rendering.\n\n**Allocazione**\nPercentuale di una posizione sul valore totale del portafoglio. Calcolata in valuta base: posizioni in valute diverse sono comparabili.\n\n**Volatilità**\nDeviazione standard dei rendimenti giornalieri della posizione/portafoglio. Richiede una serie storica di prezzi (disponibile per posizioni con copertura provider). Espressa annualizzata moltiplicando per √252.\n\n**Drawdown**\nDiscesa percentuale dal picco locale al minimo successivo. Il \"max drawdown\" è il massimo storico di queste discese. Indicatore di sopportazione richiesta in scenari avversi.\n\n**Sharpe Ratio**\n(Rendimento medio − tasso risk-free) ÷ volatilità totale. Quanto extra-rendimento ottieni per unità di rischio totale. Numeri tipici: <1 mediocre, 1-2 buono, >2 ottimo.\n\n**Sortino Ratio**\nVariante dello Sharpe che usa solo la deviazione dei rendimenti negativi al denominatore. Penalizza la volatilità al ribasso ignorando quella al rialzo. Più rilevante per investitori avversi alle perdite.\n\n**Beta e Alpha**\n- **Beta**: sensibilità al benchmark di mercato. β=1 si muove come il mercato; β>1 amplifica; β<1 attenua.\n- **Alpha**: rendimento extra rispetto a quello atteso dato il beta. Misura il \"valore aggiunto\" rispetto all'esposizione passiva.\n\n**Concentrazione**\n- **Top-N weight**: peso aggregato delle prime N posizioni (default 5).\n- **Indice Herfindahl-Hirschman (HHI)**: somma dei quadrati delle quote percentuali. 10.000 = monopolio (una sola posizione), 0 = perfettamente diversificato. Soglia di attenzione tipica: 1.500 per portafogli azionari globali.\n\n**Limiti**\n- Le metriche basate su serie storiche richiedono dati di prezzo coperti dai provider (EODHD/FMP).\n- Senza chiavi, alcune metriche non vengono calcolate o usano lo snapshot pubblico (granularità giornaliera).\n- Beta e Alpha richiedono un benchmark coerente: l'app usa di default un proxy globale, configurabile in futuro per profilo investitore."
       },
       "troubleshooting": {
         "title": "Risoluzione problemi",

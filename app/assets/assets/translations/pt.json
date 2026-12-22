@@ -345,7 +345,28 @@
     "processing": "A processar a sua carteira...",
     "success": "Carteira importada com sucesso!",
     "error": "Falha ao importar carteira",
-    "no_positions_read": "Nenhuma posição foi encontrada no arquivo, por isso nada foi importado. Verifique se a corretora selecionada corresponde ao arquivo.",
+    "no_positions_read": "Nenhuma posição foi encontrada no ficheiro, por isso nada foi importado. Verifique se a corretora selecionada corresponde ao ficheiro.",
+    "success_left_out": "Carteira importada, exceto: {titles}. O ficheiro contém vendas destes títulos sem as respetivas compras. Exporte as transações desde a primeira compra, num único ficheiro.",
+    "quantities_to_check": "Verifique a quantidade de: {titles}. Faltam compras anteriores no ficheiro, ou há operações que a app não lê, como splits ou fusões.",
+    "only_sales_without_purchase": "Nada foi importado: o ficheiro contém vendas sem as respetivas compras. Exporte as transações desde a primeira compra, num único ficheiro.",
+    "no_open_positions": "O ficheiro foi lido, mas não há nenhum título que ainda detenha: só contém posições fechadas, dividendos ou depósitos. Nada foi importado. Exporte todas as operações, desde a primeira compra.",
+    "only_unread_moves": "Não foi importado nada: para {titles} o ficheiro só contém operações que a app não lê, como fusões ou cisões. Adicione estes títulos à mão.",
+    "check_title": "Antes de importar",
+    "account_currency_question": "O ficheiro não indica a moeda da sua conta. Em que moeda está a conta?",
+    "account_currency_label": "Moeda da conta",
+    "accounts_differ": "Os ficheiros parecem ser de contas em moedas diferentes. Importe-os um de cada vez.",
+    "splits_not_shown": "As Cash Operations da XTB não incluem os splits. Se um dos seus títulos teve um split depois da compra, a quantidade ficará errada: importe em vez disso a folha Open Positions, guardada como CSV.",
+    "rate_missing": "Falta a taxa de câmbio para {base}. Escreva a atual: encontra-a na app da sua corretora ou num conversor de moedas.",
+    "prefer_new_portfolio": "Se não a souber, cancele e importe o ficheiro para uma nova carteira: aí não é precisa.",
+    "rate_invalid": "Escreva a taxa, por exemplo 0,25.",
+    "rate_unlikely": "1 {currency} costuma valer cerca de {typical} {base}. Verifique o número.",
+    "rate_confirm_title": "A taxa de câmbio está certa?",
+    "rate_confirm_direction": "Verifique o sentido da taxa:",
+    "rate_confirm_change": "Corrigir",
+    "rate_confirm_right": "Sim, está certa",
+    "continue_import": "Continuar",
+    "account_currency_unnamed": "O ficheiro não indica a moeda da conta: os totais estão em {currency}.",
+    "account_currency_assumed": "O ficheiro não indica a moeda da conta: foi assumido {currency}. Se a conta estiver noutra moeda, importe o ficheiro para uma nova carteira.",
     "positions_found": "{count} posições encontradas",
     "preview": "Pré-visualização",
     "import_button": "Importar",
@@ -383,9 +404,9 @@
       "etrade": "No E*TRADE: Accounts > Portfolio > Download",
       "robinhood": "No Robinhood: Account > Statements & History > Export",
       "vanguard": "No Vanguard: My Accounts > Download Holdings",
-      "degiro": "No DEGIRO: Activity > Account Statement > Export CSV",
+      "degiro": "No DEGIRO, com o site em inglês: Activity > Transactions > Export CSV. Escolha um período que comece na sua primeira compra: com um período parcial, as quantidades ficam erradas.",
       "trading212": "No Trading 212: History > Export CSV",
-      "xtb": "No XTB: History > Cash Operations > Export",
+      "xtb": "No XTB: History > Cash Operations > Export. Se o ficheiro for Excel, abra-o e guarde a folha Cash Operations como CSV. Se um dos seus títulos teve um split, guarde em vez disso a folha Open Positions: contém as quantidades atualizadas. Não importe as duas folhas juntas.",
       "revolut": "No Revolut: Stocks > Statements > Export CSV",
       "generic": "Exporte as suas posições como ficheiro CSV ou PDF da plataforma da sua corretora"
     }
@@ -716,7 +737,7 @@
       "intro": "Configure um ou mais fornecedores para cotações históricas e em tempo real. Sem nenhuma chave, a app usa o snapshot diário gratuito (atualizado uma vez por dia às 22:35 UTC pela pipeline pública).",
       "refresh_interval": {
         "title": "Frequência de atualização",
-        "description": "De quanto em quanto tempo a app atualiza sozinha os preços das posições, só enquanto está aberta em primeiro plano: nunca em segundo plano, onde também para a atualização em curso. Com uma chave EODHD ou FMP cada atualização custa uma chamada por posição (até duas com EODHD), mais as eventuais repetições; sem chave volta a ler o snapshot público, que muda uma vez por dia. O botão Atualizar e deslizar para baixo em Mercado atualizam de imediato, exceto enquanto já decorre uma atualização.",
+        "description": "De quanto em quanto tempo a app atualiza sozinha os preços das posições, só enquanto está aberta em primeiro plano: nunca em segundo plano, onde também para a atualização em curso. Com uma chave EODHD ou FMP cada atualização custa uma chamada por posição (até duas com EODHD), mais as eventuais repetições; sem chave volta a ler o snapshot público, que muda uma vez por dia. A FMP só cobre os títulos dos Estados Unidos: os outros vêm do snapshot público. O botão Atualizar e deslizar para baixo em Mercado atualizam de imediato, exceto enquanto já decorre uma atualização.",
         "options": {
           "manual": "Manual (só quando toca em Atualizar)",
           "hourly": "A cada hora",
@@ -897,7 +918,7 @@
       "metrics": {
         "title": "Métricas de desempenho e risco",
         "content": "Como a aplicação calcula P&L, volatilidade, drawdown, Sharpe, Sortino e concentração.",
-        "details": "**P&L absoluto e percentual**\n- P&L absoluto = valor atual − cost basis (ambos convertidos para a moeda base via `fxRateToBase`).\n- P&L percentual = P&L absoluto ÷ cost basis × 100.\n- Calculado por posição e agregado para a carteira.\n- A aplicação preserva a moeda original de cada posição e aplica a taxa de câmbio em tempo de renderização.\n\n**Alocação**\nPercentagem de uma posição sobre o valor total da carteira. Calculada na moeda base: posições em moedas diferentes são comparáveis.\n\n**Volatilidade**\nDesvio padrão dos retornos diários da posição/carteira. Requer uma série temporal de preços (disponível para posições com cobertura do fornecedor). Anualizada multiplicando por √252.\n\n**Drawdown**\nDeclínio percentual a partir do pico local até ao trough subsequente. O \"max drawdown\" é o máximo histórico destes declínios. Indicador da tolerância à perda exigida em cenários adversos.\n\n**Sharpe Ratio**\n(Retorno médio − risk-free rate) ÷ volatilidade total. Excesso de retorno por unidade de risco total. Números típicos: <1 medíocre, 1-2 bom, >2 excelente.\n\n**Sortino Ratio**\nVariante do Sharpe que usa apenas o desvio dos retornos negativos no denominador. Penaliza a volatilidade negativa ignorando a positiva. Mais relevante para investidores avessos a perdas.\n\n**Beta e Alpha**\n- **Beta**: sensibilidade ao benchmark de mercado. β=1 move-se como o mercado; β>1 amplifica; β<1 amortece.\n- **Alpha**: retorno em excesso face ao esperado dado o beta. Mede o \"valor acrescentado\" face à exposição passiva.\n\n**Concentração**\n- **Peso Top-N**: peso agregado das N maiores posições (default 5).\n- **Índice Herfindahl-Hirschman (HHI)**: soma dos quadrados das quotas percentuais. 10.000 = monopólio (posição única), 0 = perfeitamente diversificado. Limite de atenção típico: 1.500 para carteiras globais de ações.\n\n**Limites**\n- Métricas baseadas em séries temporais precisam de dados de preços cobertos pelos fornecedores (EODHD/FMP).\n- Sem chaves, algumas métricas não são calculadas ou usam o snapshot público (granularidade diária).\n- Beta e Alpha precisam de um benchmark coerente: a aplicação utiliza um proxy global por defeito, configurável no futuro por perfil de investidor."
+        "details": "**P&L absoluto e percentual**\n- P&L absoluto = valor atual − cost basis (ambos convertidos para a moeda base via `fxRateToBase`).\n- P&L percentual = P&L absoluto ÷ cost basis × 100.\n- Calculado por posição e agregado para a carteira.\n- Cada posição usa uma única taxa de câmbio, a lida no ficheiro importado (DEGIRO: a última operação). Se comprou a taxas diferentes, o custo e o P&L na moeda base podem diferir do que pagou.\n- A aplicação preserva a moeda original de cada posição e aplica a taxa de câmbio em tempo de renderização.\n\n**Alocação**\nPercentagem de uma posição sobre o valor total da carteira. Calculada na moeda base: posições em moedas diferentes são comparáveis.\n\n**Volatilidade**\nDesvio padrão dos retornos diários da posição/carteira. Requer uma série temporal de preços (disponível para posições com cobertura do fornecedor). Anualizada multiplicando por √252.\n\n**Drawdown**\nDeclínio percentual a partir do pico local até ao trough subsequente. O \"max drawdown\" é o máximo histórico destes declínios. Indicador da tolerância à perda exigida em cenários adversos.\n\n**Sharpe Ratio**\n(Retorno médio − risk-free rate) ÷ volatilidade total. Excesso de retorno por unidade de risco total. Números típicos: <1 medíocre, 1-2 bom, >2 excelente.\n\n**Sortino Ratio**\nVariante do Sharpe que usa apenas o desvio dos retornos negativos no denominador. Penaliza a volatilidade negativa ignorando a positiva. Mais relevante para investidores avessos a perdas.\n\n**Beta e Alpha**\n- **Beta**: sensibilidade ao benchmark de mercado. β=1 move-se como o mercado; β>1 amplifica; β<1 amortece.\n- **Alpha**: retorno em excesso face ao esperado dado o beta. Mede o \"valor acrescentado\" face à exposição passiva.\n\n**Concentração**\n- **Peso Top-N**: peso agregado das N maiores posições (default 5).\n- **Índice Herfindahl-Hirschman (HHI)**: soma dos quadrados das quotas percentuais. 10.000 = monopólio (posição única), 0 = perfeitamente diversificado. Limite de atenção típico: 1.500 para carteiras globais de ações.\n\n**Limites**\n- Métricas baseadas em séries temporais precisam de dados de preços cobertos pelos fornecedores (EODHD/FMP).\n- Sem chaves, algumas métricas não são calculadas ou usam o snapshot público (granularidade diária).\n- Beta e Alpha precisam de um benchmark coerente: a aplicação utiliza um proxy global por defeito, configurável no futuro por perfil de investidor."
       },
       "troubleshooting": {
         "title": "Resolução de problemas",
