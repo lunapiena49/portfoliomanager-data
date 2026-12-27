@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-26T02:37:57.613761+00:00",
+  "generated_at_utc": "2026-12-27T01:53:50.619906+00:00",
   "source": "EODHD_BULK_LAST_DAY",
   "timeframes": [
     "1D",
@@ -53,11 +53,11 @@
       "as_of_date": "2026-12-25",
       "timeframes": {
         "1D": {
-          "eligible_symbols": 0,
-          "eligible_before_filters": 263,
-          "eligible_after_price_filter": 262,
-          "eligible_after_dollar_volume_filter": 0,
-          "eligible_after_investor_filters": 0,
+          "eligible_symbols": 1,
+          "eligible_before_filters": 3844,
+          "eligible_after_price_filter": 1656,
+          "eligible_after_dollar_volume_filter": 2,
+          "eligible_after_investor_filters": 1,
           "filters": {
             "min_price": 5.0,
             "min_dollar_volume": 20000000,
@@ -78,21 +78,39 @@
             ]
           },
           "investor_grade_diagnostics": {
-            "skipped_below_investor_price": 0,
+            "skipped_below_investor_price": 1,
             "skipped_below_investor_dollar_volume": 0,
             "skipped_above_change_cap": 0,
             "skipped_below_history_depth": 0,
             "skipped_excluded_pattern": 0
           },
-          "gainers": [],
+          "gainers": [
+            {
+              "symbol": "HLAN",
+              "ticker": "HLAN",
+              "name": "HLAN",
+              "price": 26900.0,
+              "close": 26900.0,
+              "volume": 19614,
+              "dollar_volume": 527616600.0,
+              "dollarVolume": 527616600.0,
+              "market_cap": 0,
+              "marketCap": 0,
+              "currency": "USD",
+              "change_percent": 3.421761,
+              "changePercent": 3.421761,
+              "as_of_date": "2026-12-25",
+              "asOfDate": "2026-12-25"
+            }
+          ],
           "losers": []
         },
         "5D": {
-          "eligible_symbols": 0,
-          "eligible_before_filters": 263,
-          "eligible_after_price_filter": 262,
-          "eligible_after_dollar_volume_filter": 0,
-          "eligible_after_investor_filters": 0,
+          "eligible_symbols": 1,
+          "eligible_before_filters": 3875,
+          "eligible_after_price_filter": 1653,
+          "eligible_after_dollar_volume_filter": 2,
+          "eligible_after_investor_filters": 1,
           "filters": {
             "min_price": 5.0,
             "min_dollar_volume": 50000000,
@@ -113,21 +131,39 @@
             ]
           },
           "investor_grade_diagnostics": {
-            "skipped_below_investor_price": 0,
+            "skipped_below_investor_price": 1,
             "skipped_below_investor_dollar_volume": 0,
             "skipped_above_change_cap": 0,
             "skipped_below_history_depth": 0,
             "skipped_excluded_pattern": 0
           },
           "gainers": [],
-          "losers": []
+          "losers": [
+            {
+              "symbol": "HLAN",
+              "ticker": "HLAN",
+              "name": "HLAN",
+              "price": 26900.0,
+              "close": 26900.0,
+              "volume": 19614,
+              "dollar_volume": 527616600.0,
+              "dollarVolume": 527616600.0,
+              "market_cap": 0,
+              "marketCap": 0,
+              "currency": "USD",
+              "change_percent": -0.993743,
+              "changePercent": -0.993743,
+              "as_of_date": "2026-12-25",
+              "asOfDate": "2026-12-25"
+            }
+          ]
         },
         "1M": {
-          "eligible_symbols": 0,
-          "eligible_before_filters": 263,
-          "eligible_after_price_filter": 262,
-          "eligible_after_dollar_volume_filter": 0,
-          "eligible_after_investor_filters": 0,
+          "eligible_symbols": 1,
+          "eligible_before_filters": 3831,
+          "eligible_after_price_filter": 1633,
+          "eligible_after_dollar_volume_filter": 2,
+          "eligible_after_investor_filters": 1,
           "filters": {
             "min_price": 5.0,
             "min_dollar_volume": 50000000,
@@ -148,21 +184,39 @@
             ]
           },
           "investor_grade_diagnostics": {
-            "skipped_below_investor_price": 0,
+            "skipped_below_investor_price": 1,
             "skipped_below_investor_dollar_volume": 0,
             "skipped_above_change_cap": 0,
             "skipped_below_history_depth": 0,
             "skipped_excluded_pattern": 0
           },
-          "gainers": [],
+          "gainers": [
+            {
+              "symbol": "HLAN",
+              "ticker": "HLAN",
+              "name": "HLAN",
+              "price": 26900.0,
+              "close": 26900.0,
+              "volume": 19614,
+              "dollar_volume": 527616600.0,
+              "dollarVolume": 527616600.0,
+              "market_cap": 0,
+              "marketCap": 0,
+              "currency": "USD",
+              "change_percent": 15.35163,
+              "changePercent": 15.35163,
+              "as_of_date": "2026-12-25",
+              "asOfDate": "2026-12-25"
+            }
+          ],
           "losers": []
         },
         "1Y": {
-          "eligible_symbols": 0,
-          "eligible_before_filters": 261,
-          "eligible_after_price_filter": 260,
-          "eligible_after_dollar_volume_filter": 0,
-          "eligible_after_investor_filters": 0,
+          "eligible_symbols": 1,
+          "eligible_before_filters": 3456,
+          "eligible_after_price_filter": 1442,
+          "eligible_after_dollar_volume_filter": 2,
+          "eligible_after_investor_filters": 1,
           "filters": {
             "min_price": 5.0,
             "min_dollar_volume": 100000000,
@@ -183,13 +237,31 @@
             ]
           },
           "investor_grade_diagnostics": {
-            "skipped_below_investor_price": 0,
+            "skipped_below_investor_price": 1,
             "skipped_below_investor_dollar_volume": 0,
             "skipped_above_change_cap": 0,
             "skipped_below_history_depth": 0,
             "skipped_excluded_pattern": 0
           },
-          "gainers": [],
+          "gainers": [
+            {
+              "symbol": "HLAN",
+              "ticker": "HLAN",
+              "name": "HLAN",
+              "price": 26900.0,
+              "close": 26900.0,
+              "volume": 19614,
+              "dollar_volume": 527616600.0,
+              "dollarVolume": 527616600.0,
+              "market_cap": 0,
+              "marketCap": 0,
+              "currency": "USD",
+              "change_percent": 2.671756,
+              "changePercent": 2.671756,
+              "as_of_date": "2026-12-25",
+              "asOfDate": "2026-12-25"
+            }
+          ],
           "losers": []
         }
       }
@@ -204,7 +276,7 @@
           "eligible_symbols": 494,
           "eligible_before_filters": 6677,
           "eligible_after_price_filter": 6407,
-          "eligible_after_dollar_volume_filter": 1506,
+          "eligible_after_dollar_volume_filter": 1507,
           "eligible_after_investor_filters": 532,
           "filters": {
             "min_price": 5.0,
@@ -227,7 +299,7 @@
           },
           "investor_grade_diagnostics": {
             "skipped_below_investor_price": 46,
-            "skipped_below_investor_dollar_volume": 926,
+            "skipped_below_investor_dollar_volume": 927,
             "skipped_above_change_cap": 2,
             "skipped_below_history_depth": 0,
             "skipped_excluded_pattern": 0
@@ -715,9 +787,9 @@
               "name": "JMGI",
               "price": 151.8,
               "close": 151.8,
-              "volume": 156746,
-              "dollar_volume": 23794042.8,
-              "dollarVolume": 23794042.8,
+              "volume": 156745,
+              "dollar_volume": 23793891.0,
+              "dollarVolume": 23793891.0,
               "market_cap": 0,
               "marketCap": 0,
               "currency": "GBP",
@@ -1939,9 +2011,9 @@
         },
         "5D": {
           "eligible_symbols": 305,
-          "eligible_before_filters": 6593,
-          "eligible_after_price_filter": 6333,
-          "eligible_after_dollar_volume_filter": 1501,
+          "eligible_before_filters": 6592,
+          "eligible_after_price_filter": 6332,
+          "eligible_after_dollar_volume_filter": 1502,
           "eligible_after_investor_filters": 310,
           "filters": {
             "min_price": 5.0,
@@ -1964,7 +2036,7 @@
           },
           "investor_grade_diagnostics": {
             "skipped_below_investor_price": 45,
-            "skipped_below_investor_dollar_volume": 1144,
+            "skipped_below_investor_dollar_volume": 1145,
             "skipped_above_change_cap": 2,
             "skipped_below_history_depth": 0,
             "skipped_excluded_pattern": 0
@@ -3455,9 +3527,9 @@
         },
         "1M": {
           "eligible_symbols": 305,
-          "eligible_before_filters": 6548,
-          "eligible_after_price_filter": 6290,
-          "eligible_after_dollar_volume_filter": 1496,
+          "eligible_before_filters": 6547,
+          "eligible_after_price_filter": 6289,
+          "eligible_after_dollar_volume_filter": 1497,
           "eligible_after_investor_filters": 308,
           "filters": {
             "min_price": 5.0,
@@ -3480,7 +3552,7 @@
           },
           "investor_grade_diagnostics": {
             "skipped_below_investor_price": 45,
-            "skipped_below_investor_dollar_volume": 1140,
+            "skipped_below_investor_dollar_volume": 1141,
             "skipped_above_change_cap": 3,
             "skipped_below_history_depth": 0,
             "skipped_excluded_pattern": 0
@@ -4189,9 +4261,9 @@
               "name": "EDV",
               "price": 3658.0,
               "close": 3658.0,
-              "volume": 82741,
-              "dollar_volume": 302666578.0,
-              "dollarVolume": 302666578.0,
+              "volume": 76600,
+              "dollar_volume": 280202800.0,
+              "dollarVolume": 280202800.0,
               "market_cap": 0,
               "marketCap": 0,
               "currency": "GBP",
@@ -5192,9 +5264,9 @@
         },
         "1Y": {
           "eligible_symbols": 185,
-          "eligible_before_filters": 6203,
-          "eligible_after_price_filter": 5952,
-          "eligible_after_dollar_volume_filter": 1458,
+          "eligible_before_filters": 6202,
+          "eligible_after_price_filter": 5951,
+          "eligible_after_dollar_volume_filter": 1459,
           "eligible_after_investor_filters": 186,
           "filters": {
             "min_price": 5.0,
@@ -5217,7 +5289,7 @@
           },
           "investor_grade_diagnostics": {
             "skipped_below_investor_price": 41,
-            "skipped_below_investor_dollar_volume": 1221,
+            "skipped_below_investor_dollar_volume": 1222,
             "skipped_above_change_cap": 9,
             "skipped_below_history_depth": 1,
             "skipped_excluded_pattern": 0
@@ -6149,9 +6221,9 @@
               "name": "FRES",
               "price": 2313.0,
               "close": 2313.0,
-              "volume": 117790,
-              "dollar_volume": 272448270.0,
-              "dollarVolume": 272448270.0,
+              "volume": 113976,
+              "dollar_volume": 263626488.0,
+              "dollarVolume": 263626488.0,
               "market_cap": 0,
               "marketCap": 0,
               "currency": "GBP",
@@ -6676,9 +6748,9 @@
               "name": "EDV",
               "price": 3658.0,
               "close": 3658.0,
-              "volume": 82741,
-              "dollar_volume": 302666578.0,
-              "dollarVolume": 302666578.0,
+              "volume": 76600,
+              "dollar_volume": 280202800.0,
+              "dollarVolume": 280202800.0,
               "market_cap": 0,
               "marketCap": 0,
               "currency": "GBP",
@@ -7233,8 +7305,8 @@
       "timeframes": {
         "1D": {
           "eligible_symbols": 68,
-          "eligible_before_filters": 3110,
-          "eligible_after_price_filter": 2993,
+          "eligible_before_filters": 3108,
+          "eligible_after_price_filter": 2991,
           "eligible_after_dollar_volume_filter": 464,
           "eligible_after_investor_filters": 69,
           "filters": {
@@ -7338,9 +7410,9 @@
               "name": "BN",
               "price": 61.36,
               "close": 61.36,
-              "volume": 804000,
-              "dollar_volume": 49333440.0,
-              "dollarVolume": 49333440.0,
+              "volume": 804002,
+              "dollar_volume": 49333562.72,
+              "dollarVolume": 49333562.72,
               "market_cap": 0,
               "marketCap": 0,
               "currency": "CAD",
@@ -8190,9 +8262,9 @@
               "name": "MU",
               "price": 33.15,
               "close": 33.15,
-              "volume": 895800,
-              "dollar_volume": 29695770.0,
-              "dollarVolume": 29695770.0,
+              "volume": 895843,
+              "dollar_volume": 29697195.45,
+              "dollarVolume": 29697195.45,
               "market_cap": 0,
               "marketCap": 0,
               "currency": "CAD",
@@ -8341,8 +8413,8 @@
         },
         "5D": {
           "eligible_symbols": 26,
-          "eligible_before_filters": 2834,
-          "eligible_after_price_filter": 2717,
+          "eligible_before_filters": 2832,
+          "eligible_after_price_filter": 2715,
           "eligible_after_dollar_volume_filter": 463,
           "eligible_after_investor_filters": 26,
           "filters": {
@@ -8819,8 +8891,8 @@
         },
         "1M": {
           "eligible_symbols": 26,
-          "eligible_before_filters": 2817,
-          "eligible_after_price_filter": 2702,
+          "eligible_before_filters": 2815,
+          "eligible_after_price_filter": 2700,
           "eligible_after_dollar_volume_filter": 462,
           "eligible_after_investor_filters": 26,
           "filters": {
@@ -9298,8 +9370,8 @@
         },
         "1Y": {
           "eligible_symbols": 13,
-          "eligible_before_filters": 2656,
-          "eligible_after_price_filter": 2558,
+          "eligible_before_filters": 2654,
+          "eligible_after_price_filter": 2556,
           "eligible_after_dollar_volume_filter": 436,
           "eligible_after_investor_filters": 13,
           "filters": {
@@ -24662,11 +24734,29 @@
     }
   ],
   "counts": {
-    "input_rows": 19088,
+    "input_rows": 22703,
     "markets": 8
   },
   "market": "US",
   "as_of_date": "2026-12-25",
-  "gainers": [],
+  "gainers": [
+    {
+      "symbol": "HLAN",
+      "ticker": "HLAN",
+      "name": "HLAN",
+      "price": 26900.0,
+      "close": 26900.0,
+      "volume": 19614,
+      "dollar_volume": 527616600.0,
+      "dollarVolume": 527616600.0,
+      "market_cap": 0,
+      "marketCap": 0,
+      "currency": "USD",
+      "change_percent": 3.421761,
+      "changePercent": 3.421761,
+      "as_of_date": "2026-12-25",
+      "asOfDate": "2026-12-25"
+    }
+  ],
   "losers": []
 }
